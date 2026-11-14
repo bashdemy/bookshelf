@@ -52,21 +52,21 @@ export default async function Home() {
   ];
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-16">
+    <main className="mx-auto max-w-7xl px-4 py-6 sm:py-8 sm:px-6 lg:px-8 space-y-10 sm:space-y-16">
       {/* Whimsical Hero Header */}
-      <section className="mx-auto max-w-3xl pt-8 pb-4 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100/90 text-pink-700 text-xs font-semibold mb-4 shadow-2xs border border-pink-200/60 animate-fadeIn">
+      <section className="mx-auto max-w-3xl pt-4 sm:pt-8 pb-2 sm:pb-4 text-center">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-pink-100/90 text-pink-700 text-xs font-semibold mb-3 sm:mb-4 shadow-2xs border border-pink-200/60 animate-fadeIn">
           <IconSparkles size={14} className="text-pink-500 animate-pulse" />
           <span>Welcome to my personal reading nook</span>
           <span className="text-pink-400">✦</span>
         </div>
 
-        <h1 className="font-serif italic font-normal text-5xl sm:text-7xl leading-[1.08] tracking-tight text-pink-950">
+        <h1 className="font-serif italic font-normal text-4xl sm:text-6xl md:text-7xl leading-[1.1] tracking-tight text-pink-950 px-2">
           bashdemy&apos;s Bookshelf
         </h1>
 
         {/* Floating Stat Pills */}
-        <div className="mx-auto mt-8 flex flex-wrap items-center justify-center gap-3 font-sans">
+        <div className="mx-auto mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3 font-sans">
           {[
             { value: stats.bookCount, label: 'volumes' },
             { value: totalPages.toLocaleString(), label: 'pages read' },
@@ -74,10 +74,10 @@ export default async function Home() {
           ].map((s) => (
             <div
               key={s.label}
-              className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 border border-pink-200/80 shadow-xs"
+              className="flex items-center gap-1.5 sm:gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/90 border border-pink-200/80 shadow-xs"
             >
-              <span className="font-serif font-bold text-lg text-pink-950">{s.value}</span>
-              <span className="text-xs text-pink-500 font-medium">{s.label}</span>
+              <span className="font-serif font-bold text-base sm:text-lg text-pink-950">{s.value}</span>
+              <span className="text-[11px] sm:text-xs text-pink-500 font-medium">{s.label}</span>
             </div>
           ))}
         </div>
@@ -89,12 +89,12 @@ export default async function Home() {
       </section>
 
       {/* Chapter Cards */}
-      <section className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+      <section className="grid grid-cols-1 gap-3.5 sm:gap-5 sm:grid-cols-3">
         {navCards.map(({ href, Icon, eyebrow, title, body, gradient }) => (
           <Link
             key={title}
             href={href}
-            className="whimsical-card group flex items-center justify-between p-6 sm:p-7"
+            className="whimsical-card group flex items-center justify-between p-5 sm:p-7"
           >
             <div>
               <p className="flex items-center gap-1.5 text-xs font-sans font-bold uppercase tracking-wider text-pink-500 mb-1">

@@ -154,8 +154,8 @@ export default function ReadingSection({
       </div>
 
       {items.length > 0 && (
-        <div className="whimsical-card mb-8 p-5 sm:p-6">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="whimsical-card mb-8 p-4 sm:p-6">
+          <div className="grid grid-cols-1 gap-2.5 sm:gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <div className="sm:col-span-2 relative flex items-center">
               <IconSearch size={15} className="absolute left-3.5 text-pink-400 pointer-events-none" />
               <input

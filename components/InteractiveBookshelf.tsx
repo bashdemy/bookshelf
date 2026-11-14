@@ -67,6 +67,7 @@ export default function InteractiveBookshelf({
   const [selectedBook, setSelectedBook] = useState<PhysicalBook | null>(null);
   const [copiedTitle, setCopiedTitle] = useState(false);
   const [drawerMode, setDrawerMode] = useState<'shelf' | 'cards'>('shelf');
+  const [mobileView, setMobileView] = useState<'shelves' | 'photo'>('shelves');
 
   const cubbiesList: ShelfCubbyInfo[] = useMemo(() => [
     SHELF_CUBBIES.r2c1, // I: Tier 1 Left
@@ -165,13 +166,13 @@ export default function InteractiveBookshelf({
       className={`relative rounded-3xl overflow-hidden bg-white/80 backdrop-blur-xl border border-pink-200/80 shadow-xl shadow-pink-500/5 ${className}`}
     >
       {/* ---------- Header / Controls ---------- */}
-      <div className="relative flex flex-col gap-4 px-6 pt-8 pb-5 sm:px-8 md:flex-row md:items-end md:justify-between border-b border-pink-100">
+      <div className="relative flex flex-col gap-4 px-4 pt-6 pb-4 sm:px-8 sm:pt-8 sm:pb-5 md:flex-row md:items-end md:justify-between border-b border-pink-100">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/80 text-pink-700 text-xs font-semibold mb-2 shadow-2xs">
             <IconSparkles size={13} className="text-pink-500" />
             <span>Physical Bookshelf · 84 Volumes</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-pink-950">
+          <h2 className="font-serif text-2xl sm:text-4xl font-bold tracking-tight text-pink-950">
             The Living Shelf
           </h2>
         </div>
@@ -187,14 +188,14 @@ export default function InteractiveBookshelf({
               <span>Full View</span>
             </button>
           )}
-          <div className="relative flex items-center">
+          <div className="relative flex items-center w-full sm:w-auto">
             <IconSearch size={14} className="absolute left-3.5 text-pink-400 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by title, author…"
-              className="w-56 sm:w-64 rounded-full border border-pink-200 bg-white/95 pl-9 pr-8 py-2 text-xs font-sans text-pink-950 placeholder:text-pink-300 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200/60 shadow-xs transition-all"
+              className="w-full sm:w-64 rounded-full border border-pink-200 bg-white/95 pl-9 pr-8 py-2 text-xs font-sans text-pink-950 placeholder:text-pink-300 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200/60 shadow-xs transition-all"
             />
             {searchQuery && (
               <button
@@ -210,8 +211,38 @@ export default function InteractiveBookshelf({
         </div>
       </div>
 
+      {/* ---------- Mobile View Switcher (Phone Screens) ---------- */}
+      <div className="flex lg:hidden items-center justify-center p-2.5 bg-pink-50/70 border-b border-pink-100">
+        <div className="flex rounded-full bg-white/95 p-1 border border-pink-200/80 shadow-2xs">
+          <button
+            type="button"
+            onClick={() => setMobileView('shelves')}
+            className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-sans font-semibold transition-all ${
+              mobileView === 'shelves'
+                ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-xs'
+                : 'text-pink-700 hover:text-pink-950'
+            }`}
+          >
+            <IconBooks size={14} />
+            <span>Spines & Shelves</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileView('photo')}
+            className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-sans font-semibold transition-all ${
+              mobileView === 'photo'
+                ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-xs'
+                : 'text-pink-700 hover:text-pink-950'
+            }`}
+          >
+            <IconSparkles size={14} />
+            <span>Photo Case</span>
+          </button>
+        </div>
+      </div>
+
       {/* ---------- Cubby Quick-Picker ---------- */}
-      <div className="flex items-center gap-1.5 overflow-x-auto px-6 sm:px-8 py-3.5 text-xs bg-pink-50/50 border-b border-pink-100 scrollbar-none">
+      <div className="flex items-center gap-1.5 overflow-x-auto smooth-scroll-x no-scrollbar px-4 sm:px-8 py-3 text-xs bg-pink-50/50 border-b border-pink-100">
         <button
           type="button"
           onClick={showAll}
@@ -249,9 +280,9 @@ export default function InteractiveBookshelf({
       </div>
 
       {/* ---------- Visual Showcase: Photo & Shelf ---------- */}
-      <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,390px)_minmax(0,1fr)]">
+      <div className="grid gap-6 sm:gap-8 p-4 sm:p-8 lg:grid-cols-[minmax(0,390px)_minmax(0,1fr)]">
         {/* Bookshelf Framed Photo */}
-        <div className="lg:sticky lg:top-24 self-start">
+        <div className={`lg:sticky lg:top-24 self-start ${mobileView === 'photo' ? 'block' : 'hidden lg:block'}`}>
           <div className="relative p-2.5 rounded-3xl bg-gradient-to-tr from-pink-200 via-rose-100 to-amber-100 shadow-xl border border-white">
             <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden select-none bg-pink-100 shadow-inner">
               <div
@@ -304,12 +335,24 @@ export default function InteractiveBookshelf({
               </div>
             </div>
           </div>
+          {/* Quick hint for photo view on mobile */}
+          <div className="mt-2.5 text-center lg:hidden">
+            <button
+              type="button"
+              onClick={() => setMobileView('shelves')}
+              className="inline-flex items-center gap-1 text-xs font-sans font-semibold text-pink-600 hover:text-pink-900"
+            >
+              <span>View tactile book spines</span>
+              <IconBooks size={13} />
+            </button>
+          </div>
         </div>
 
         {/* Right column: Pulled book inspection & tactile shelves */}
-        <div className="min-w-0 space-y-6">
+        <div className={`min-w-0 space-y-6 ${mobileView === 'shelves' ? 'block' : 'hidden lg:block'}`}>
+          {/* Desktop Pulled Book Card */}
           {activeBook && (
-            <div className="whimsical-card p-6 animate-fadeIn">
+            <div className="hidden lg:block whimsical-card p-6 animate-fadeIn">
               <div className="flex flex-col sm:flex-row gap-6">
                 <BookCover book={activeBook} size="md" className="self-center sm:self-start" />
                 <div className="flex-1 min-w-0">
@@ -447,7 +490,7 @@ export default function InteractiveBookshelf({
                   </div>
                   
                   {/* Whimsical Shelf Cubby */}
-                  <div className="cubby-back overflow-x-auto rounded-t-2xl px-5 pt-8 shadow-inner border-t border-x border-pink-200/60">
+                  <div className="cubby-back overflow-x-auto smooth-scroll-x no-scrollbar rounded-t-2xl px-4 sm:px-5 pt-8 shadow-inner border-t border-x border-pink-200/60">
                     <div className="flex min-w-max items-end gap-1 pb-1">
                       {books.map((book) => (
                         <BookSpine
@@ -506,6 +549,75 @@ export default function InteractiveBookshelf({
           )}
         </div>
       </div>
+
+      {/* ---------- Mobile Selected Book Sheet ---------- */}
+      {activeBook && (
+        <div
+          className="lg:hidden fixed inset-0 z-50 flex items-end justify-center bg-pink-950/40 backdrop-blur-xs animate-fadeIn p-3 pb-safe"
+          onClick={() => setSelectedBook(null)}
+        >
+          <div
+            className="relative w-full max-w-lg rounded-3xl bg-white/95 backdrop-blur-xl border border-pink-200 shadow-2xl p-5 max-h-[85vh] overflow-y-auto animate-fadeIn"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedBook(null)}
+              className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full bg-pink-100 text-pink-700 hover:bg-pink-200 transition-colors"
+              aria-label="Close details"
+            >
+              <IconX size={16} />
+            </button>
+
+            <div className="flex gap-4 items-start">
+              <BookCover book={activeBook} size="md" className="shrink-0" />
+              <div className="min-w-0 flex-1 pr-6">
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-pink-600 mb-0.5">
+                  <IconHeart size={12} className="text-pink-500 fill-pink-500" />
+                  <span>Cubby {CUBBY_HOTSPOTS[activeBook.cubby]?.roman} · {activeBook.genre}</span>
+                </div>
+                <h3 className="font-serif text-lg font-bold leading-tight text-pink-950">
+                  {activeBook.title}
+                </h3>
+                <p className="mt-0.5 font-sans text-xs text-pink-700 font-medium">by {activeBook.author}</p>
+                <div className="mt-2 flex items-center gap-1.5 text-[11px] font-sans text-pink-600/80">
+                  <span>{activeBook.year > 0 ? activeBook.year : `${Math.abs(activeBook.year)} BC`}</span>
+                  <span>•</span>
+                  <span>{activeBook.pages} pp</span>
+                  <span>•</span>
+                  <span className="flex text-amber-400">
+                    {Array.from({ length: activeBook.rating }).map((_, i) => (
+                      <IconStarFilled key={i} size={11} />
+                    ))}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-3.5 text-xs font-sans leading-relaxed text-pink-900/80 bg-pink-50/70 p-3 rounded-xl border border-pink-100">
+              {activeBook.description}
+            </p>
+
+            <div className="mt-4 flex gap-2">
+              <button
+                type="button"
+                onClick={() => handleCopyTitle(activeBook.title)}
+                className="whimsical-btn-secondary flex-1 text-xs py-2"
+              >
+                {copiedTitle ? <IconCheck size={13} className="text-emerald-500" /> : <IconCopy size={13} />}
+                <span>{copiedTitle ? 'Copied!' : 'Copy title'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedBook(null)}
+                className="whimsical-btn-primary flex-1 text-xs py-2"
+              >
+                <span>Put back on shelf</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

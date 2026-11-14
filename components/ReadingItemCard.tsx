@@ -408,7 +408,7 @@ export default function ReadingItemCard({
   }
 
   return (
-    <article className="whimsical-card group relative flex h-full flex-col p-5 sm:p-6">
+    <article className="whimsical-card group relative flex h-full flex-col p-4 sm:p-6">
       <div className="relative flex flex-1 flex-col">
         {/* Header bar: badge + rating + actions */}
         <div className="mb-3.5 flex items-center justify-between gap-2">
@@ -429,7 +429,7 @@ export default function ReadingItemCard({
           </div>
 
           {canEdit && !isConfirmingDelete && (
-            <div className="flex items-center gap-1 opacity-70 transition-opacity group-hover:opacity-100">
+            <div className="flex items-center gap-1 opacity-90 sm:opacity-70 sm:group-hover:opacity-100 transition-opacity">
               <button
                 type="button"
                 onClick={() => setIsEditing(true)}
@@ -489,9 +489,9 @@ export default function ReadingItemCard({
         )}
 
         {/* Content layout: miniature cover alongside details */}
-        <div className="flex gap-4">
+        <div className="flex gap-3 sm:gap-4">
           {isBook && (
-            <div className="hidden xs:block sm:block shrink-0 pt-0.5">
+            <div className="shrink-0 pt-0.5">
               <BookCover book={item} size="sm" />
             </div>
           )}

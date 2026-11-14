@@ -80,7 +80,7 @@ function LoginForm() {
   };
 
   return (
-    <div className="whimsical-card w-full max-w-sm p-8 sm:p-9">
+    <div className="whimsical-card w-full max-w-sm p-6 sm:p-9">
       <div className="mb-6 text-center">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/80 text-pink-700 text-xs font-semibold mb-2 shadow-2xs">
           <span>✦ Welcome Reader ✦</span>

@@ -28,8 +28,8 @@ export default async function PublicProfilePage({
   ]);
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-10">
-      <div className="whimsical-card mb-8 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
+    <main className="mx-auto max-w-7xl px-4 py-6 sm:py-10 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+      <div className="whimsical-card mb-6 sm:mb-8 flex flex-col items-start justify-between gap-4 p-4 sm:p-6 sm:flex-row sm:items-center">
         <div className="flex items-center gap-4">
           {profileUser.avatar_url ? (
             <img

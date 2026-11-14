@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Newsreader, Outfit, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SessionProvider from '@/components/SessionProvider';
+import MobileBottomNav from '@/components/MobileBottomNav';
 
 const newsreader = Newsreader({
   variable: "--font-newsreader",
@@ -21,6 +22,14 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+  themeColor: "#FFF5F7",
+};
 
 export const metadata: Metadata = {
   title: "Bookshelf - Track Your Reading Journey",
@@ -48,12 +57,13 @@ export default function RootLayout({
         className={`${outfit.variable} ${newsreader.variable} ${geistMono.variable} antialiased`}
       >
         <SessionProvider>
-          <div className="flex min-h-screen flex-col" style={{ background: 'var(--background)' }}>
+          <div className="flex min-h-screen flex-col pb-20 md:pb-0" style={{ background: 'var(--background)' }}>
             <Header />
             <div className="flex-1">
               {children}
             </div>
             <Footer />
+            <MobileBottomNav />
           </div>
         </SessionProvider>
       </body>

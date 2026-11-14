@@ -41,9 +41,9 @@ export default function StatsSection({ books, articles }: StatsSectionProps) {
   const maxMonthlyTotal = Math.max(...monthlyActivity.map((m) => m.total), 1);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {/* Top 4 Metric Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatsCard
           title="Books Read"
           value={books.length}
@@ -73,14 +73,14 @@ export default function StatsSection({ books, articles }: StatsSectionProps) {
       {allItems.length > 0 && (
         <>
           {/* Highlights Row */}
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
             {highlights.longestBook && (
-              <div className="whimsical-card p-6">
+              <div className="whimsical-card p-4 sm:p-6">
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 text-xs font-semibold mb-2">
                   <IconSparkles size={12} className="text-pink-500" />
                   <span>The Longest Read</span>
                 </div>
-                <h3 className="text-lg font-bold font-serif text-pink-950 tracking-tight">
+                <h3 className="text-base sm:text-lg font-bold font-serif text-pink-950 tracking-tight">
                   {highlights.longestBook.title}
                 </h3>
                 <p className="mt-1 text-xs font-sans text-pink-700">
@@ -93,12 +93,12 @@ export default function StatsSection({ books, articles }: StatsSectionProps) {
             )}
 
             {highlights.mostRecentItem && (
-              <div className="whimsical-card p-6">
+              <div className="whimsical-card p-4 sm:p-6">
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 text-xs font-semibold mb-2">
                   <IconHeart size={12} className="text-purple-500 fill-purple-500" />
                   <span>Just Finished</span>
                 </div>
-                <h3 className="text-lg font-bold font-serif text-pink-950 tracking-tight">
+                <h3 className="text-base sm:text-lg font-bold font-serif text-pink-950 tracking-tight">
                   {highlights.mostRecentItem.title}
                 </h3>
                 <p className="mt-1 text-xs font-sans text-pink-700">
@@ -113,39 +113,39 @@ export default function StatsSection({ books, articles }: StatsSectionProps) {
 
           {/* Reading Activity Timeline */}
           {monthlyActivity.length > 0 && (
-            <div className="whimsical-card p-6 sm:p-7">
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-pink-100 pb-4">
+            <div className="whimsical-card p-4 sm:p-7">
+              <div className="mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-2.5 border-b border-pink-100 pb-3 sm:pb-4">
                 <div>
-                  <h3 className="text-base font-bold font-serif text-pink-950 flex items-center gap-2">
+                  <h3 className="text-sm sm:text-base font-bold font-serif text-pink-950 flex items-center gap-2">
                     <IconSparkles size={16} className="text-pink-500" />
                     <span>Reading Velocity</span>
                   </h3>
-                  <p className="text-xs font-sans text-pink-600/80">
+                  <p className="text-[11px] sm:text-xs font-sans text-pink-600/80">
                     Monthly reading pace over time
                   </p>
                 </div>
-                <div className="flex items-center gap-4 text-xs font-sans font-semibold">
-                  <span className="flex items-center gap-1.5 text-pink-900">
-                    <span className="inline-block h-2.5 w-2.5 rounded-full bg-gradient-to-r from-pink-400 to-rose-500 shadow-2xs" />
+                <div className="flex items-center gap-3 sm:gap-4 text-xs font-sans font-semibold">
+                  <span className="flex items-center gap-1 text-pink-900">
+                    <span className="inline-block h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-gradient-to-r from-pink-400 to-rose-500 shadow-2xs" />
                     Books
                   </span>
-                  <span className="flex items-center gap-1.5 text-pink-900">
-                    <span className="inline-block h-2.5 w-2.5 rounded-full bg-gradient-to-r from-purple-400 to-indigo-400 shadow-2xs" />
+                  <span className="flex items-center gap-1 text-pink-900">
+                    <span className="inline-block h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-gradient-to-r from-purple-400 to-indigo-400 shadow-2xs" />
                     Articles
                   </span>
                 </div>
               </div>
 
-              <div className="space-y-3.5">
+              <div className="space-y-3 sm:space-y-3.5">
                 {monthlyActivity.map((month) => {
                   const bookWidth = (month.books / maxMonthlyTotal) * 100;
                   const articleWidth = (month.articles / maxMonthlyTotal) * 100;
                   return (
-                    <div key={month.monthKey} className="flex items-center gap-3.5 text-xs font-sans">
-                      <span className="w-20 shrink-0 font-medium text-pink-900/80">
+                    <div key={month.monthKey} className="flex items-center gap-2 sm:gap-3.5 text-xs font-sans">
+                      <span className="w-16 sm:w-20 shrink-0 font-medium text-pink-900/80 text-[11px] sm:text-xs truncate">
                         {month.label}
                       </span>
-                      <div className="flex h-5 flex-1 overflow-hidden rounded-full p-0.5 bg-pink-100/70 border border-pink-200/60 shadow-inner">
+                      <div className="flex h-4 sm:h-5 flex-1 overflow-hidden rounded-full p-0.5 bg-pink-100/70 border border-pink-200/60 shadow-inner">
                         {month.books > 0 && (
                           <div
                             style={{
@@ -165,7 +165,7 @@ export default function StatsSection({ books, articles }: StatsSectionProps) {
                           />
                         )}
                       </div>
-                      <span className="w-12 shrink-0 text-right font-bold text-pink-950 font-mono">
+                      <span className="w-8 sm:w-12 shrink-0 text-right font-bold text-pink-950 font-mono text-[11px] sm:text-xs">
                         {month.total}
                       </span>
                     </div>
@@ -176,9 +176,9 @@ export default function StatsSection({ books, articles }: StatsSectionProps) {
           )}
 
           {/* Genre Breakdown & Rating Distribution */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2">
             {/* Genre Breakdown */}
-            <div className="whimsical-card p-6 sm:p-7">
+            <div className="whimsical-card p-4 sm:p-7">
               <h3 className="text-base font-bold font-serif text-pink-950 flex items-center gap-2">
                 <IconSparkles size={16} className="text-pink-500" />
                 <span>Favorite Genres</span>

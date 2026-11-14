@@ -41,20 +41,22 @@ export default function Header() {
                 </span>
                 <span className="text-xs text-pink-400 font-serif select-none hidden sm:inline">✦</span>
               </Link>
-              <Navigation />
+              <div className="hidden md:flex items-center">
+                <Navigation />
+              </div>
             </div>
 
             {status === 'loading' ? (
-              <div className="px-4 py-1.5 text-xs font-sans text-pink-400 animate-pulse">
+              <div className="px-3 py-1.5 text-xs font-sans text-pink-400 animate-pulse">
                 Loading...
               </div>
             ) : isAuthenticated ? (
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 sm:gap-3">
                 {profileHref ? (
                   <Link
                     href={profileHref}
                     title="View your public bookshelf"
-                    className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3.5 transition-all hover:bg-pink-50 border border-pink-200/80 bg-white/90 shadow-2xs group"
+                    className="flex items-center gap-2 rounded-full py-1 pl-1 pr-2.5 sm:pr-3.5 transition-all hover:bg-pink-50 border border-pink-200/80 bg-white/90 shadow-2xs group"
                   >
                     {session.user?.image ? (
                       <img
@@ -69,13 +71,13 @@ export default function Header() {
                         {(session.user?.displayName || session.user?.username || 'U').charAt(0).toUpperCase()}
                       </span>
                     )}
-                    <span className="text-xs font-sans font-semibold text-pink-900 group-hover:text-pink-600 transition-colors">
+                    <span className="text-xs font-sans font-semibold text-pink-900 group-hover:text-pink-600 transition-colors max-w-[80px] sm:max-w-none truncate">
                       {session.user?.displayName || session.user?.username || 'User'}
                     </span>
                   </Link>
                 ) : (
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-sans font-semibold text-pink-900">
+                    <span className="text-xs font-sans font-semibold text-pink-900 max-w-[80px] sm:max-w-none truncate">
                       {session.user?.displayName || session.user?.username || 'User'}
                     </span>
                   </div>
@@ -83,16 +85,17 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-sans font-medium text-pink-700 bg-white/80 hover:bg-pink-50 border border-pink-200/80 shadow-2xs hover:text-pink-900 transition-all active:translate-y-[1px]"
+                  title="Sign Out"
+                  className="flex items-center gap-1.5 rounded-full px-2.5 sm:px-3.5 py-1.5 text-xs font-sans font-medium text-pink-700 bg-white/80 hover:bg-pink-50 border border-pink-200/80 shadow-2xs hover:text-pink-900 transition-all active:translate-y-[1px]"
                 >
                   <IconLogout size={13} className="text-pink-500" />
-                  <span>Sign Out</span>
+                  <span className="hidden sm:inline">Sign Out</span>
                 </button>
               </div>
             ) : (
               <Link
                 href="/login"
-                className="whimsical-btn-primary text-xs py-2 px-4.5"
+                className="whimsical-btn-primary text-xs py-2 px-3.5 sm:px-4.5"
               >
                 <IconLogin size={14} />
                 <span>Sign In</span>

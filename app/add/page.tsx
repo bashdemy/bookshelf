@@ -191,13 +191,13 @@ export default function AddPage() {
   };
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
-      <div className="border-b border-pink-100 pb-6">
+    <main className="mx-auto max-w-3xl px-4 py-6 sm:py-10 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+      <div className="border-b border-pink-100 pb-4 sm:pb-6">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/80 text-pink-700 text-xs font-semibold mb-2 shadow-2xs">
           <IconSparkles size={13} className="text-pink-500" />
           <span>Catalog & Accession</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-bold font-serif tracking-tight text-pink-950">
+        <h1 className="text-2xl sm:text-4xl font-bold font-serif tracking-tight text-pink-950">
           Log a New Book or Article
         </h1>
         <p className="mt-1 text-xs font-sans text-pink-700/80 max-w-2xl">
@@ -214,7 +214,7 @@ export default function AddPage() {
       )}
 
       {!formData && suggestions.length === 0 ? (
-        <div className="whimsical-card p-6 sm:p-8">
+        <div className="whimsical-card p-4 sm:p-8">
           <label htmlFor="description" className="mb-2.5 block text-xs font-sans font-bold uppercase tracking-wider text-pink-900">
             Describe the read or paste an article link
           </label>
@@ -226,7 +226,7 @@ export default function AddPage() {
             className="min-h-[120px] w-full bg-white/95 p-3.5 text-xs font-sans leading-relaxed rounded-2xl border border-pink-200 text-pink-950 placeholder:text-pink-300 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200 shadow-xs"
             disabled={isProcessing}
           />
-          <div className="mt-5 flex gap-3">
+          <div className="mt-5 flex flex-col sm:flex-row gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={handleManualEntry}
