@@ -170,17 +170,13 @@ async function updateDb(dbUrl: string, name: string) {
 }
 
 async function main() {
-  const devUrl = process.env.DATABASE_URL;
-  if (!devUrl) {
-    console.error('DATABASE_URL is missing in .env.local');
+  const dbUrl = process.env.DATABASE_URL;
+  if (!dbUrl) {
+    console.error('DATABASE_URL is missing in environment');
     process.exit(1);
   }
 
-  const updates = await updateDb(devUrl, 'development branch');
-
-  // Also update production branch
-  const prodUrl = 'postgresql://neondb_owner:npg_FJjR3v0bhmCq@ep-fragrant-morning-a7iwwn5l-pooler.ap-southeast-2.aws.neon.tech/neondb?channel_binding=require&sslmode=require';
-  await updateDb(prodUrl, 'production branch');
+  const updates = await updateDb(dbUrl, 'target database');
 
   // Now update lib/shelf-data.ts with these dates and ratings
   const updateMap = new Map(updates.map(u => [u.title.toLowerCase(), u]));

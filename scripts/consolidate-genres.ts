@@ -187,14 +187,13 @@ async function consolidate(dbUrl: string, name: string) {
 }
 
 async function main() {
-  const devUrl = process.env.DATABASE_URL;
-  if (devUrl) {
-    await consolidate(devUrl, 'development branch');
+  const dbUrl = process.env.DATABASE_URL;
+  if (!dbUrl) {
+    console.error('DATABASE_URL is not set. Please provide DATABASE_URL.');
+    process.exit(1);
   }
 
-  // Also update production branch
-  const prodUrl = 'postgresql://neondb_owner:npg_FJjR3v0bhmCq@ep-fragrant-morning-a7iwwn5l-pooler.ap-southeast-2.aws.neon.tech/neondb?channel_binding=require&sslmode=require';
-  await consolidate(prodUrl, 'production branch');
+  await consolidate(dbUrl, 'target database');
 }
 
 if (process.argv[1] && process.argv[1].endsWith('consolidate-genres.ts')) {
