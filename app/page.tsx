@@ -53,22 +53,28 @@ export default async function Home() {
           bashdemy&apos;s Bookshelf
         </h1>
 
-        <div className="mx-auto mt-7 sm:mt-9 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 font-sans">
+        <div className="mx-auto mt-7 sm:mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:gap-x-9 font-sans">
           {[
-            { value: stats.bookCount, label: 'books' },
-            { value: stats.totalPages.toLocaleString(), label: 'pages read' },
-            { value: stats.articleCount, label: 'articles' },
-          ].map((s) => (
-            <div
-              key={s.label}
-              className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 border border-[#EBDDE2] shadow-xs"
-            >
-              <span className="font-serif font-medium text-lg sm:text-xl text-[#2E1F24] tabular-nums">
-                {s.value}
-              </span>
-              <span className="text-[11px] sm:text-xs text-[#8C7078] font-medium">
-                {s.label}
-              </span>
+            { value: stats.bookCount, label: 'books', href: '/books' },
+            { value: stats.totalPages.toLocaleString(), label: 'pages read', href: '/stats' },
+            { value: stats.articleCount, label: 'articles', href: '/articles' },
+          ].map((s, idx) => (
+            <div key={s.label} className="flex items-center gap-6 sm:gap-9">
+              {idx > 0 && (
+                <span className="h-3.5 w-px bg-[#E0CCD3] select-none hidden sm:inline-block" aria-hidden="true" />
+              )}
+              <Link
+                href={s.href}
+                className="group relative inline-flex items-baseline gap-2 py-1 transition-transform duration-300 ease-out hover:-translate-y-0.5"
+              >
+                <span className="font-serif font-medium text-2xl sm:text-[28px] text-[#2E1F24] tabular-nums transition-all duration-300 ease-out group-hover:text-[#9C6273] group-hover:scale-105 origin-bottom">
+                  {s.value}
+                </span>
+                <span className="text-xs sm:text-[13px] text-[#8C7078] font-medium tracking-wide transition-colors duration-300 group-hover:text-[#4A2934]">
+                  {s.label}
+                </span>
+                <span className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px origin-center scale-x-0 bg-gradient-to-r from-transparent via-[#C4A46E] to-transparent transition-transform duration-300 ease-out group-hover:scale-x-100" />
+              </Link>
             </div>
           ))}
         </div>
