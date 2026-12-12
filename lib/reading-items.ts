@@ -19,6 +19,25 @@ interface RawReadingItemRow {
   tags: string[];
 }
 
+const MAX_TAGS_PER_ITEM = 15;
+const MAX_TAG_LENGTH = 40;
+const MAX_URL_LENGTH = 2048;
+
+export function sanitizeHttpUrl(raw: unknown): string | undefined {
+  if (!raw || typeof raw !== 'string') return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.length > MAX_URL_LENGTH) return undefined;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return undefined;
+    }
+    return parsed.toString();
+  } catch {
+    return undefined;
+  }
+}
+
 export function normalizeReadingItemInput(
   input: Record<string, unknown>
 ): Omit<ReadingItem, 'id'> {
@@ -33,10 +52,16 @@ export function normalizeReadingItemInput(
     rating: input.rating ? Number(input.rating) : undefined,
     genre: input.genre ? String(input.genre).trim() : undefined,
     tags: Array.isArray(input.tags)
-      ? input.tags.map((t) => String(t).trim()).filter(Boolean)
+      ? Array.from(
+          new Set(
+            input.tags
+              .map((t) => String(t).trim().slice(0, MAX_TAG_LENGTH))
+              .filter(Boolean)
+          )
+        ).slice(0, MAX_TAGS_PER_ITEM)
       : undefined,
     description: input.description ? String(input.description).trim() : undefined,
-    url: input.url ? String(input.url).trim() : undefined,
+    url: sanitizeHttpUrl(input.url),
   };
 }
 

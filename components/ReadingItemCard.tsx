@@ -425,7 +425,7 @@ export default function ReadingItemCard({
 
             <div className="flex-1 min-w-0">
               <h3 className="font-serif font-medium text-lg sm:text-[19px] leading-snug tracking-[-0.01em] text-[#2E1F24] group-hover:text-[#9C6273] transition-colors">
-                {item.url ? (
+                {item.url && /^https?:\/\//i.test(item.url) ? (
                   <a
                     href={item.url}
                     target="_blank"
@@ -480,7 +480,7 @@ export default function ReadingItemCard({
                 Finished{' '}
                 <span className="font-medium text-[#4A2934]">{formatReadDate(item.readDate)}</span>
               </span>
-              {item.url ? (
+              {item.url && /^https?:\/\//i.test(item.url) ? (
                 <a
                   href={item.url}
                   target="_blank"

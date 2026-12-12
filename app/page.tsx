@@ -46,7 +46,7 @@ export default async function Home() {
   ];
 
   const heroHeader = (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
+    <div className="flex flex-col gap-2.5 sm:flex-row sm:items-baseline sm:justify-between border-b border-[#EBDDE2] pb-4">
       <h1 className="font-serif italic font-normal text-4xl sm:text-5xl xl:text-[54px] leading-[1.04] tracking-[-0.015em] text-[#2E1F24]">
         bashdemy&apos;s Bookshelf
       </h1>

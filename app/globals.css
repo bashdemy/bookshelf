@@ -287,22 +287,16 @@ h1, h2, h3, h4 {
   transform: translateY(-1px);
 }
 
-/* Shelf Backwall & Satin Ivory Plank */
-.shelf-back {
-  background: linear-gradient(180deg, #F6EEF0 0%, #EFE3E7 100%);
-  background-image:
-    radial-gradient(ellipse 70% 55% at 50% 25%, rgba(255, 255, 255, 0.75), transparent),
-    repeating-linear-gradient(90deg, rgba(166, 107, 123, 0.035) 0 1px, transparent 1px 16px);
-}
-
+/* Floating Frameless Shelf Plank */
 .shelf-plank {
-  height: 11px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F2E7EA 55%, #DFC8D0 100%);
+  height: 10px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4EAED 55%, #DFC8D0 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 6px 14px -4px rgba(62, 34, 44, 0.16);
-  border-bottom: 1px solid rgba(166, 107, 123, 0.24);
-  border-radius: 0 0 6px 6px;
+    0 12px 24px -6px rgba(62, 34, 44, 0.16),
+    0 3px 6px -2px rgba(62, 34, 44, 0.08);
+  border-bottom: 1px solid rgba(166, 107, 123, 0.2);
+  border-radius: 2px 2px 6px 6px;
 }
 
 /* Book Spines with smooth lift */
@@ -326,10 +320,10 @@ h1, h2, h3, h4 {
    ================================================================ */
 @keyframes pedestalBookSpin {
   0% {
-    transform: rotateX(-7deg) rotateY(-22deg);
+    transform: rotateX(-5deg) rotateY(0deg);
   }
   100% {
-    transform: rotateX(-7deg) rotateY(338deg);
+    transform: rotateX(-5deg) rotateY(360deg);
   }
 }
 
