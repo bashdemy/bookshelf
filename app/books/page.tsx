@@ -11,7 +11,7 @@ export default async function BooksPage() {
   const books = await getBooksByUser(userId);
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-6 sm:py-10 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+    <main className="w-full px-5 sm:px-8 lg:px-12 pt-5 pb-12 space-y-14">
       <InteractiveBookshelf />
 
       <ReadingSection

@@ -13,7 +13,7 @@ export default function Footer() {
         background: 'linear-gradient(180deg, rgba(250, 246, 247, 0.2) 0%, rgba(244, 233, 236, 0.55) 100%)',
       }}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col items-center justify-between gap-4 text-xs sm:flex-row text-[#6C525B]">
           <div className="flex items-center gap-2.5 font-sans">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F4E9EC] text-[#9C6273] border border-[#EBDDE2]">

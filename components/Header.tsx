@@ -26,7 +26,7 @@ export default function Header() {
           boxShadow: '0 2px 16px -6px rgba(62, 34, 44, 0.06)',
         }}
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-5 sm:px-8 lg:px-12">
           <div className="flex h-16 items-center justify-between">
             <div className="flex items-center gap-6 lg:gap-10">
               <Link

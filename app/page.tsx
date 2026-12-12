@@ -45,42 +45,44 @@ export default async function Home() {
     },
   ];
 
+  const heroHeader = (
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
+      <h1 className="font-serif italic font-normal text-4xl sm:text-5xl xl:text-[54px] leading-[1.04] tracking-[-0.015em] text-[#2E1F24]">
+        bashdemy&apos;s Bookshelf
+      </h1>
+
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-7 font-sans shrink-0">
+        {[
+          { value: stats.bookCount, label: 'books', href: '/books' },
+          { value: stats.totalPages.toLocaleString(), label: 'pages read', href: '/stats' },
+          { value: stats.articleCount, label: 'articles', href: '/articles' },
+        ].map((s, idx) => (
+          <div key={s.label} className="flex items-center gap-5 sm:gap-7">
+            {idx > 0 && (
+              <span className="h-3 w-px bg-[#E0CCD3] select-none hidden sm:inline-block" aria-hidden="true" />
+            )}
+            <Link
+              href={s.href}
+              className="group relative inline-flex items-baseline gap-1.5 py-0.5 transition-transform duration-300 ease-out hover:-translate-y-0.5"
+            >
+              <span className="font-serif font-medium text-xl sm:text-2xl text-[#2E1F24] tabular-nums transition-all duration-300 ease-out group-hover:text-[#9C6273] group-hover:scale-105 origin-bottom">
+                {s.value}
+              </span>
+              <span className="text-xs text-[#8C7078] font-medium tracking-wide transition-colors duration-300 group-hover:text-[#4A2934]">
+                {s.label}
+              </span>
+              <span className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px origin-center scale-x-0 bg-gradient-to-r from-transparent via-[#C4A46E] to-transparent transition-transform duration-300 ease-out group-hover:scale-x-100" />
+            </Link>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:py-12 sm:px-6 lg:px-8 space-y-12 sm:space-y-20">
-      <section className="mx-auto max-w-3xl pt-4 sm:pt-8 pb-2 text-center">
-        <h1 className="font-serif italic font-normal text-5xl sm:text-6xl md:text-7xl leading-[1.06] tracking-[-0.015em] text-[#2E1F24] px-2">
-          bashdemy&apos;s Bookshelf
-        </h1>
-
-        <div className="mx-auto mt-7 sm:mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:gap-x-9 font-sans">
-          {[
-            { value: stats.bookCount, label: 'books', href: '/books' },
-            { value: stats.totalPages.toLocaleString(), label: 'pages read', href: '/stats' },
-            { value: stats.articleCount, label: 'articles', href: '/articles' },
-          ].map((s, idx) => (
-            <div key={s.label} className="flex items-center gap-6 sm:gap-9">
-              {idx > 0 && (
-                <span className="h-3.5 w-px bg-[#E0CCD3] select-none hidden sm:inline-block" aria-hidden="true" />
-              )}
-              <Link
-                href={s.href}
-                className="group relative inline-flex items-baseline gap-2 py-1 transition-transform duration-300 ease-out hover:-translate-y-0.5"
-              >
-                <span className="font-serif font-medium text-2xl sm:text-[28px] text-[#2E1F24] tabular-nums transition-all duration-300 ease-out group-hover:text-[#9C6273] group-hover:scale-105 origin-bottom">
-                  {s.value}
-                </span>
-                <span className="text-xs sm:text-[13px] text-[#8C7078] font-medium tracking-wide transition-colors duration-300 group-hover:text-[#4A2934]">
-                  {s.label}
-                </span>
-                <span className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px origin-center scale-x-0 bg-gradient-to-r from-transparent via-[#C4A46E] to-transparent transition-transform duration-300 ease-out group-hover:scale-x-100" />
-              </Link>
-            </div>
-          ))}
-        </div>
-      </section>
-
+    <main className="w-full px-5 sm:px-8 lg:px-12 pt-5 pb-12 space-y-16 sm:space-y-20">
       <section className="w-full">
-        <InteractiveBookshelf />
+        <InteractiveBookshelf heroSlot={heroHeader} />
       </section>
 
       <section className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-3">
@@ -109,26 +111,23 @@ export default async function Home() {
 
       {recentItems.length > 0 && (
         <section className="space-y-8">
-          <div className="text-center">
+          <div className="flex items-end justify-between border-b border-[#EBDDE2] pb-4">
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#2E1F24]">
               Fresh Off the Shelf
             </h2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {recentItems.map((item) => (
-              <ReadingItemCard key={item.id} item={item} canEdit={!!user} />
-            ))}
-          </div>
-
-          <div className="text-center pt-2">
             <Link
               href="/books"
-              className="whimsical-btn-secondary text-xs py-2.5 px-6"
+              className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-[#804B5B] hover:text-[#2E1F24] transition-colors"
             >
               <span>Explore all {stats.bookCount} books</span>
               <IconArrowRight size={14} />
             </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {recentItems.map((item) => (
+              <ReadingItemCard key={item.id} item={item} canEdit={!!user} />
+            ))}
           </div>
         </section>
       )}

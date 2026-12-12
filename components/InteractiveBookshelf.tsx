@@ -9,7 +9,6 @@ import {
   IconX,
   IconStarFilled,
   IconBooks,
-  IconSparkles,
   IconCards,
 } from '@tabler/icons-react';
 import {
@@ -25,6 +24,7 @@ interface InteractiveBookshelfProps {
   onSelectBook?: (book: PhysicalBook) => void;
   className?: string;
   initialSection?: string;
+  heroSlot?: React.ReactNode;
 }
 
 interface ShelfHotspot {
@@ -52,6 +52,7 @@ export default function InteractiveBookshelf({
   onSelectBook,
   className = '',
   initialSection = 'all',
+  heroSlot,
 }: InteractiveBookshelfProps) {
   const [activeSection, setActiveSection] = useState<string>(initialSection);
   const [zoomedSection, setZoomedSection] = useState<string | null>(null);
@@ -59,8 +60,7 @@ export default function InteractiveBookshelf({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBook, setSelectedBook] = useState<PhysicalBook | null>(null);
   const [drawerMode, setDrawerMode] = useState<'shelf' | 'cards'>('shelf');
-  const [mobileView, setMobileView] = useState<'shelves' | 'photo'>('shelves');
-  const pedestalAnchorRef = useRef<HTMLDivElement | null>(null);
+  const rightScrollRef = useRef<HTMLDivElement | null>(null);
 
   const sectionsList: ShelfSectionInfo[] = useMemo(
     () => [
@@ -131,24 +131,8 @@ export default function InteractiveBookshelf({
     setSelectedBook(isDeselecting ? null : book);
     if (onSelectBook) onSelectBook(book);
 
-    if (!isDeselecting && typeof window !== 'undefined' && window.innerWidth >= 1024) {
-      requestAnimationFrame(() => {
-        const el = pedestalAnchorRef.current;
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.top < 84 || rect.top > window.innerHeight * 0.55) {
-          const lenis = (
-            window as Window & {
-              __lenis?: { scrollTo: (target: HTMLElement, opts?: { offset?: number; duration?: number }) => void };
-            }
-          ).__lenis;
-          if (lenis) {
-            lenis.scrollTo(el, { offset: -96, duration: 1.0 });
-          } else {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }
-      });
+    if (!isDeselecting && rightScrollRef.current && window.innerWidth >= 1024) {
+      rightScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -159,6 +143,10 @@ export default function InteractiveBookshelf({
     } else {
       setZoomedSection(sectionKey);
       setActiveSection(sectionKey);
+      setSelectedGenre('all');
+      if (rightScrollRef.current && window.innerWidth >= 1024) {
+        rightScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
   };
 
@@ -169,199 +157,214 @@ export default function InteractiveBookshelf({
 
   return (
     <div
-      className={`relative rounded-[28px] overflow-hidden bg-white/95 border border-[#EBDDE2] shadow-[0_18px_48px_-16px_rgba(62,34,44,0.09)] ${className}`}
+      className={`grid grid-cols-1 lg:grid-cols-[auto_minmax(0,1fr)] gap-6 lg:gap-10 xl:gap-12 items-start lg:h-[calc(100vh-5.75rem)] lg:min-h-[540px] lg:max-h-[860px] ${className}`}
     >
-      <div className="relative flex flex-col gap-4 px-5 pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-6 md:flex-row md:items-end md:justify-between border-b border-[#F1E6EA]">
-        <div>
-          <h2 className="font-serif italic text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-[#2E1F24]">
-            you guys look at all the books i got
-          </h2>
-        </div>
+      {/* Column 1: Image First, exact 3:4 aspect ratio sized to fit cleanly on one screen */}
+      <div className="flex justify-center lg:justify-start">
+        <div className="relative w-[min(88vw,calc(58vh*0.75),360px)] lg:w-[min(42vw,calc((100vh-5.75rem)*0.75),645px)] aspect-[3/4] rounded-2xl overflow-hidden select-none bg-[#F4E9EC] shadow-[0_20px_50px_-16px_rgba(62,34,44,0.22)]">
+          <div
+            className="absolute inset-0 transition-transform duration-700 ease-out will-change-transform"
+            style={{
+              transformOrigin: zoomedSection ? SHELF_HOTSPOTS[zoomedSection]?.zoomOrigin : '50% 50%',
+              transform: zoomedSection ? 'scale(2.35)' : 'scale(1)',
+            }}
+          >
+            <Image
+              src="/bookshelf_web.jpg"
+              alt="Personal physical bookcase"
+              fill
+              priority
+              className="object-cover"
+              sizes="(max-width: 1024px) 92vw, 44vw"
+            />
 
-        <div className="flex flex-wrap items-center gap-2.5">
+            <div className="pointer-events-none absolute inset-0 bg-[#B37B8B]/[0.04] mix-blend-multiply" />
+
+            {Object.entries(SHELF_HOTSPOTS).map(([key, spot]) => {
+              const isActive = zoomedSection === key || activeSection === key;
+              const sectionInfo = SHELF_SECTIONS[key];
+              const count = booksBySection[key]?.length || 0;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => handleSectionClick(key)}
+                  aria-label={`View ${sectionInfo?.title || `Shelf ${spot.roman}`} (${count} books)`}
+                  className={`group absolute cursor-pointer rounded-lg transition-all duration-200 focus:outline-none ${
+                    isActive
+                      ? 'bg-[#B37B8B]/20 ring-2 ring-[#E8D5DB] ring-offset-1 ring-offset-white/60'
+                      : 'hover:bg-[#B37B8B]/15 hover:ring-1 hover:ring-white/80'
+                  }`}
+                  style={{
+                    left: `${spot.x}%`,
+                    top: `${spot.y}%`,
+                    width: `${spot.width}%`,
+                    height: `${spot.height}%`,
+                  }}
+                >
+                  <span className="pointer-events-none absolute top-1.5 left-1.5 rounded-full px-2 py-0.5 text-[10px] font-sans font-semibold tracking-wider bg-white/92 text-[#4A2934] shadow-xs">
+                    {spot.roman}
+                  </span>
+                  <span className="pointer-events-none absolute bottom-1.5 right-1.5 flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-sans font-medium text-[#4A2934] opacity-0 group-hover:opacity-100 shadow-xs transition-opacity">
+                    {zoomedSection === key ? <IconZoomOut size={11} /> : <IconZoomIn size={11} />}
+                    <span>{zoomedSection === key ? 'Full view' : `${count} books`}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
           {zoomedSection && (
             <button
               type="button"
               onClick={showAll}
-              className="whimsical-btn-secondary text-xs py-2 px-3.5"
+              className="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-sans font-medium text-[#4A2934] shadow-md transition-colors hover:bg-white cursor-pointer"
             >
-              <IconZoomOut size={14} />
+              <IconZoomOut size={13} />
               <span>Full View</span>
             </button>
           )}
-          <div className="relative flex items-center w-full sm:w-auto">
-            <IconSearch size={14} className="absolute left-3.5 text-[#B37B8B] pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by title or author…"
-              className="w-full sm:w-64 rounded-full border border-[#EBDDE2] bg-[#FAF6F7] pl-9 pr-8 py-2 text-xs font-sans text-[#2E1F24] placeholder:text-[#A88D96] focus:border-[#C395A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E8D5DB]/70 transition-all"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3 text-[#987E87] hover:text-[#2E1F24]"
-                aria-label="Clear search"
-              >
-                <IconX size={13} />
-              </button>
-            )}
+        </div>
+      </div>
+
+      {/* Column 2: Borderless Books & Controls fitted to the same screen */}
+      <div className="flex flex-col min-w-0 w-full lg:h-full">
+        {heroSlot && <div className="mb-4 sm:mb-5 shrink-0">{heroSlot}</div>}
+
+        {/* Shelf Header, Search & Mode Switch */}
+        <div className="shrink-0 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3.5 border-b border-[#EBDDE2]">
+          <div className="min-w-0">
+            <h2 className="font-serif italic text-2xl sm:text-3xl font-normal tracking-[-0.01em] text-[#2E1F24]">
+              you guys look at all the books i got
+            </h2>
+            <p className="mt-0.5 text-xs font-sans text-[#8C7078]">
+              {currentSection
+                ? `${SHELF_SECTIONS[currentSection]?.title} — ${SHELF_SECTIONS[currentSection]?.description}`
+                : 'Click any square on the bookcase to view its books, or tap a spine to inspect it'}
+            </p>
           </div>
-        </div>
-      </div>
 
-      <div className="flex lg:hidden items-center justify-center p-2.5 bg-[#FAF6F7] border-b border-[#F1E6EA]">
-        <div className="flex rounded-full bg-white p-1 border border-[#EBDDE2] shadow-2xs">
-          <button
-            type="button"
-            onClick={() => setMobileView('shelves')}
-            className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-sans font-medium transition-all ${
-              mobileView === 'shelves'
-                ? 'text-white shadow-xs'
-                : 'text-[#6C525B] hover:text-[#2E1F24]'
-            }`}
-            style={mobileView === 'shelves' ? { background: 'var(--gradient-primary)' } : undefined}
-          >
-            <IconBooks size={14} />
-            <span>Spines & Shelves</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setMobileView('photo')}
-            className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-sans font-medium transition-all ${
-              mobileView === 'photo'
-                ? 'text-white shadow-xs'
-                : 'text-[#6C525B] hover:text-[#2E1F24]'
-            }`}
-            style={mobileView === 'photo' ? { background: 'var(--gradient-primary)' } : undefined}
-          >
-            <IconSparkles size={14} />
-            <span>Photo Case</span>
-          </button>
-        </div>
-      </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="relative flex items-center flex-1 sm:flex-initial">
+              <IconSearch size={14} className="absolute left-3 text-[#B37B8B] pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search title or author…"
+                className="w-full sm:w-48 rounded-full border border-[#EBDDE2] bg-white/80 pl-8 pr-7 py-1.5 text-xs font-sans text-[#2E1F24] placeholder:text-[#A88D96] focus:border-[#C395A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E8D5DB]/70 transition-all"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-2.5 text-[#987E87] hover:text-[#2E1F24]"
+                  aria-label="Clear search"
+                >
+                  <IconX size={12} />
+                </button>
+              )}
+            </div>
 
-      <div className="flex items-center gap-1.5 overflow-x-auto smooth-scroll-x no-scrollbar px-5 sm:px-8 py-3.5 text-xs bg-[#FAF6F7]/80 border-b border-[#F1E6EA]">
-        <button
-          type="button"
-          onClick={showAll}
-          className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-sans font-medium whitespace-nowrap transition-all ${
-            activeSection === 'all' && !zoomedSection
-              ? 'text-white shadow-xs'
-              : 'bg-white text-[#6C525B] border border-[#EBDDE2] hover:border-[#D7B9C3] hover:text-[#2E1F24]'
-          }`}
-          style={activeSection === 'all' && !zoomedSection ? { background: 'var(--gradient-primary)' } : undefined}
-        >
-          <IconBooks size={13} />
-          <span className="tabular-nums">All Shelves ({PHYSICAL_SHELF_BOOKS.length})</span>
-        </button>
-        {sectionsList.map((s) => {
-          const isSelected = activeSection === s.id || zoomedSection === s.id;
-          const roman = SHELF_HOTSPOTS[s.id]?.roman || 'I';
-          return (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => handleSectionClick(s.id)}
-              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 font-sans whitespace-nowrap transition-all ${
-                isSelected
-                  ? 'text-white font-medium shadow-xs'
-                  : 'bg-white text-[#6C525B] border border-[#EBDDE2] hover:border-[#D7B9C3] hover:text-[#2E1F24] font-medium'
-              }`}
-              style={isSelected ? { background: 'var(--gradient-primary)' } : undefined}
-            >
-              <span className={`text-[10px] font-semibold tracking-wider ${isSelected ? 'text-[#F3E9D4]' : 'text-[#B37B8B]'}`}>
-                {roman}
-              </span>
-              <span>{s.title.split(' ')[0].replace(',', '')}</span>
-              <span
-                className={`text-[10px] px-1.5 py-0.2 rounded-full tabular-nums ${
-                  isSelected ? 'bg-white/20 text-white' : 'bg-[#F4E9EC] text-[#804B5B]'
-                }`}
-              >
-                {booksBySection[s.id]?.length || 0}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="grid gap-6 sm:gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,375px)_minmax(0,1fr)]">
-        <div className={`lg:sticky lg:top-24 self-start ${mobileView === 'photo' ? 'block' : 'hidden lg:block'}`}>
-          <div
-            className="relative p-2.5 rounded-[24px] shadow-[0_18px_40px_-14px_rgba(62,34,44,0.16)] border border-[#EBDDE2]"
-            style={{
-              background: 'linear-gradient(145deg, #F6ECEF 0%, #FFFFFF 52%, #F4ECE0 100%)',
-            }}
-          >
-            <div className="relative w-full aspect-[3/4] rounded-[16px] overflow-hidden select-none bg-[#F4E9EC] shadow-inner">
-              <div
-                className="absolute inset-0 transition-transform duration-700 ease-out will-change-transform"
-                style={{
-                  transformOrigin: zoomedSection ? SHELF_HOTSPOTS[zoomedSection]?.zoomOrigin : '50% 50%',
-                  transform: zoomedSection ? 'scale(2.35)' : 'scale(1)',
-                }}
-              >
-                <Image
-                  src="/bookshelf_web.jpg"
-                  alt="Personal physical bookcase"
-                  fill
-                  priority
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 375px"
-                />
-
-                <div className="pointer-events-none absolute inset-0 bg-[#B37B8B]/[0.04] mix-blend-multiply" />
-
-                {Object.entries(SHELF_HOTSPOTS).map(([key, spot]) => {
-                  const isActive = zoomedSection === key || activeSection === key;
-                  return (
-                    <div
-                      key={key}
-                      onClick={() => handleSectionClick(key)}
-                      className={`group absolute cursor-pointer rounded-lg transition-all duration-200 ${
-                        isActive
-                          ? 'bg-[#B37B8B]/20 ring-2 ring-[#C395A3] ring-offset-1 ring-offset-white/80'
-                          : 'hover:bg-[#B37B8B]/15 hover:ring-1 hover:ring-[#E8D5DB]'
-                      }`}
-                      style={{
-                        left: `${spot.x}%`,
-                        top: `${spot.y}%`,
-                        width: `${spot.width}%`,
-                        height: `${spot.height}%`,
-                      }}
-                    >
-                      <span className="pointer-events-none absolute top-1.5 left-1.5 rounded-full px-2 py-0.5 text-[9px] font-sans font-semibold tracking-wider bg-white/92 text-[#663A48] shadow-xs border border-[#EBDDE2]">
-                        {spot.roman}
-                      </span>
-                      <span className="pointer-events-none absolute bottom-1.5 right-1.5 flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-sans font-medium text-[#4A2934] opacity-0 group-hover:opacity-100 shadow-xs transition-opacity border border-[#EBDDE2]">
-                        {zoomedSection === key ? <IconZoomOut size={10} /> : <IconZoomIn size={10} />}
-                        {zoomedSection === key ? 'Zoom out' : 'Peek in'}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="flex items-center rounded-full border border-[#EBDDE2] bg-white/80 p-0.5 text-xs">
+              {(
+                [
+                  { id: 'shelf', label: 'Spines', Icon: IconBooks },
+                  { id: 'cards', label: 'Cards', Icon: IconCards },
+                ] as const
+              ).map(({ id, label, Icon }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setDrawerMode(id)}
+                  className={`flex items-center gap-1 rounded-full px-3 py-1 font-sans font-medium transition-all ${
+                    drawerMode === id
+                      ? 'text-white shadow-xs'
+                      : 'text-[#6C525B] hover:text-[#2E1F24]'
+                  }`}
+                  style={drawerMode === id ? { background: 'var(--gradient-primary)' } : undefined}
+                >
+                  <Icon size={12} />
+                  <span>{label}</span>
+                </button>
+              ))}
             </div>
           </div>
+        </div>
 
-          <div className="mt-3 text-center lg:hidden">
+        {/* Shelf Square Quick-Picker & Genre Filter */}
+        <div className="shrink-0 py-3 space-y-2.5 border-b border-[#F1E6EA]">
+          <div className="flex items-center gap-1.5 overflow-x-auto smooth-scroll-x no-scrollbar text-xs">
             <button
               type="button"
-              onClick={() => setMobileView('shelves')}
-              className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-[#804B5B] hover:text-[#2E1F24]"
+              onClick={showAll}
+              className={`flex items-center gap-1.5 rounded-full px-3 py-1 font-sans font-medium whitespace-nowrap transition-all ${
+                activeSection === 'all' && !zoomedSection
+                  ? 'text-white shadow-xs'
+                  : 'bg-white/80 text-[#6C525B] border border-[#EBDDE2] hover:border-[#D7B9C3] hover:text-[#2E1F24]'
+              }`}
+              style={activeSection === 'all' && !zoomedSection ? { background: 'var(--gradient-primary)' } : undefined}
             >
-              <span>View book spines</span>
-              <IconBooks size={13} />
+              <span className="tabular-nums">All ({PHYSICAL_SHELF_BOOKS.length})</span>
             </button>
+            {sectionsList.map((s) => {
+              const isSelected = activeSection === s.id || zoomedSection === s.id;
+              const roman = SHELF_HOTSPOTS[s.id]?.roman || 'I';
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => handleSectionClick(s.id)}
+                  className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 font-sans whitespace-nowrap transition-all ${
+                    isSelected
+                      ? 'text-white font-medium shadow-xs'
+                      : 'bg-white/80 text-[#6C525B] border border-[#EBDDE2] hover:border-[#D7B9C3] hover:text-[#2E1F24] font-medium'
+                  }`}
+                  style={isSelected ? { background: 'var(--gradient-primary)' } : undefined}
+                >
+                  <span className={`text-[10px] font-semibold tracking-wider ${isSelected ? 'text-[#F3E9D4]' : 'text-[#B37B8B]'}`}>
+                    {roman}
+                  </span>
+                  <span>{s.title.split(' ')[0].replace(',', '')}</span>
+                  <span
+                    className={`text-[10px] px-1.5 rounded-full tabular-nums ${
+                      isSelected ? 'bg-white/20 text-white' : 'bg-[#F4E9EC] text-[#804B5B]'
+                    }`}
+                  >
+                    {booksBySection[s.id]?.length || 0}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-1.5 overflow-x-auto smooth-scroll-x no-scrollbar text-[11px] font-sans">
+            {['all', ...availableGenres].map((g) => (
+              <button
+                key={g}
+                type="button"
+                onClick={() => setSelectedGenre(selectedGenre === g ? 'all' : g)}
+                className={`rounded-full px-2.5 py-0.5 font-medium whitespace-nowrap transition-colors ${
+                  selectedGenre === g
+                    ? 'bg-[#804B5B] text-white'
+                    : 'text-[#8C7078] hover:text-[#2E1F24] hover:bg-[#F4E9EC]/80'
+                }`}
+              >
+                {g === 'all' ? 'All genres' : g}
+              </button>
+            ))}
           </div>
         </div>
 
-        <div className={`min-w-0 space-y-6 ${mobileView === 'shelves' ? 'block' : 'hidden lg:block'}`}>
-          <div ref={pedestalAnchorRef} className="hidden lg:block">
-            {selectedBook && (
+        {/* Scrollable Books + Pedestal Area (fits cleanly inside the 1-screen column on desktop) */}
+        <div
+          ref={rightScrollRef}
+          data-lenis-prevent={shelfRows.length > 1 ? '' : undefined}
+          className="flex-1 min-h-0 lg:overflow-y-auto no-scrollbar pt-4 pb-2 space-y-6"
+        >
+          {/* Desktop Illuminated Rotating Pedestal */}
+          {selectedBook && (
+            <div className="hidden lg:block">
               <BookPedestalStage
                 key={selectedBook.id}
                 book={{
@@ -370,94 +373,37 @@ export default function InteractiveBookshelf({
                 }}
                 onClose={() => setSelectedBook(null)}
               />
-            )}
-          </div>
-
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#F1E6EA] pb-3.5">
-            <div>
-              <h4 className="flex items-center gap-2 font-serif text-xl font-medium text-[#2E1F24]">
-                <IconSparkles size={15} className="text-[#C4A46E]" />
-                <span>{currentSection ? SHELF_SECTIONS[currentSection]?.title : 'All Shelves'}</span>
-              </h4>
-              <p className="mt-0.5 text-xs font-sans text-[#8C7078]">
-                {currentSection
-                  ? SHELF_SECTIONS[currentSection]?.description
-                  : 'Select any book to inspect it on the illuminated pedestal'}
-              </p>
             </div>
-            <div className="flex shrink-0 self-start sm:self-auto items-center rounded-full border border-[#EBDDE2] bg-[#FAF6F7] p-0.5 text-xs">
-              {(
-                [
-                  { id: 'shelf', label: 'Spine View', Icon: IconBooks },
-                  { id: 'cards', label: 'Index Cards', Icon: IconCards },
-                ] as const
-              ).map(({ id, label, Icon }) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setDrawerMode(id)}
-                  className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-sans font-medium transition-all ${
-                    drawerMode === id
-                      ? 'text-white shadow-xs'
-                      : 'text-[#6C525B] hover:text-[#2E1F24]'
-                  }`}
-                  style={drawerMode === id ? { background: 'var(--gradient-primary)' } : undefined}
-                >
-                  <Icon size={13} />
-                  <span>{label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5 text-xs font-sans">
-            <span className="mr-1 font-medium text-[#987E87] text-[11px] uppercase tracking-[0.14em]">
-              Filter
-            </span>
-            {['all', ...availableGenres].map((g) => (
-              <button
-                key={g}
-                type="button"
-                onClick={() => setSelectedGenre(selectedGenre === g ? 'all' : g)}
-                className={`rounded-full px-3 py-1 text-[11px] font-sans font-medium transition-all ${
-                  selectedGenre === g
-                    ? 'bg-[#804B5B] text-white shadow-2xs'
-                    : 'bg-[#FAF6F7] text-[#6C525B] border border-[#EBDDE2] hover:border-[#D7B9C3] hover:text-[#2E1F24]'
-                }`}
-              >
-                {g === 'all' ? 'All' : g}
-              </button>
-            ))}
-          </div>
+          )}
 
           {shelfRows.length === 0 && (
-            <div className="py-12 text-center font-sans text-xs text-[#8C7078]">
+            <div className="py-10 text-center font-sans text-xs text-[#8C7078]">
               No books found matching this filter.
             </div>
           )}
 
           {drawerMode === 'shelf' ? (
-            <div className="space-y-8">
+            <div className="space-y-6">
               {shelfRows.map(({ section, books }) => (
                 <div key={section.id} className="group">
                   <div className="mb-2 flex items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={() => handleSectionClick(section.id)}
-                      className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-sans font-medium text-[#4A2934] bg-[#F4E9EC]/90 hover:bg-[#EBDDE2] border border-[#EBDDE2] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-[#4A2934] hover:text-[#9C6273] transition-colors cursor-pointer"
                     >
-                      <span className="text-[#9C6273] font-semibold tracking-wider text-[10px]">
+                      <span className="text-[#9C6273] font-semibold tracking-wider text-[11px]">
                         {SHELF_HOTSPOTS[section.id]?.roman}
                       </span>
-                      <span className="text-[#C395A3]">·</span>
-                      <span>{section.title}</span>
+                      <span className="text-[#D7B9C3]">·</span>
+                      <span className="font-serif text-base font-medium">{section.title}</span>
                     </button>
                     <span className="font-sans text-xs text-[#987E87] tabular-nums">
                       {books.length} {books.length === 1 ? 'book' : 'books'}
                     </span>
                   </div>
 
-                  <div className="shelf-back overflow-x-auto smooth-scroll-x no-scrollbar rounded-t-2xl px-4 sm:px-5 pt-8 shadow-inner border-t border-x border-[#EBDDE2]">
+                  <div className="shelf-back overflow-x-auto smooth-scroll-x no-scrollbar rounded-t-2xl px-4 sm:px-5 pt-7 shadow-inner border-t border-x border-[#EBDDE2]">
                     <div className="flex min-w-max items-end gap-1 pb-1">
                       {books.map((book) => (
                         <BookSpine
@@ -474,7 +420,7 @@ export default function InteractiveBookshelf({
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {shelfRows.flatMap(({ books }) => books).map((book, idx) => {
                 const isSelected = selectedBook?.id === book.id;
                 return (
@@ -482,7 +428,7 @@ export default function InteractiveBookshelf({
                     key={book.id}
                     type="button"
                     onClick={() => handleBookClick(book)}
-                    className={`group relative text-left rounded-2xl border p-4 transition-all duration-200 hover:-translate-y-0.5 bg-white ${
+                    className={`group relative text-left rounded-2xl border p-3.5 transition-all duration-200 hover:-translate-y-0.5 bg-white/90 ${
                       isSelected
                         ? 'border-[#A66B7B] shadow-md ring-2 ring-[#E8D5DB]'
                         : 'border-[#EBDDE2] hover:border-[#D7B9C3] shadow-xs hover:shadow-md'
@@ -501,7 +447,7 @@ export default function InteractiveBookshelf({
                       {book.title}
                     </p>
                     <p className="font-sans text-xs text-[#6C525B] truncate mt-0.5">{book.author}</p>
-                    <div className="mt-3 flex items-center justify-between text-[11px] font-sans text-[#987E87] tabular-nums">
+                    <div className="mt-2.5 flex items-center justify-between text-[11px] font-sans text-[#987E87] tabular-nums">
                       <span>
                         {book.year > 0 ? book.year : `${Math.abs(book.year)} BC`} · {book.pages} pp
                       </span>
@@ -519,6 +465,7 @@ export default function InteractiveBookshelf({
         </div>
       </div>
 
+      {/* Mobile Illuminated Rotating Pedestal Modal */}
       {selectedBook && (
         <div className="lg:hidden">
           <BookPedestalModal
