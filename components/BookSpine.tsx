@@ -398,11 +398,14 @@ export function BookCover({
   book,
   size = 'md',
   className = '',
+  interactiveTilt = false,
 }: {
   book: { title: string; author?: string; spineColor?: string; id?: string };
   size?: 'sm' | 'md' | 'lg';
   className?: string;
+  interactiveTilt?: boolean;
 }) {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 30, active: false });
   const base = getBookSpineColor(book);
 
   const dims =
@@ -412,25 +415,64 @@ export function BookCover({
       ? { width: 158, height: 228, titleSize: 15.5, authorSize: 11.5, pad: 'p-5', inset: 'inset-[11px]' }
       : { width: 124, height: 180, titleSize: 13, authorSize: 10, pad: 'p-4', inset: 'inset-[8px]' };
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!interactiveTilt) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - py) * 18,
+      ry: (px - 0.5) * 20,
+      gx: px * 100,
+      gy: py * 100,
+      active: true,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    if (!interactiveTilt) return;
+    setTilt({ rx: 0, ry: 0, gx: 50, gy: 30, active: false });
+  };
+
   return (
     <div
-      className={`relative shrink-0 overflow-hidden select-none transition-transform duration-300 group-hover:scale-[1.02] group-hover:-translate-y-0.5 ${className}`}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={`relative shrink-0 overflow-hidden select-none ${
+        interactiveTilt ? 'will-change-transform' : 'transition-transform duration-300 group-hover:scale-[1.02] group-hover:-translate-y-0.5'
+      } ${className}`}
       style={{
         width: dims.width,
         height: dims.height,
         borderRadius: '2px 7px 7px 2px',
         backgroundColor: base,
+        transform: interactiveTilt
+          ? `perspective(600px) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) translateY(${tilt.active ? -3 : 0}px)`
+          : undefined,
+        transition: tilt.active
+          ? 'transform 90ms ease-out, box-shadow 200ms ease'
+          : 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease',
         backgroundImage: [
           'linear-gradient(90deg, rgba(34,18,24,0.34) 0%, rgba(34,18,24,0.12) 4%, rgba(255,250,245,0.28) 7%, transparent 14%)',
           'linear-gradient(135deg, rgba(255,250,245,0.22) 0%, transparent 52%, rgba(34,18,24,0.16) 100%)',
           'repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px)',
         ].join(','),
-        boxShadow:
-          size === 'sm'
-            ? '0 8px 18px -4px rgba(62, 34, 44, 0.22), 0 2px 5px rgba(34, 18, 24, 0.08)'
-            : '0 16px 32px -6px rgba(62, 34, 44, 0.26), 0 4px 12px rgba(34, 18, 24, 0.1)',
+        boxShadow: tilt.active
+          ? '0 14px 26px -6px rgba(62, 34, 44, 0.32), 0 4px 10px rgba(34, 18, 24, 0.12)'
+          : size === 'sm'
+          ? '0 8px 18px -4px rgba(62, 34, 44, 0.22), 0 2px 5px rgba(34, 18, 24, 0.08)'
+          : '0 16px 32px -6px rgba(62, 34, 44, 0.26), 0 4px 12px rgba(34, 18, 24, 0.1)',
       }}
     >
+      {interactiveTilt && (
+        <div
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style={{
+            opacity: tilt.active ? 1 : 0,
+            background: `radial-gradient(circle 90px at ${tilt.gx}% ${tilt.gy}%, rgba(255, 246, 224, 0.34), transparent 70%)`,
+          }}
+        />
+      )}
       <div
         className={`absolute ${dims.inset} rounded-[2px] border pointer-events-none`}
         style={{

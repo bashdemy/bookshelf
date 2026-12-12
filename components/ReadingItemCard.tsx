@@ -3,14 +3,9 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  IconBook,
-  IconArticle,
   IconStarFilled,
   IconStar,
-  IconEdit,
-  IconTrash,
   IconExternalLink,
-  IconSparkles,
 } from '@tabler/icons-react';
 import { ReadingItem, ReadingItemType } from '@/types';
 import { formatReadDate } from '@/utils/date';
@@ -34,7 +29,7 @@ function formatYearAndPages(year?: number, pages?: number): string {
 }
 
 const inputClass =
-  'w-full rounded-xl border border-[#EBDDE2] bg-[#FAF6F7] px-3 py-1.5 text-xs font-sans text-[#2E1F24] focus:border-[#C395A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E8D5DB]/70 transition-all';
+  'w-full border-b border-[#E5D4DA] bg-transparent px-1 py-1.5 text-xs font-sans text-[#2E1F24] focus:border-[#9C6273] focus:outline-none transition-colors';
 
 export default function ReadingItemCard({
   item,
@@ -149,30 +144,26 @@ export default function ReadingItemCard({
 
   if (isEditing) {
     return (
-      <article className="flex h-full flex-col rounded-[20px] border border-[#C395A3] bg-white p-5 sm:p-6 shadow-lg">
+      <article className="flex h-full flex-col border-t border-[#C395A3] bg-white/75 p-5">
         <form onSubmit={handleSaveEdit} className="flex flex-1 flex-col space-y-3 text-xs font-sans">
-          <div className="flex items-center justify-between border-b border-[#F1E6EA] pb-2.5">
-            <span className="font-semibold uppercase tracking-[0.14em] text-[11px] text-[#804B5B]">
+          <div className="flex items-center justify-between border-b border-[#EBDDE2] pb-2">
+            <span className="font-medium uppercase tracking-[0.14em] text-[11px] text-[#804B5B]">
               Edit Entry
             </span>
             <select
               value={editForm.type}
               onChange={(e) => setEditForm({ ...editForm, type: e.target.value as ReadingItemType })}
-              className="rounded-full border border-[#EBDDE2] bg-[#FAF6F7] px-2.5 py-1 text-xs font-medium text-[#2E1F24]"
+              className="bg-transparent text-xs font-medium text-[#2E1F24] focus:outline-none"
             >
               <option value="book">Book</option>
               <option value="article">Article</option>
             </select>
           </div>
 
-          {error && (
-            <div className="rounded-xl border border-[#DFB9C2] bg-[#FAF0F2] p-2.5 text-xs text-[#804B5B]">
-              {error}
-            </div>
-          )}
+          {error && <p className="text-xs text-[#804B5B]">{error}</p>}
 
           <div>
-            <label className="mb-1 block font-medium text-[#4A2934]">Title *</label>
+            <label className="block text-[11px] text-[#8C7078]">Title *</label>
             <input
               type="text"
               required
@@ -182,9 +173,9 @@ export default function ReadingItemCard({
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block font-medium text-[#4A2934]">Author</label>
+              <label className="block text-[11px] text-[#8C7078]">Author</label>
               <input
                 type="text"
                 value={editForm.author}
@@ -193,7 +184,7 @@ export default function ReadingItemCard({
               />
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#4A2934]">
+              <label className="block text-[11px] text-[#8C7078]">
                 {editForm.type === 'book' ? 'Pages' : 'Publication'}
               </label>
               {editForm.type === 'book' ? (
@@ -214,9 +205,9 @@ export default function ReadingItemCard({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block font-medium text-[#4A2934]">Year</label>
+              <label className="block text-[11px] text-[#8C7078]">Year</label>
               <input
                 type="number"
                 value={editForm.year}
@@ -225,7 +216,7 @@ export default function ReadingItemCard({
               />
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#4A2934]">Genre</label>
+              <label className="block text-[11px] text-[#8C7078]">Genre</label>
               <input
                 type="text"
                 value={editForm.genre}
@@ -235,9 +226,9 @@ export default function ReadingItemCard({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block font-medium text-[#4A2934]">Read Date *</label>
+              <label className="block text-[11px] text-[#8C7078]">Read Date *</label>
               <input
                 type="date"
                 required
@@ -247,8 +238,8 @@ export default function ReadingItemCard({
               />
             </div>
             <div>
-              <label className="mb-1 block font-medium text-[#4A2934]">Rating</label>
-              <div className="flex items-center gap-0.5 pt-1">
+              <label className="block text-[11px] text-[#8C7078]">Rating</label>
+              <div className="flex items-center gap-0.5 pt-1.5">
                 {[1, 2, 3, 4, 5].map((value) => {
                   const currentRating = editForm.rating ? parseInt(editForm.rating, 10) : 0;
                   const isFilled = value <= currentRating;
@@ -266,9 +257,9 @@ export default function ReadingItemCard({
                       aria-label={`Set rating to ${value}`}
                     >
                       {isFilled ? (
-                        <IconStarFilled size={17} className="text-[#C4A46E]" />
+                        <IconStarFilled size={16} className="text-[#C4A46E]" />
                       ) : (
-                        <IconStar size={17} className="text-[#E5D7DC]" />
+                        <IconStar size={16} className="text-[#E5D7DC]" />
                       )}
                     </button>
                   );
@@ -278,7 +269,7 @@ export default function ReadingItemCard({
           </div>
 
           <div>
-            <label className="mb-1 block font-medium text-[#4A2934]">Link / URL</label>
+            <label className="block text-[11px] text-[#8C7078]">Link / URL</label>
             <input
               type="url"
               value={editForm.url}
@@ -289,7 +280,7 @@ export default function ReadingItemCard({
           </div>
 
           <div>
-            <label className="mb-1 block font-medium text-[#4A2934]">Tags (comma-separated)</label>
+            <label className="block text-[11px] text-[#8C7078]">Tags (comma-separated)</label>
             <input
               type="text"
               value={editForm.tags}
@@ -299,7 +290,7 @@ export default function ReadingItemCard({
           </div>
 
           <div>
-            <label className="mb-1 block font-medium text-[#4A2934]">Notes</label>
+            <label className="block text-[11px] text-[#8C7078]">Notes</label>
             <textarea
               value={editForm.description}
               onChange={(e) => setEditForm({ ...editForm, description: e.target.value })}
@@ -308,23 +299,23 @@ export default function ReadingItemCard({
             />
           </div>
 
-          <div className="mt-auto flex gap-2 pt-2">
+          <div className="mt-auto flex items-center justify-end gap-4 pt-3">
             <button
               type="button"
               onClick={() => {
                 setIsEditing(false);
                 setError(null);
               }}
-              className="whimsical-btn-secondary flex-1 py-2 text-xs"
+              className="text-xs font-medium text-[#8C7078] hover:text-[#2E1F24] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSaving}
-              className="whimsical-btn-primary flex-1 py-2 text-xs disabled:opacity-50"
+              className="text-xs font-medium text-[#804B5B] underline underline-offset-4 hover:text-[#2E1F24] disabled:opacity-50 cursor-pointer"
             >
-              {isSaving ? 'Saving…' : 'Save Changes'}
+              {isSaving ? 'Saving…' : 'Save changes'}
             </button>
           </div>
         </form>
@@ -334,62 +325,59 @@ export default function ReadingItemCard({
 
   return (
     <>
-      <article className="whimsical-card group relative flex h-full flex-col p-5 sm:p-6">
+      <article className="group relative flex h-full flex-col border-t border-[#EBDDE2] pt-5 pb-3 transition-colors hover:border-[#C395A3]">
         <div className="relative flex flex-1 flex-col">
-          <div className="mb-3.5 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-sans font-medium text-[#804B5B] bg-[#F4E9EC] border border-[#EBDDE2]">
-                {isBook ? (
-                  <IconBook size={12} className="text-[#9C6273]" />
-                ) : (
-                  <IconArticle size={12} className="text-[#9C6273]" />
-                )}
-                <span>{isBook ? 'Book' : 'Article'}</span>
-              </span>
-              {item.rating && (
+          {/* Quiet top metadata & inline actions */}
+          <div className="mb-3 flex items-center justify-between gap-2 text-[11px] font-sans">
+            <div className="flex items-center gap-2 text-[#8C7078]">
+              {item.rating ? (
                 <div className="flex items-center gap-0.5 text-[#C4A46E]" title={`${item.rating}/5 stars`}>
                   {Array.from({ length: item.rating }).map((_, i) => (
-                    <IconStarFilled key={i} size={12} />
+                    <IconStarFilled key={i} size={11} />
                   ))}
                 </div>
+              ) : (
+                <span className="uppercase tracking-[0.14em]">{isBook ? 'Book' : 'Article'}</span>
+              )}
+              {item.genre && (
+                <>
+                  <span className="text-[#D7B9C3]">·</span>
+                  <span className="text-[#804B5B]">{item.genre}</span>
+                </>
               )}
             </div>
 
             {canEdit && !isConfirmingDelete && (
-              <div className="flex items-center gap-1 opacity-90 sm:opacity-65 sm:group-hover:opacity-100 transition-opacity">
+              <div className="flex items-center gap-3 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                 <button
                   type="button"
                   onClick={() => setIsEditing(true)}
-                  title="Edit item"
                   aria-label={`Edit ${item.title}`}
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-sans text-[#6C525B] hover:bg-[#F4E9EC] hover:text-[#2E1F24] border border-[#EBDDE2] transition-colors"
+                  className="text-[#8C7078] hover:text-[#2E1F24] transition-colors cursor-pointer"
                 >
-                  <IconEdit size={11} />
-                  <span>Edit</span>
+                  Edit
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsConfirmingDelete(true)}
-                  title="Delete item"
                   aria-label={`Delete ${item.title}`}
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-sans text-[#6C525B] hover:bg-[#FAF0F2] hover:text-[#804B5B] hover:border-[#D7B9C3] border border-[#EBDDE2] transition-colors"
+                  className="text-[#8C7078] hover:text-[#804B5B] transition-colors cursor-pointer"
                 >
-                  <IconTrash size={11} />
-                  <span>Delete</span>
+                  Delete
                 </button>
               </div>
             )}
           </div>
 
           {isConfirmingDelete && (
-            <div className="mb-3 flex items-center justify-between gap-2 rounded-xl p-2.5 text-xs border border-[#D7B9C3] bg-[#FAF5F6]">
-              <span className="font-sans font-medium text-[#4A2934]">Remove this item?</span>
-              <div className="flex gap-1.5">
+            <div className="mb-3 flex items-center justify-between gap-2 border-y border-[#DFB9C2] py-2 text-xs font-sans">
+              <span className="text-[#4A2934]">Remove this item?</span>
+              <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setIsConfirmingDelete(false)}
                   disabled={isDeleting}
-                  className="rounded-full px-3 py-1 font-sans text-[#6C525B] bg-white border border-[#EBDDE2] hover:bg-[#F4E9EC]"
+                  className="text-[#8C7078] hover:text-[#2E1F24] cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -397,7 +385,7 @@ export default function ReadingItemCard({
                   type="button"
                   onClick={handleDelete}
                   disabled={isDeleting}
-                  className="rounded-full bg-[#804B5B] px-3 py-1 font-sans font-medium text-white hover:bg-[#663A48]"
+                  className="font-medium text-[#804B5B] underline underline-offset-4 hover:text-[#2E1F24] cursor-pointer"
                 >
                   {isDeleting ? 'Removing…' : 'Remove'}
                 </button>
@@ -407,25 +395,21 @@ export default function ReadingItemCard({
 
           {error && <p className="mb-2 text-xs text-[#804B5B] font-sans">{error}</p>}
 
-          <div className="flex gap-3.5 sm:gap-4">
+          <div className="flex gap-4">
             {isBook && (
               <button
                 type="button"
                 onClick={() => setIsInspectingPedestal(true)}
-                title="View on illuminated rotating pedestal"
-                className="group/cover relative shrink-0 pt-0.5 text-left focus:outline-none cursor-pointer"
+                title="Inspect on rotating pedestal"
+                className="shrink-0 pt-0.5 text-left focus:outline-none cursor-pointer"
               >
-                <BookCover book={item} size="sm" />
-                <span className="pointer-events-none absolute -bottom-1.5 left-1/2 -translate-x-1/2 flex items-center gap-0.5 whitespace-nowrap rounded-full bg-[#2E1F24]/90 px-2 py-0.5 text-[9px] font-sans font-medium text-[#F3E9D4] opacity-0 group-hover/cover:opacity-100 transition-opacity shadow-sm">
-                  <IconSparkles size={9} />
-                  <span>3D View</span>
-                </span>
+                <BookCover book={item} size="sm" interactiveTilt />
               </button>
             )}
 
             <div className="flex-1 min-w-0">
-              <h3 className="font-serif font-medium text-lg sm:text-[19px] leading-snug tracking-[-0.01em] text-[#2E1F24] group-hover:text-[#9C6273] transition-colors">
-                {item.url && /^https?:\/\//i.test(item.url) ? (
+              <h3 className="font-serif font-medium text-[20px] leading-snug tracking-[-0.01em] text-[#2E1F24] group-hover:text-[#9C6273] transition-colors">
+                {item.url ? (
                   <a
                     href={item.url}
                     target="_blank"
@@ -433,7 +417,7 @@ export default function ReadingItemCard({
                     className="inline-flex items-center gap-1.5 hover:text-[#9C6273]"
                   >
                     <span>{item.title}</span>
-                    <IconExternalLink size={13} className="text-[#B37B8B] shrink-0 opacity-80" />
+                    <IconExternalLink size={13} className="text-[#B37B8B] shrink-0 opacity-75" />
                   </a>
                 ) : isBook ? (
                   <button
@@ -454,74 +438,54 @@ export default function ReadingItemCard({
 
               {item.publication && (
                 <p className="mt-0.5 font-sans text-xs text-[#8C7078]">
-                  Published in <span className="font-medium text-[#6C525B]">{item.publication}</span>
+                  in <span className="text-[#6C525B]">{item.publication}</span>
                 </p>
               )}
 
-              {(yearAndPages || item.genre) && (
-                <p className="mt-1 text-xs font-sans text-[#987E87] tabular-nums">
-                  {yearAndPages}
-                  {yearAndPages && item.genre ? ' · ' : ''}
-                  {item.genre && <span className="font-medium text-[#804B5B]">{item.genre}</span>}
-                </p>
+              {yearAndPages && (
+                <p className="mt-1 text-xs font-sans text-[#987E87] tabular-nums">{yearAndPages}</p>
               )}
 
               {item.description && (
-                <p className="mt-3 rounded-xl bg-[#FAF6F7] p-3 text-xs font-sans leading-relaxed text-[#6C525B] border border-[#F1E6EA] line-clamp-3">
-                  &ldquo;{item.description}&rdquo;
+                <p className="mt-3 border-l border-[#E0CCD3] pl-3 text-xs font-sans leading-relaxed text-[#6C525B] line-clamp-3">
+                  {item.description}
                 </p>
               )}
             </div>
           </div>
 
-          <div className="mt-auto pt-4 border-t border-[#F1E6EA]">
-            <div className="flex items-center justify-between text-xs font-sans text-[#987E87]">
-              <span>
-                Finished{' '}
-                <span className="font-medium text-[#4A2934]">{formatReadDate(item.readDate)}</span>
-              </span>
-              {item.url && /^https?:\/\//i.test(item.url) ? (
+          <div className="mt-auto pt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] font-sans text-[#987E87]">
+            <span>{formatReadDate(item.readDate)}</span>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              {item.tags && item.tags.slice(0, 3).map((tag) => {
+                const isSelected = activeTag === tag;
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => onTagClick && onTagClick(tag)}
+                    className={`transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'font-medium text-[#804B5B] underline underline-offset-4'
+                        : 'text-[#987E87] hover:text-[#4A2934]'
+                    }`}
+                  >
+                    #{tag}
+                  </button>
+                );
+              })}
+              {item.url && (
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-sans font-medium text-[#804B5B] hover:text-[#2E1F24] hover:underline underline-offset-4"
+                  className="font-medium text-[#804B5B] hover:text-[#2E1F24] underline underline-offset-4"
                 >
-                  Source ↗
+                  Read ↗
                 </a>
-              ) : isBook ? (
-                <button
-                  type="button"
-                  onClick={() => setIsInspectingPedestal(true)}
-                  className="inline-flex items-center gap-1 font-sans font-medium text-[#9C6273] hover:text-[#2E1F24] transition-colors cursor-pointer"
-                >
-                  <IconSparkles size={12} className="text-[#C4A46E]" />
-                  <span>Inspect</span>
-                </button>
-              ) : null}
+              )}
             </div>
-            {item.tags && item.tags.length > 0 && (
-              <div className="mt-2.5 flex flex-wrap gap-1.5">
-                {item.tags.map((tag) => {
-                  const isSelected = activeTag === tag;
-                  return (
-                    <button
-                      key={tag}
-                      type="button"
-                      onClick={() => onTagClick && onTagClick(tag)}
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-sans font-medium transition-colors ${
-                        isSelected
-                          ? 'text-white shadow-2xs'
-                          : 'bg-[#FAF6F7] text-[#6C525B] border border-[#EBDDE2] hover:border-[#D7B9C3] hover:text-[#2E1F24]'
-                      }`}
-                      style={isSelected ? { background: 'var(--gradient-primary)' } : undefined}
-                    >
-                      #{tag}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
           </div>
         </div>
       </article>

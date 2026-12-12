@@ -4,8 +4,8 @@ import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import {
   IconSearch,
-  IconBooks,
-  IconArticle,
+  IconAdjustmentsHorizontal,
+  IconX,
   IconPlus,
 } from '@tabler/icons-react';
 import { ReadingItem } from '@/types';
@@ -22,9 +22,6 @@ interface ReadingSectionProps {
 
 type SortOption = 'date-desc' | 'date-asc' | 'rating-desc' | 'title-asc' | 'pages-desc';
 
-const controlClass =
-  'w-full bg-[#FAF6F7] px-3.5 py-2 text-xs font-sans text-[#2E1F24] rounded-full border border-[#EBDDE2] focus:border-[#C395A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E8D5DB]/70 transition-all';
-
 export default function ReadingSection({
   title,
   items: initialItems,
@@ -36,8 +33,8 @@ export default function ReadingSection({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('');
   const [selectedTag, setSelectedTag] = useState('');
-  const [selectedRating, setSelectedRating] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('date-desc');
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => {
     setItems(initialItems);
@@ -58,18 +55,6 @@ export default function ReadingSection({
     [genreCounts]
   );
 
-  const tags = useMemo(() => {
-    const set = new Set<string>();
-    for (const item of items) {
-      if (item.tags) {
-        for (const tag of item.tags) {
-          set.add(tag);
-        }
-      }
-    }
-    return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [items]);
-
   const hasBooks = useMemo(() => items.some((i) => i.type === 'book'), [items]);
 
   const filteredAndSortedItems = useMemo(() => {
@@ -78,7 +63,6 @@ export default function ReadingSection({
     const filtered = items.filter((item) => {
       if (selectedGenre && item.genre !== selectedGenre) return false;
       if (selectedTag && (!item.tags || !item.tags.includes(selectedTag))) return false;
-      if (selectedRating && (item.rating || 0) < parseInt(selectedRating, 10)) return false;
       if (query) {
         const matchesTitle = item.title.toLowerCase().includes(query);
         const matchesAuthor = item.author?.toLowerCase().includes(query) || false;
@@ -106,15 +90,17 @@ export default function ReadingSection({
           return new Date(b.readDate).getTime() - new Date(a.readDate).getTime();
       }
     });
-  }, [items, searchQuery, selectedGenre, selectedTag, selectedRating, sortBy]);
+  }, [items, searchQuery, selectedGenre, selectedTag, sortBy]);
 
-  const hasActiveFilters = Boolean(searchQuery || selectedGenre || selectedTag || selectedRating);
+  const activeFilterCount =
+    (selectedGenre ? 1 : 0) + (selectedTag ? 1 : 0) + (sortBy !== 'date-desc' ? 1 : 0);
+  const hasActiveFilters = Boolean(searchQuery || selectedGenre || selectedTag);
 
   const clearFilters = () => {
     setSearchQuery('');
     setSelectedGenre('');
     setSelectedTag('');
-    setSelectedRating('');
+    setSortBy('date-desc');
   };
 
   const handleTagClick = (tag: string) => {
@@ -131,198 +117,203 @@ export default function ReadingSection({
 
   return (
     <section className="mb-14">
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-2xl sm:text-3xl font-medium font-serif tracking-[-0.015em] text-[#2E1F24] flex items-center gap-2.5">
-            <span>{title}</span>
-            <span className="text-xs font-sans font-medium px-2.5 py-0.5 rounded-full bg-[#F4E9EC] text-[#804B5B] border border-[#EBDDE2] tabular-nums">
-              {filteredAndSortedItems.length}
-            </span>
+      {/* Quiet Editorial Header & Inline Frameless Search */}
+      <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between border-b border-[#EBDDE2] pb-4">
+        <div className="flex items-baseline gap-3">
+          <h2 className="text-2xl sm:text-3xl font-medium font-serif tracking-[-0.015em] text-[#2E1F24]">
+            {title}
           </h2>
-          <p className="text-xs font-sans text-[#8C7078] mt-1 tabular-nums">
+          <span className="text-xs font-sans text-[#987E87] tabular-nums">
             {hasActiveFilters
-              ? `Showing ${filteredAndSortedItems.length} of ${formatItemCount(items.length, singularLabel, pluralLabel)}`
+              ? `${filteredAndSortedItems.length} of ${items.length}`
               : formatItemCount(items.length, singularLabel, pluralLabel)}
-          </p>
+          </span>
         </div>
 
-        {canEdit && (
-          <Link
-            href="/add"
-            className="whimsical-btn-primary text-xs py-2 px-4 self-start sm:self-auto"
-          >
-            <IconPlus size={14} />
-            <span>Add {singularLabel.charAt(0).toUpperCase() + singularLabel.slice(1)}</span>
-          </Link>
-        )}
+        <div className="flex flex-wrap items-center gap-5 sm:gap-6">
+          {items.length > 0 && (
+            <>
+              <div className="relative flex items-center w-full sm:w-56">
+                <IconSearch size={14} className="absolute left-0 text-[#B37B8B] pointer-events-none" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={`Search ${pluralLabel}…`}
+                  aria-label={`Search ${pluralLabel}`}
+                  className="w-full border-b border-[#E5D4DA] bg-transparent pl-5 pr-5 py-1 text-xs font-sans text-[#2E1F24] placeholder:text-[#A88D96] focus:border-[#9C6273] focus:outline-none transition-colors"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    className="absolute right-0 text-[#987E87] hover:text-[#2E1F24] cursor-pointer"
+                  >
+                    <IconX size={13} />
+                  </button>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setFiltersOpen((prev) => !prev)}
+                aria-expanded={filtersOpen}
+                className={`inline-flex items-center gap-1.5 text-xs font-sans transition-colors cursor-pointer ${
+                  filtersOpen || activeFilterCount > 0
+                    ? 'font-medium text-[#804B5B]'
+                    : 'text-[#8C7078] hover:text-[#2E1F24]'
+                }`}
+              >
+                <IconAdjustmentsHorizontal size={14} strokeWidth={1.7} />
+                <span>
+                  Filter &amp; sort
+                  {activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+                </span>
+              </button>
+            </>
+          )}
+
+          {canEdit && (
+            <Link
+              href="/add"
+              className="inline-flex items-center gap-1 text-xs font-sans font-medium text-[#804B5B] hover:text-[#2E1F24] underline underline-offset-4"
+            >
+              <IconPlus size={13} />
+              <span>Add {singularLabel}</span>
+            </Link>
+          )}
+        </div>
       </div>
 
-      {items.length > 0 && (
-        <div className="whimsical-card mb-8 p-4 sm:p-6">
-          <div className="grid grid-cols-1 gap-2.5 sm:gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            <div className="sm:col-span-2 relative flex items-center">
-              <IconSearch size={15} className="absolute left-3.5 text-[#B37B8B] pointer-events-none" />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={`Search ${pluralLabel} by title, author, tag…`}
-                aria-label={`Search ${pluralLabel}`}
-                className="w-full bg-[#FAF6F7] pl-9 pr-3.5 py-2 text-xs font-sans text-[#2E1F24] placeholder:text-[#A88D96] rounded-full border border-[#EBDDE2] focus:border-[#C395A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E8D5DB]/70 transition-all"
-              />
-            </div>
-
+      {/* Collapsible, Frameless Filter & Sort Drawer (Hidden by Default) */}
+      {items.length > 0 && filtersOpen && (
+        <div className="mb-8 flex flex-col gap-4 border-b border-[#F1E6EA] pb-5 animate-fadeIn">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             {genres.length > 0 && (
-              <div>
-                <select
-                  value={selectedGenre}
-                  onChange={(e) => setSelectedGenre(e.target.value)}
-                  aria-label="Filter by genre"
-                  className={controlClass}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-sans">
+                <button
+                  type="button"
+                  onClick={() => setSelectedGenre('')}
+                  className={`transition-colors cursor-pointer ${
+                    !selectedGenre
+                      ? 'font-medium text-[#2E1F24] underline decoration-[#B37B8B] underline-offset-4'
+                      : 'text-[#8C7078] hover:text-[#2E1F24]'
+                  }`}
                 >
-                  <option value="">All Genres ({items.length})</option>
-                  {genres.map((genre) => (
-                    <option key={genre} value={genre}>
-                      {genre} ({genreCounts.get(genre) || 0})
-                    </option>
-                  ))}
-                </select>
+                  All
+                </button>
+                {genres.map((genre) => {
+                  const isSelected = selectedGenre === genre;
+                  return (
+                    <button
+                      key={genre}
+                      type="button"
+                      onClick={() => setSelectedGenre(isSelected ? '' : genre)}
+                      className={`transition-colors cursor-pointer ${
+                        isSelected
+                          ? 'font-medium text-[#2E1F24] underline decoration-[#B37B8B] underline-offset-4'
+                          : 'text-[#8C7078] hover:text-[#2E1F24]'
+                      }`}
+                    >
+                      {genre}{' '}
+                      <span className="text-[11px] text-[#B49BA3] tabular-nums">
+                        {genreCounts.get(genre) || 0}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             )}
 
-            {tags.length > 0 && (
-              <div>
+            <div className="flex items-center gap-4 text-xs font-sans shrink-0">
+              <label className="flex items-center gap-2 text-[#8C7078]">
+                <span>Sort</span>
                 <select
-                  value={selectedTag}
-                  onChange={(e) => setSelectedTag(e.target.value)}
-                  aria-label="Filter by tag"
-                  className={controlClass}
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as SortOption)}
+                  aria-label="Sort items"
+                  className="border-b border-[#E5D4DA] bg-transparent py-0.5 text-xs font-medium text-[#2E1F24] focus:border-[#9C6273] focus:outline-none cursor-pointer"
                 >
-                  <option value="">All Tags</option>
-                  {tags.map((tag) => (
-                    <option key={tag} value={tag}>
-                      #{tag}
-                    </option>
-                  ))}
+                  <option value="date-desc">Newest</option>
+                  <option value="date-asc">Oldest</option>
+                  <option value="rating-desc">Highest rated</option>
+                  <option value="title-asc">Title (A–Z)</option>
+                  {hasBooks && <option value="pages-desc">Most pages</option>}
                 </select>
-              </div>
-            )}
+              </label>
 
-            <div>
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                aria-label="Sort items"
-                className={controlClass}
-              >
-                <option value="date-desc">Newest Read</option>
-                <option value="date-asc">Oldest Read</option>
-                <option value="rating-desc">Highest Rated</option>
-                <option value="title-asc">Title (A–Z)</option>
-                {hasBooks && <option value="pages-desc">Most Pages</option>}
-              </select>
+              {(activeFilterCount > 0 || searchQuery) && (
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="text-xs font-medium text-[#9C6273] hover:text-[#2E1F24] underline underline-offset-4 cursor-pointer"
+                >
+                  Reset
+                </button>
+              )}
             </div>
           </div>
+        </div>
+      )}
 
-          {genres.length > 0 && (
-            <div className="mt-4 flex flex-wrap items-center gap-1.5 pt-3.5 border-t border-[#F1E6EA]">
-              <span className="text-[11px] font-sans font-medium uppercase tracking-[0.14em] text-[#987E87] mr-1">
-                Categories
-              </span>
-              <button
-                type="button"
-                onClick={() => setSelectedGenre('')}
-                className={`rounded-full px-3 py-1 text-xs font-sans font-medium transition-all ${
-                  !selectedGenre
-                    ? 'text-white shadow-2xs'
-                    : 'bg-[#FAF6F7] text-[#6C525B] border border-[#EBDDE2] hover:border-[#D7B9C3] hover:text-[#2E1F24]'
-                }`}
-                style={!selectedGenre ? { background: 'var(--gradient-primary)' } : undefined}
-              >
-                All ({items.length})
-              </button>
-              {genres.map((genre) => {
-                const isSelected = selectedGenre === genre;
-                return (
-                  <button
-                    key={genre}
-                    type="button"
-                    onClick={() => setSelectedGenre(isSelected ? '' : genre)}
-                    className={`rounded-full px-3 py-1 text-xs font-sans font-medium transition-all ${
-                      isSelected
-                        ? 'text-white shadow-2xs'
-                        : 'bg-[#FAF6F7] text-[#6C525B] border border-[#EBDDE2] hover:border-[#D7B9C3] hover:text-[#2E1F24]'
-                    }`}
-                    style={isSelected ? { background: 'var(--gradient-primary)' } : undefined}
-                  >
-                    {genre} ({genreCounts.get(genre) || 0})
-                  </button>
-                );
-              })}
-            </div>
-          )}
-
-          {hasActiveFilters && (
-            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#F1E6EA] text-xs font-sans">
-              <div className="flex flex-wrap items-center gap-1.5 text-[#8C7078]">
-                <span>Active filters:</span>
-                {selectedGenre && (
-                  <span className="rounded-full bg-[#F4E9EC] px-2.5 py-0.5 text-[11px] font-medium text-[#804B5B]">
-                    {selectedGenre}
-                  </span>
-                )}
-                {selectedTag && (
-                  <span className="rounded-full bg-[#F4E9EC] px-2.5 py-0.5 text-[11px] font-medium text-[#804B5B]">
-                    #{selectedTag}
-                  </span>
-                )}
-              </div>
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="font-medium text-[#804B5B] hover:text-[#2E1F24] underline underline-offset-4"
-              >
-                Reset filters
-              </button>
-            </div>
-          )}
+      {/* Subtle Active Tag Notice when filter panel is collapsed */}
+      {!filtersOpen && (selectedTag || selectedGenre) && (
+        <div className="mb-6 flex items-center gap-3 text-xs font-sans text-[#8C7078]">
+          <span>
+            Filtered by{' '}
+            <strong className="font-medium text-[#4A2934]">
+              {[selectedGenre, selectedTag ? `#${selectedTag}` : ''].filter(Boolean).join(' · ')}
+            </strong>
+          </span>
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="text-[#9C6273] hover:text-[#2E1F24] underline underline-offset-4 cursor-pointer"
+          >
+            Clear
+          </button>
         </div>
       )}
 
       {items.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-[20px] border border-dashed border-[#EBDDE2] bg-white/90 p-12 text-center">
-          <div className="mb-3 flex items-center justify-center h-12 w-12 rounded-2xl bg-[#F4E9EC] text-[#9C6273] border border-[#EBDDE2]">
-            {singularLabel === 'book' ? <IconBooks size={24} strokeWidth={1.6} /> : <IconArticle size={24} strokeWidth={1.6} />}
-          </div>
+        <div className="py-16 text-center">
           <h3 className="mb-1 text-xl font-medium font-serif text-[#2E1F24]">
             No {pluralLabel} tracked yet
           </h3>
-          <p className="mb-5 max-w-sm text-xs font-sans text-[#8C7078]">
+          <p className="mb-5 text-xs font-sans text-[#8C7078]">
             {canEdit
               ? `Start building your collection by logging the first ${singularLabel} you've read.`
               : `No ${pluralLabel} logged on this shelf yet.`}
           </p>
           {canEdit && (
-            <Link href="/add" className="whimsical-btn-primary text-xs py-2.5 px-5">
+            <Link
+              href="/add"
+              className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-[#804B5B] underline underline-offset-4 hover:text-[#2E1F24]"
+            >
               <IconPlus size={14} />
-              <span>Add Your First {singularLabel.charAt(0).toUpperCase() + singularLabel.slice(1)}</span>
+              <span>Add your first {singularLabel}</span>
             </Link>
           )}
         </div>
       ) : filteredAndSortedItems.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-[20px] border border-[#EBDDE2] bg-white/90 p-10 text-center">
+        <div className="py-14 text-center">
           <p className="mb-1 text-lg font-medium font-serif text-[#2E1F24]">
             No matching {pluralLabel} found
           </p>
           <p className="mb-4 text-xs font-sans text-[#8C7078]">
-            Try adjusting your search keywords or clearing active filters.
+            Try adjusting your search or clearing filters.
           </p>
-          <button type="button" onClick={clearFilters} className="whimsical-btn-secondary text-xs py-2 px-4">
-            Clear Filters
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="text-xs font-sans font-medium text-[#804B5B] underline underline-offset-4 hover:text-[#2E1F24] cursor-pointer"
+          >
+            Clear filters
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
           {filteredAndSortedItems.map((item) => (
             <ReadingItemCard
               key={item.id}

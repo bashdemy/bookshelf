@@ -64,6 +64,7 @@ export default function InteractiveBookshelf({
     () => PHYSICAL_SHELF_BOOKS.find((b) => b.section === initialSection)?.id || PHYSICAL_SHELF_BOOKS[0].id
   );
   const [copiedTitle, setCopiedTitle] = useState(false);
+  const [photoTilt, setPhotoTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 35, active: false });
   const selectedBookElRef = useRef<HTMLDivElement | null>(null);
 
   const booksBySection = useMemo(() => {
@@ -146,13 +147,43 @@ export default function InteractiveBookshelf({
     setTimeout(() => setCopiedTitle(false), 1800);
   };
 
+  const handlePhotoMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setPhotoTilt({
+      rx: (0.5 - py) * 7.5,
+      ry: (px - 0.5) * 8.5,
+      gx: px * 100,
+      gy: py * 100,
+      active: true,
+    });
+  };
+
+  const handlePhotoMouseLeave = () => {
+    setPhotoTilt({ rx: 0, ry: 0, gx: 50, gy: 35, active: false });
+  };
+
   return (
     <div
       className={`grid grid-cols-1 lg:grid-cols-[auto_minmax(0,1fr)] gap-8 lg:gap-12 xl:gap-16 items-center lg:min-h-[calc(100vh-5.75rem)] ${className}`}
     >
-      {/* Column 1: Image First — Hover or Click any square to populate the shelf on the right */}
-      <div className="flex flex-col items-center lg:items-start">
-        <div className="relative w-[min(88vw,calc(58vh*0.75),360px)] lg:w-[min(42vw,calc((100vh-5.75rem)*0.75),645px)] aspect-[3/4] rounded-2xl overflow-hidden select-none bg-[#F4E9EC] shadow-[0_24px_60px_-20px_rgba(62,34,44,0.24)]">
+      {/* Column 1: Image First — Motion tilt + Hover/Click any square to populate the shelf on the right */}
+      <div className="flex flex-col items-center lg:items-start" style={{ perspective: '1200px' }}>
+        <div
+          onMouseMove={handlePhotoMouseMove}
+          onMouseLeave={handlePhotoMouseLeave}
+          className="relative w-[min(88vw,calc(58vh*0.75),360px)] lg:w-[min(42vw,calc((100vh-5.75rem)*0.75),645px)] aspect-[3/4] rounded-2xl overflow-hidden select-none bg-[#F4E9EC] will-change-transform"
+          style={{
+            transform: `rotateX(${photoTilt.rx.toFixed(2)}deg) rotateY(${photoTilt.ry.toFixed(2)}deg) scale(${photoTilt.active ? 1.01 : 1})`,
+            transition: photoTilt.active
+              ? 'transform 110ms ease-out, box-shadow 260ms ease'
+              : 'transform 600ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 500ms ease',
+            boxShadow: photoTilt.active
+              ? `${(-photoTilt.ry * 2.2).toFixed(1)}px ${(24 + photoTilt.rx * 2).toFixed(1)}px 64px -18px rgba(62, 34, 44, 0.32)`
+              : '0 24px 60px -20px rgba(62, 34, 44, 0.24)',
+          }}
+        >
           <Image
             src="/bookshelf_web.jpg"
             alt="Personal physical bookcase"
@@ -163,6 +194,15 @@ export default function InteractiveBookshelf({
           />
 
           <div className="pointer-events-none absolute inset-0 bg-[#B37B8B]/[0.03] mix-blend-multiply" />
+
+          {/* Soft dynamic champagne light sheen following cursor tilt */}
+          <div
+            className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+            style={{
+              opacity: photoTilt.active ? 1 : 0,
+              background: `radial-gradient(circle 340px at ${photoTilt.gx}% ${photoTilt.gy}%, rgba(255, 248, 232, 0.2), transparent 68%)`,
+            }}
+          />
 
           {SHELF_HOTSPOTS.map((spot) => {
             const isActive = activeSection === spot.id;

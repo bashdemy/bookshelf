@@ -1,10 +1,5 @@
 import Link from 'next/link';
-import {
-  IconBooks,
-  IconChartBar,
-  IconUser,
-  IconArrowRight,
-} from '@tabler/icons-react';
+import { IconArrowRight } from '@tabler/icons-react';
 import { getReadingItemStats, getReadingItemsByUser } from '@/lib/reading-items';
 import ReadingItemCard from '@/components/ReadingItemCard';
 import InteractiveBookshelf from '@/components/InteractiveBookshelf';
@@ -24,21 +19,18 @@ export default async function Home() {
   const navCards = [
     {
       href: '/books',
-      Icon: IconBooks,
       eyebrow: 'Chapter I',
       title: 'The Book Stacks',
       body: `Browse and search all ${stats.bookCount} books`,
     },
     {
       href: '/stats',
-      Icon: IconChartBar,
       eyebrow: 'Chapter II',
       title: 'Reading Habits',
       body: 'Pace, page counts, and favorite genres',
     },
     {
       href: user?.username ? `/u/${user.username}` : '/login',
-      Icon: IconUser,
       eyebrow: 'Chapter III',
       title: user ? 'Reader Profile' : 'Reader Login',
       body: user ? `Signed in as @${user.username}` : 'Sign in to add books and log reads',
@@ -85,26 +77,27 @@ export default async function Home() {
         <InteractiveBookshelf heroSlot={heroHeader} />
       </section>
 
-      <section className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-3">
-        {navCards.map(({ href, Icon, eyebrow, title, body }) => (
+      <section className="grid grid-cols-1 gap-8 sm:grid-cols-3 pt-4">
+        {navCards.map(({ href, eyebrow, title, body }) => (
           <Link
             key={title}
             href={href}
-            className="whimsical-card group flex items-center justify-between p-5 sm:p-7"
+            className="group flex items-start justify-between border-t border-[#EBDDE2] pt-5 pb-2 transition-colors hover:border-[#B37B8B]"
           >
             <div>
-              <p className="flex items-center gap-1.5 text-[11px] font-sans font-medium uppercase tracking-[0.16em] text-[#9C6273] mb-1.5">
-                <Icon size={13} strokeWidth={1.8} />
-                <span>{eyebrow}</span>
+              <p className="text-[11px] font-sans font-medium uppercase tracking-[0.16em] text-[#987E87] mb-1.5">
+                {eyebrow}
               </p>
               <h3 className="font-serif text-2xl font-medium text-[#2E1F24] group-hover:text-[#9C6273] transition-colors">
                 {title}
               </h3>
               <p className="mt-1 font-sans text-xs text-[#8C7078]">{body}</p>
             </div>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F4E9EC] text-[#804B5B] border border-[#EBDDE2] group-hover:bg-[#A66B7B] group-hover:text-white group-hover:border-transparent transition-all shrink-0 group-hover:translate-x-0.5">
-              <IconArrowRight size={15} strokeWidth={1.8} />
-            </span>
+            <IconArrowRight
+              size={16}
+              strokeWidth={1.6}
+              className="mt-1 shrink-0 text-[#B37B8B] transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#2E1F24]"
+            />
           </Link>
         ))}
       </section>

@@ -29,25 +29,25 @@ export default async function PublicProfilePage({
 
   return (
     <main className="w-full px-5 sm:px-8 lg:px-12 py-6 sm:py-10 space-y-10">
-      <div className="whimsical-card flex flex-col items-start justify-between gap-4 p-5 sm:p-7 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-4 border-b border-[#EBDDE2] pb-6 sm:flex-row sm:items-end">
         <div className="flex items-center gap-4">
           {profileUser.avatar_url ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img
               src={profileUser.avatar_url}
               alt={profileUser.display_name}
-              className="h-14 w-14 rounded-full object-cover ring-2 ring-[#E8D5DB]"
+              className="h-12 w-12 rounded-full object-cover ring-1 ring-[#E8D5DB]"
             />
           ) : (
             <div
-              className="flex h-14 w-14 items-center justify-center rounded-full text-2xl font-medium font-serif text-white shadow-sm"
+              className="flex h-12 w-12 items-center justify-center rounded-full text-xl font-medium font-serif text-white"
               style={{ background: 'var(--gradient-primary)' }}
             >
               {profileUser.display_name.charAt(0).toUpperCase()}
             </div>
           )}
           <div>
-            <h1 className="text-2xl sm:text-3xl font-medium font-serif tracking-tight text-[#2E1F24]">
+            <h1 className="text-3xl sm:text-4xl font-medium font-serif tracking-tight text-[#2E1F24]">
               {profileUser.display_name}&apos;s Bookshelf
             </h1>
             {profileUser.username && (
@@ -58,16 +58,13 @@ export default async function PublicProfilePage({
           </div>
         </div>
 
-        <div
-          className="rounded-full px-4 py-1.5 text-[11px] font-sans font-medium uppercase tracking-[0.14em] text-white shadow-xs"
-          style={{ background: 'var(--gradient-primary)' }}
-        >
-          {isOwner ? 'Your Bookshelf' : 'Public Shelf'}
-        </div>
+        <span className="text-[11px] font-sans uppercase tracking-[0.16em] text-[#987E87]">
+          {isOwner ? 'Your bookshelf' : 'Public shelf'}
+        </span>
       </div>
 
       <div>
-        <StatsSection books={books} articles={articles} />
+        <StatsSection books={books} articles={articles} variant="compact" />
       </div>
 
       <div>
