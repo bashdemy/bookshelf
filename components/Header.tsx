@@ -19,16 +19,16 @@ export default function Header() {
     <header
       className="sticky top-0 z-30 border-b backdrop-blur-md"
       style={{
-        borderColor: 'rgba(235, 221, 226, 0.55)',
-        background: 'rgba(250, 246, 247, 0.84)',
+        borderColor: 'rgba(235, 221, 226, 0.45)',
+        background: 'rgba(250, 246, 247, 0.82)',
       }}
     >
-      <div className="w-full px-5 sm:px-8 lg:px-12">
-        <div className="flex h-16 sm:h-[70px] items-center justify-between">
-          <div className="flex items-center gap-10 lg:gap-14">
+      <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
+        <div className="flex h-[70px] sm:h-[76px] items-center justify-between">
+          <div className="flex items-center gap-10 lg:gap-16">
             <Link
               href="/"
-              className="font-serif italic text-[27px] font-normal tracking-[-0.015em] text-[#2E1F24] hover:text-[#9C6273] transition-colors"
+              className="font-serif italic text-[27px] sm:text-[29px] font-normal tracking-[-0.02em] text-[#2E1F24] hover:text-[#9C6273] transition-colors duration-300"
             >
               Bookshelf
             </Link>
@@ -40,25 +40,25 @@ export default function Header() {
           {status === 'loading' ? (
             <span className="text-xs font-sans text-[#987E87]">…</span>
           ) : isAuthenticated ? (
-            <div className="flex items-center gap-5 text-[13px] font-sans">
+            <div className="flex items-center gap-6 text-[13px] font-sans">
               {profileHref ? (
                 <Link
                   href={profileHref}
                   title="View your public bookshelf"
-                  className="group relative py-1 font-normal text-[#4A2934] hover:text-[#9C6273] transition-colors max-w-[110px] sm:max-w-none truncate"
+                  className="group relative py-1 font-normal text-[#4A2934] hover:text-[#9C6273] transition-colors duration-300 max-w-[120px] sm:max-w-none truncate"
                 >
                   <span>{userLabel}</span>
-                  <span className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px origin-center scale-x-0 bg-[#B37B8B] transition-transform duration-300 group-hover:scale-x-100" />
+                  <span className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px origin-center scale-x-0 bg-[#B37B8B] transition-transform duration-300 ease-out group-hover:scale-x-100" />
                 </Link>
               ) : (
-                <span className="font-normal text-[#4A2934] max-w-[110px] sm:max-w-none truncate">
+                <span className="font-normal text-[#4A2934] max-w-[120px] sm:max-w-none truncate">
                   {userLabel}
                 </span>
               )}
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="text-[#8C7078] hover:text-[#2E1F24] transition-colors cursor-pointer"
+                className="text-[#8C7078] hover:text-[#2E1F24] transition-colors duration-300 cursor-pointer"
               >
                 Sign out
               </button>
@@ -66,10 +66,10 @@ export default function Header() {
           ) : (
             <Link
               href="/login"
-              className="group relative py-1 text-[13px] font-sans font-normal tracking-wide text-[#6C525B] hover:text-[#2E1F24] transition-colors"
+              className="group relative py-1 text-[13px] font-sans font-normal tracking-[0.02em] text-[#6C525B] hover:text-[#2E1F24] transition-colors duration-300"
             >
               <span>Sign in</span>
-              <span className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px origin-center scale-x-0 bg-[#B37B8B] transition-transform duration-300 group-hover:scale-x-100" />
+              <span className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px origin-center scale-x-0 bg-[#B37B8B] transition-transform duration-300 ease-out group-hover:scale-x-100" />
             </Link>
           )}
         </div>

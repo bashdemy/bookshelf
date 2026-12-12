@@ -166,14 +166,14 @@ export default function InteractiveBookshelf({
 
   return (
     <div
-      className={`grid grid-cols-1 lg:grid-cols-[auto_minmax(0,1fr)] gap-8 lg:gap-12 xl:gap-16 items-center lg:min-h-[calc(100vh-5.75rem)] ${className}`}
+      className={`grid grid-cols-1 lg:grid-cols-[auto_minmax(0,1fr)] gap-10 lg:gap-14 xl:gap-20 items-center lg:min-h-[calc(100vh-7.5rem)] ${className}`}
     >
       {/* Column 1: Image First — Motion tilt + Hover/Click any square to populate the shelf on the right */}
       <div className="flex flex-col items-center lg:items-start" style={{ perspective: '1200px' }}>
         <div
           onMouseMove={handlePhotoMouseMove}
           onMouseLeave={handlePhotoMouseLeave}
-          className="relative w-[min(88vw,calc(58vh*0.75),360px)] lg:w-[min(42vw,calc((100vh-5.75rem)*0.75),645px)] aspect-[3/4] rounded-2xl overflow-hidden select-none bg-[#F4E9EC] will-change-transform"
+          className="relative w-[min(88vw,calc(56vh*0.75),360px)] lg:w-[min(40vw,calc((100vh-7.5rem)*0.75),610px)] aspect-[3/4] rounded-2xl overflow-hidden select-none bg-[#F4E9EC] will-change-transform"
           style={{
             transform: `rotateX(${photoTilt.rx.toFixed(2)}deg) rotateY(${photoTilt.ry.toFixed(2)}deg) scale(${photoTilt.active ? 1.01 : 1})`,
             transition: photoTilt.active
@@ -229,10 +229,10 @@ export default function InteractiveBookshelf({
                 }}
               >
                 <span
-                  className={`pointer-events-none absolute top-1.5 left-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-sans font-semibold tracking-wider transition-all duration-200 ${
+                  className={`pointer-events-none absolute top-2 left-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-sans font-medium tracking-wider backdrop-blur-xs transition-all duration-300 ${
                     isActive
-                      ? 'bg-white/95 text-[#4A2934] shadow-sm'
-                      : 'bg-white/75 text-[#6C525B] opacity-75 group-hover:opacity-100'
+                      ? 'bg-white/92 text-[#4A2934] shadow-xs'
+                      : 'bg-white/60 text-[#6C525B]/90 opacity-65 group-hover:opacity-100'
                   }`}
                 >
                   <span>{spot.roman}</span>
@@ -245,17 +245,17 @@ export default function InteractiveBookshelf({
       </div>
 
       {/* Column 2: Open, Frameless Shelf — Selected book front-facing on lit pedestal, others as ends */}
-      <div className="flex flex-col min-w-0 w-full justify-between space-y-6 lg:space-y-8">
+      <div className="flex flex-col min-w-0 w-full justify-between space-y-8 lg:space-y-10">
         {/* Top editorial title, stats & subtle underline search */}
-        <div className="space-y-4">
+        <div className="space-y-5">
           {heroSlot}
 
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="font-serif italic text-2xl sm:text-3xl font-normal text-[#2E1F24]">
+              <h2 className="font-serif italic text-[26px] sm:text-[32px] font-normal text-[#2E1F24] leading-tight">
                 you guys look at all the books i got
               </h2>
-              <div className="mt-1 flex flex-wrap items-center gap-2 text-xs font-sans text-[#8C7078]">
+              <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs font-sans text-[#8C7078]">
                 <span className="font-medium text-[#804B5B]">
                   {currentRoman} · {currentSectionInfo?.title}
                 </span>
@@ -301,8 +301,16 @@ export default function InteractiveBookshelf({
 
         {/* The Floating Shelf — No outer container or box, just the books resting on a single shelf plank */}
         <div className="relative w-full">
-          <div className="overflow-x-auto smooth-scroll-x no-scrollbar pt-16 pb-0 px-2">
-            <div className="flex min-w-max items-end justify-center gap-1.5 mx-auto">
+          <div
+            className="overflow-x-auto smooth-scroll-x no-scrollbar pt-16 pb-0 px-6"
+            style={{
+              maskImage:
+                'linear-gradient(90deg, transparent 0%, black 3%, black 97%, transparent 100%)',
+              WebkitMaskImage:
+                'linear-gradient(90deg, transparent 0%, black 3%, black 97%, transparent 100%)',
+            }}
+          >
+            <div className="flex min-w-max items-end justify-center gap-2 mx-auto">
               {currentBooks.map((book) => {
                 const isSelected = selectedBook?.id === book.id;
                 if (isSelected) {
@@ -332,11 +340,11 @@ export default function InteractiveBookshelf({
         {selectedBook && (
           <div
             key={selectedBook.id}
-            className="animate-fadeIn flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between pt-1"
+            className="animate-fadeIn flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between pt-2"
           >
-            <div className="min-w-0 max-w-2xl space-y-2">
+            <div className="min-w-0 max-w-2xl space-y-2.5">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[#2E1F24] leading-tight">
+                <h3 className="font-serif text-[26px] sm:text-[32px] font-medium text-[#2E1F24] leading-[1.15]">
                   {selectedBook.title}
                 </h3>
                 <span className="font-sans text-sm text-[#6C525B]">
@@ -344,7 +352,7 @@ export default function InteractiveBookshelf({
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-sans text-[#8C7078] tabular-nums">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-sans text-[#8C7078] tabular-nums">
                 <span>{selectedBook.genre}</span>
                 <span className="text-[#D7B9C3]">·</span>
                 <span>
@@ -367,7 +375,7 @@ export default function InteractiveBookshelf({
                 </span>
               </div>
 
-              <p className="font-sans text-sm leading-relaxed text-[#5C444D] pt-0.5">
+              <p className="font-sans text-[14px] leading-[1.7] text-[#5C444D] pt-1">
                 {selectedBook.description}
               </p>
             </div>

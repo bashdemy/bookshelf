@@ -24,7 +24,7 @@ export default function Navigation() {
   const isAuthenticated = !!session;
 
   return (
-    <nav aria-label="Primary navigation" className="flex items-center gap-8">
+    <nav aria-label="Primary navigation" className="flex items-center gap-9 lg:gap-10">
       {navigationItems.map((item) => {
         const isActive = pathname === item.href;
         const isDisabled = !!(item.requiresAuth && !isAuthenticated);

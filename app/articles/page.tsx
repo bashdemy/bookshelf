@@ -10,7 +10,7 @@ export default async function ArticlesPage() {
   const articles = await getArticlesByUser(userId);
 
   return (
-    <main className="w-full px-5 sm:px-8 lg:px-12 py-8 sm:py-12 space-y-8">
+    <main className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 py-10 sm:py-16 space-y-12">
       <div className="border-b border-[#EBDDE2] pb-6">
         <h1 className="text-3xl sm:text-4xl font-medium font-serif tracking-[-0.015em] text-[#2E1F24]">
           Essays & Rabbit Holes

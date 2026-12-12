@@ -72,12 +72,12 @@ export default async function Home() {
   );
 
   return (
-    <main className="w-full px-5 sm:px-8 lg:px-12 pt-5 pb-12 space-y-16 sm:space-y-20">
+    <main className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 pt-8 sm:pt-10 pb-16 space-y-24 sm:space-y-32">
       <section className="w-full">
         <InteractiveBookshelf heroSlot={heroHeader} />
       </section>
 
-      <section className="grid grid-cols-1 gap-8 sm:grid-cols-3 pt-4">
+      <section className="grid grid-cols-1 gap-10 sm:grid-cols-3 pt-4">
         {navCards.map(({ href, eyebrow, title, body }) => (
           <Link
             key={title}
@@ -117,7 +117,7 @@ export default async function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {recentItems.map((item) => (
               <ReadingItemCard key={item.id} item={item} canEdit={!!user} />
             ))}

@@ -118,7 +118,7 @@ export default function ReadingSection({
   return (
     <section className="mb-14">
       {/* Quiet Editorial Header & Inline Frameless Search */}
-      <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between border-b border-[#EBDDE2] pb-4">
+      <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between border-b border-[#EBDDE2] pb-5">
         <div className="flex items-baseline gap-3">
           <h2 className="text-2xl sm:text-3xl font-medium font-serif tracking-[-0.015em] text-[#2E1F24]">
             {title}
@@ -313,7 +313,7 @@ export default function ReadingSection({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {filteredAndSortedItems.map((item) => (
             <ReadingItemCard
               key={item.id}

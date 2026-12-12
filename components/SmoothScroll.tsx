@@ -12,11 +12,12 @@ export default function SmoothScroll() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const lenis = new Lenis({
-      lerp: 0.085,
-      duration: 1.15,
+      lerp: 0.072,
       smoothWheel: true,
-      wheelMultiplier: 0.92,
-      touchMultiplier: 1.35,
+      wheelMultiplier: 0.85,
+      syncTouch: true,
+      syncTouchLerp: 0.075,
+      touchMultiplier: 1.2,
       autoRaf: true,
     });
 

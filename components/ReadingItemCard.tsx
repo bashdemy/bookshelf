@@ -325,7 +325,7 @@ export default function ReadingItemCard({
 
   return (
     <>
-      <article className="group relative flex h-full flex-col border-t border-[#EBDDE2] pt-5 pb-3 transition-colors hover:border-[#C395A3]">
+      <article className="group relative flex h-full flex-col border-t border-[#EBDDE2] pt-6 pb-4 transition-colors duration-300 hover:border-[#C395A3]">
         <div className="relative flex flex-1 flex-col">
           {/* Quiet top metadata & inline actions */}
           <div className="mb-3 flex items-center justify-between gap-2 text-[11px] font-sans">
@@ -395,7 +395,7 @@ export default function ReadingItemCard({
 
           {error && <p className="mb-2 text-xs text-[#804B5B] font-sans">{error}</p>}
 
-          <div className="flex gap-4">
+          <div className="flex gap-5">
             {isBook && (
               <button
                 type="button"
@@ -408,7 +408,7 @@ export default function ReadingItemCard({
             )}
 
             <div className="flex-1 min-w-0">
-              <h3 className="font-serif font-medium text-[20px] leading-snug tracking-[-0.01em] text-[#2E1F24] group-hover:text-[#9C6273] transition-colors">
+              <h3 className="font-serif font-medium text-[21px] leading-[1.25] tracking-[-0.01em] text-[#2E1F24] group-hover:text-[#9C6273] transition-colors duration-300">
                 {item.url ? (
                   <a
                     href={item.url}
@@ -447,7 +447,7 @@ export default function ReadingItemCard({
               )}
 
               {item.description && (
-                <p className="mt-3 border-l border-[#E0CCD3] pl-3 text-xs font-sans leading-relaxed text-[#6C525B] line-clamp-3">
+                <p className="mt-3.5 border-l border-[#E0CCD3] pl-3.5 text-[12.5px] font-sans leading-[1.65] text-[#6C525B] line-clamp-3">
                   {item.description}
                 </p>
               )}

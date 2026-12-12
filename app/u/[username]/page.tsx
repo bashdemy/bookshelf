@@ -28,7 +28,7 @@ export default async function PublicProfilePage({
   ]);
 
   return (
-    <main className="w-full px-5 sm:px-8 lg:px-12 py-6 sm:py-10 space-y-10">
+    <main className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 py-10 sm:py-14 space-y-14">
       <div className="flex flex-col items-start justify-between gap-4 border-b border-[#EBDDE2] pb-6 sm:flex-row sm:items-end">
         <div className="flex items-center gap-4">
           {profileUser.avatar_url ? (
