@@ -450,16 +450,13 @@ export default function BookPedestalStage({
           </button>
 
           <div>
-            <div className="mb-2.5 flex flex-wrap items-center gap-2 pr-10">
-              {book.shelfRoman && (
-                <span className="pastel-pill">Shelf {book.shelfRoman}</span>
-              )}
-              {book.genre && (
-                <span className="rounded-full border border-[#EFE2E6] bg-[#FCF9FA] px-2.5 py-0.5 text-[11px] font-sans font-medium text-[#804B5B]">
-                  {book.genre}
-                </span>
-              )}
-            </div>
+            {(book.shelfRoman || book.genre) && (
+              <p className="mb-2 pr-10 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-[#8C7078]">
+                {book.shelfRoman && <span>Shelf {book.shelfRoman}</span>}
+                {book.shelfRoman && book.genre && <span className="mx-1.5 text-[#D7B9C3]">·</span>}
+                {book.genre && <span>{book.genre}</span>}
+              </p>
+            )}
 
             <h3 className="font-serif text-2xl sm:text-3xl font-medium leading-[1.15] text-[#2E1F24] pr-8">
               {book.title}

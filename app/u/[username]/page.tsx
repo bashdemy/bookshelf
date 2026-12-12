@@ -47,9 +47,6 @@ export default async function PublicProfilePage({
             </div>
           )}
           <div>
-            <div className="pastel-pill mb-1.5">
-              <span>Reader Profile</span>
-            </div>
             <h1 className="text-2xl sm:text-3xl font-medium font-serif tracking-tight text-[#2E1F24]">
               {profileUser.display_name}&apos;s Bookshelf
             </h1>

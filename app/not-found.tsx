@@ -1,14 +1,13 @@
 import Link from 'next/link';
-import { IconArrowLeft, IconBooks, IconSparkles } from '@tabler/icons-react';
+import { IconArrowLeft, IconBooks } from '@tabler/icons-react';
 
 export default function NotFound() {
   return (
     <main className="mx-auto flex min-h-[70vh] max-w-2xl items-center justify-center px-4 py-16 sm:px-6">
       <div className="whimsical-card w-full p-8 sm:p-12 text-center animate-fadeIn">
-        <div className="pastel-pill mb-4">
-          <IconSparkles size={11} className="text-[#C4A46E]" />
-          <span>404 · Page Not Found</span>
-        </div>
+        <p className="mb-3 font-sans text-xs font-medium uppercase tracking-[0.22em] text-[#987E87]">
+          404
+        </p>
 
         <h1 className="font-serif italic font-normal text-4xl sm:text-5xl text-[#2E1F24] leading-tight">
           This page slipped off the shelf

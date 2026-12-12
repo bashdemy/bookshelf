@@ -3,7 +3,6 @@
 import { useState, useEffect, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
-import { IconSparkles } from '@tabler/icons-react';
 
 const fieldClass =
   'w-full bg-[#FAF6F7] px-3.5 py-2.5 text-xs font-sans rounded-xl border border-[#EBDDE2] text-[#2E1F24] placeholder:text-[#A88D96] focus:border-[#C395A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E8D5DB]/70 transition-all';
@@ -70,10 +69,6 @@ export default function OnboardingPage() {
   return (
     <main className="mx-auto flex max-w-lg flex-col items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
       <div className="whimsical-card w-full p-6 sm:p-9">
-        <div className="pastel-pill mb-3">
-          <IconSparkles size={11} className="text-[#C4A46E]" />
-          <span>Profile Setup</span>
-        </div>
         <h1 className="mb-1 text-3xl font-medium font-serif tracking-tight text-[#2E1F24]">
           Reader Profile Setup
         </h1>

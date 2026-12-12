@@ -8,7 +8,6 @@ import {
   IconFileText,
   IconStarFilled,
   IconSparkles,
-  IconHeart,
 } from '@tabler/icons-react';
 import {
   calculateTotalPages,
@@ -74,10 +73,9 @@ export default function StatsSection({ books, articles }: StatsSectionProps) {
           <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
             {highlights.longestBook && (
               <div className="whimsical-card p-5 sm:p-6">
-                <div className="pastel-pill mb-2.5">
-                  <IconSparkles size={11} className="text-[#C4A46E]" />
-                  <span>The Longest Volume</span>
-                </div>
+                <p className="mb-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-[#8C7078]">
+                  Longest Read
+                </p>
                 <h3 className="text-xl font-medium font-serif text-[#2E1F24] tracking-tight">
                   {highlights.longestBook.title}
                 </h3>
@@ -92,10 +90,9 @@ export default function StatsSection({ books, articles }: StatsSectionProps) {
 
             {highlights.mostRecentItem && (
               <div className="whimsical-card p-5 sm:p-6">
-                <div className="pastel-pill mb-2.5">
-                  <IconHeart size={11} className="text-[#B37B8B]" />
-                  <span>Most Recent Finish</span>
-                </div>
+                <p className="mb-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-[#8C7078]">
+                  Most Recent Finish
+                </p>
                 <h3 className="text-xl font-medium font-serif text-[#2E1F24] tracking-tight">
                   {highlights.mostRecentItem.title}
                 </h3>

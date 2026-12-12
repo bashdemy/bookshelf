@@ -187,10 +187,6 @@ export default function AddPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:py-12 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
       <div className="border-b border-[#EBDDE2] pb-5">
-        <div className="pastel-pill mb-3">
-          <IconSparkles size={12} className="text-[#C4A46E]" />
-          <span>Catalog & Accession</span>
-        </div>
         <h1 className="text-3xl sm:text-4xl font-medium font-serif tracking-[-0.015em] text-[#2E1F24]">
           Log a New Book or Article
         </h1>

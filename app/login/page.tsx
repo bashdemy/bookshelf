@@ -4,7 +4,6 @@ import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { signIn } from 'next-auth/react';
 import Link from 'next/link';
-import { IconSparkles } from '@tabler/icons-react';
 
 const fieldClass =
   'w-full bg-[#FAF6F7] px-3.5 py-2.5 text-xs font-sans rounded-xl border border-[#EBDDE2] text-[#2E1F24] placeholder:text-[#A88D96] focus:border-[#C395A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E8D5DB]/70 transition-all';
@@ -67,10 +66,6 @@ function LoginForm() {
   return (
     <div className="whimsical-card w-full max-w-sm p-6 sm:p-9">
       <div className="mb-6 text-center">
-        <div className="pastel-pill mb-3">
-          <IconSparkles size={11} className="text-[#C4A46E]" />
-          <span>Bookshelf</span>
-        </div>
         <h1 className="text-3xl font-medium font-serif tracking-tight text-[#2E1F24]">
           Reader Sign In
         </h1>

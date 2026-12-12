@@ -4,7 +4,6 @@ import {
   IconChartBar,
   IconUser,
   IconArrowRight,
-  IconHeart,
 } from '@tabler/icons-react';
 import { getReadingItemStats, getReadingItemsByUser } from '@/lib/reading-items';
 import ReadingItemCard from '@/components/ReadingItemCard';
@@ -111,10 +110,6 @@ export default async function Home() {
       {recentItems.length > 0 && (
         <section className="space-y-8">
           <div className="text-center">
-            <div className="pastel-pill mb-2.5">
-              <IconHeart size={11} className="text-[#B37B8B]" />
-              <span>Recently Added</span>
-            </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#2E1F24]">
               Fresh Off the Shelf
             </h2>
