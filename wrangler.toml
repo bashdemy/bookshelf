@@ -1,16 +1,29 @@
 name = "bookshelf"
-compatibility_date = "2024-11-04"
+compatibility_date = "2026-12-08"
 compatibility_flags = ["nodejs_compat"]
 main = ".open-next/worker.js"
 assets = { directory = ".open-next/assets", binding = "ASSETS" }
+workers_dev = false
+preview_urls = false
+
+[limits]
+cpu_ms = 5000
+
+[observability]
+enabled = true
+redact_query_string = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+invocation_logs = true
+persist = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
+persist = true
 
 [ai]
 binding = "AI"
 remote = true
-
-# Local development variables (for wrangler dev)
-# These are overridden by wrangler.toml vars in production
-# For local testing, set AUTH_URL to the URL wrangler dev --remote gives you
-[vars]
-# AUTH_URL will be set dynamically based on the wrangler dev URL
-# Or set it manually: AUTH_URL = "http://localhost:8787"
