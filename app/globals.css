@@ -165,11 +165,25 @@ body::before {
   transform: translateZ(0);
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-serif);
-  color: var(--foreground);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--foreground);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  a:focus:not(:focus-visible),
+  button:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 1.5px solid var(--color-primary);
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
 }
 
 ::selection {

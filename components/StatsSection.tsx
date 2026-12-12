@@ -171,10 +171,10 @@ function ScrollBookStats({
   useEffect(() => {
     const updateScale = () => {
       const vw = window.innerWidth;
-      const vh = window.innerHeight - 190;
-      const scaleW = (vw - 48) / 760;
-      const scaleH = vh / 510;
-      setStageScale(Math.min(1.04, Math.max(0.42, Math.min(scaleW, scaleH))));
+      const vh = window.innerHeight - 255;
+      const scaleW = (vw - 64) / 760;
+      const scaleH = vh / 545;
+      setStageScale(Math.min(0.96, Math.max(0.42, Math.min(scaleW, scaleH))));
     };
     updateScale();
     window.addEventListener('resize', updateScale);
@@ -337,7 +337,7 @@ function ScrollBookStats({
 
         {/* 3D Scroll-Choreographed Book Stage */}
         <div
-          className="relative flex flex-1 w-full items-center justify-center my-2"
+          className="relative flex flex-1 w-full items-center justify-center my-2 pb-4"
           style={{ perspective: '1900px' }}
         >
           {/* Ambient soft blush-champagne studio halo */}
@@ -367,15 +367,18 @@ function ScrollBookStats({
                 willChange: 'transform',
               }}
             >
-              {/* Floating silk ribbon bookmark */}
+              {/* Silk ribbon bookmark tucked cleanly inside the spine-side bottom edge */}
               <div
-                className="pointer-events-none absolute left-1/2 -bottom-10 w-4 h-16 -translate-x-1/2"
+                className="pointer-events-none absolute -bottom-6 w-3.5 h-10"
                 style={{
-                  transform: `translateZ(${explode * -40}px) translateY(${explode * 18}px)`,
-                  opacity: 1 - backTurn * 0.85,
-                  background: 'linear-gradient(180deg, #C792A1 0%, #965C6D 100%)',
-                  clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%)',
-                  boxShadow: '0 8px 16px rgba(62, 34, 44, 0.18)',
+                  left: 'calc(50% + 22px)',
+                  zIndex: 1,
+                  transform: `translateZ(${-3 - explode * 36}px) translateY(${explode * 6}px)`,
+                  opacity: 1 - backTurn,
+                  background:
+                    'linear-gradient(90deg, #985D6E 0%, #C892A2 48%, #8F5566 100%)',
+                  clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%)',
+                  boxShadow: '0 6px 12px rgba(62, 34, 44, 0.2)',
                 }}
               />
 
@@ -470,7 +473,10 @@ function ScrollBookStats({
                       >
                         ✦
                       </span>
-                      <h3 className="font-serif italic text-4xl font-normal text-[#FDF8F2]">
+                      <h3
+                        className="font-serif italic text-4xl font-normal text-[#FDF8F2]"
+                        style={{ textShadow: '0 1px 2px rgba(46, 24, 32, 0.26)' }}
+                      >
                         Finis
                       </h3>
                       <span className="h-px w-14 opacity-75" style={{ background: GOLD_FOIL_RULE }} />
@@ -751,7 +757,10 @@ function ScrollBookStats({
 
                     <div className="flex flex-col items-center gap-4">
                       <span className="text-sm text-[#F4E5C2]">✦</span>
-                      <h1 className="font-serif italic text-5xl font-normal leading-[1.06] text-[#FDF8F2]">
+                      <h1
+                        className="font-serif italic text-5xl font-normal leading-[1.06] text-[#FDF8F2]"
+                        style={{ textShadow: '0 1px 2px rgba(46, 24, 32, 0.28)' }}
+                      >
                         Reading
                         <br />
                         Ledger
@@ -822,7 +831,7 @@ function ScrollBookStats({
         </div>
 
         {/* Minimal Frameless Chapter Rail & Progress Hairline */}
-        <div className="w-full max-w-2xl space-y-3">
+        <div className="relative z-20 w-full max-w-2xl space-y-3 pt-2">
           <div className="h-px w-full bg-[#EBDDE2] overflow-hidden">
             <div
               className="h-full bg-[#B37B8B]"
