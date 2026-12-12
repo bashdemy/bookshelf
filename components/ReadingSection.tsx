@@ -14,20 +14,26 @@ import { formatItemCount } from '@/utils/statistics';
 
 interface ReadingSectionProps {
   title: string;
+  subtitle?: string;
   items: ReadingItem[];
   singularLabel: string;
   pluralLabel: string;
   canEdit?: boolean;
+  layout?: 'grid' | 'editorial';
+  isPageTitle?: boolean;
 }
 
 type SortOption = 'date-desc' | 'date-asc' | 'rating-desc' | 'title-asc' | 'pages-desc';
 
 export default function ReadingSection({
   title,
+  subtitle,
   items: initialItems,
   singularLabel,
   pluralLabel,
   canEdit = false,
+  layout = 'grid',
+  isPageTitle = false,
 }: ReadingSectionProps) {
   const [items, setItems] = useState<ReadingItem[]>(initialItems);
   const [searchQuery, setSearchQuery] = useState('');
@@ -115,25 +121,42 @@ export default function ReadingSection({
     setItems((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const HeadingTag = isPageTitle ? 'h1' : 'h2';
+
   return (
     <section className="mb-14">
-      {/* Quiet Editorial Header & Inline Frameless Search */}
-      <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between border-b border-[#EBDDE2] pb-5">
-        <div className="flex items-baseline gap-3">
-          <h2 className="text-2xl sm:text-3xl font-medium font-serif tracking-[-0.015em] text-[#2E1F24]">
-            {title}
-          </h2>
-          <span className="text-xs font-sans text-[#987E87] tabular-nums">
-            {hasActiveFilters
-              ? `${filteredAndSortedItems.length} of ${items.length}`
-              : formatItemCount(items.length, singularLabel, pluralLabel)}
-          </span>
+      {/* Single Clean Editorial Header & Quiet Inline Controls */}
+      <div
+        className={`flex flex-col gap-5 md:flex-row md:items-end md:justify-between border-b border-[#EBDDE2] pb-6 ${
+          layout === 'editorial' ? 'mb-2' : 'mb-10'
+        }`}
+      >
+        <div>
+          <div className="flex items-baseline gap-3.5">
+            <HeadingTag
+              className={`font-serif font-normal tracking-[-0.015em] text-[#2E1F24] ${
+                isPageTitle ? 'italic text-4xl sm:text-5xl' : 'text-2xl sm:text-3xl font-medium'
+              }`}
+            >
+              {title}
+            </HeadingTag>
+            <span className="text-xs font-sans text-[#987E87] tabular-nums">
+              {hasActiveFilters
+                ? `${filteredAndSortedItems.length} of ${items.length}`
+                : formatItemCount(items.length, singularLabel, pluralLabel)}
+            </span>
+          </div>
+          {subtitle && (
+            <p className="mt-2 text-sm font-sans text-[#6C525B] max-w-2xl">
+              {subtitle}
+            </p>
+          )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-5 sm:gap-6">
+        <div className="flex flex-wrap items-center gap-5 sm:gap-6 shrink-0">
           {items.length > 0 && (
             <>
-              <div className="relative flex items-center w-full sm:w-56">
+              <div className="relative flex items-center w-full sm:w-52">
                 <IconSearch size={14} className="absolute left-0 text-[#B37B8B] pointer-events-none" />
                 <input
                   type="search"
@@ -186,12 +209,12 @@ export default function ReadingSection({
         </div>
       </div>
 
-      {/* Collapsible, Frameless Filter & Sort Drawer (Hidden by Default) */}
+      {/* Collapsible Frameless Filter & Sort Strip */}
       {items.length > 0 && filtersOpen && (
-        <div className="mb-8 flex flex-col gap-4 border-b border-[#F1E6EA] pb-5 animate-fadeIn">
+        <div className="mb-6 flex flex-col gap-4 border-b border-[#F1E6EA] py-5 animate-fadeIn">
           <div className="flex flex-wrap items-center justify-between gap-4">
             {genres.length > 0 && (
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-sans">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-sans">
                 <button
                   type="button"
                   onClick={() => setSelectedGenre('')}
@@ -257,9 +280,8 @@ export default function ReadingSection({
         </div>
       )}
 
-      {/* Subtle Active Tag Notice when filter panel is collapsed */}
       {!filtersOpen && (selectedTag || selectedGenre) && (
-        <div className="mb-6 flex items-center gap-3 text-xs font-sans text-[#8C7078]">
+        <div className="my-5 flex items-center gap-3 text-xs font-sans text-[#8C7078]">
           <span>
             Filtered by{' '}
             <strong className="font-medium text-[#4A2934]">
@@ -312,12 +334,29 @@ export default function ReadingSection({
             Clear filters
           </button>
         </div>
+      ) : layout === 'editorial' ? (
+        <div>
+          {filteredAndSortedItems.map((item, idx) => (
+            <ReadingItemCard
+              key={item.id}
+              item={item}
+              index={idx}
+              variant="editorial"
+              canEdit={canEdit}
+              onTagClick={handleTagClick}
+              activeTag={selectedTag}
+              onItemUpdated={handleItemUpdated}
+              onItemDeleted={handleItemDeleted}
+            />
+          ))}
+        </div>
       ) : (
         <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {filteredAndSortedItems.map((item) => (
             <ReadingItemCard
               key={item.id}
               item={item}
+              variant="grid"
               canEdit={canEdit}
               onTagClick={handleTagClick}
               activeTag={selectedTag}

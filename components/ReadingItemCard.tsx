@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import {
   IconStarFilled,
   IconStar,
-  IconExternalLink,
+  IconArrowRight,
 } from '@tabler/icons-react';
 import { ReadingItem, ReadingItemType } from '@/types';
 import { formatReadDate } from '@/utils/date';
@@ -14,6 +14,8 @@ import { BookPedestalModal } from './BookPedestalStage';
 
 interface ReadingItemCardProps {
   item: ReadingItem;
+  index?: number;
+  variant?: 'grid' | 'editorial';
   canEdit?: boolean;
   onTagClick?: (tag: string) => void;
   activeTag?: string;
@@ -21,18 +23,13 @@ interface ReadingItemCardProps {
   onItemDeleted?: (id: string) => void;
 }
 
-function formatYearAndPages(year?: number, pages?: number): string {
-  const parts: string[] = [];
-  if (year) parts.push(year.toString());
-  if (pages) parts.push(`${pages} pp`);
-  return parts.join(' · ');
-}
-
 const inputClass =
   'w-full border-b border-[#E5D4DA] bg-transparent px-1 py-1.5 text-xs font-sans text-[#2E1F24] focus:border-[#9C6273] focus:outline-none transition-colors';
 
 export default function ReadingItemCard({
   item,
+  index,
+  variant = 'grid',
   canEdit = false,
   onTagClick,
   activeTag,
@@ -62,8 +59,11 @@ export default function ReadingItemCard({
     rating: item.rating ? String(item.rating) : '',
   });
 
-  const yearAndPages = formatYearAndPages(item.year, item.pages);
   const isBook = item.type === 'book';
+  const metaParts: string[] = [];
+  if (item.year) metaParts.push(String(item.year));
+  if (isBook && item.pages) metaParts.push(`${item.pages} pp`);
+  const metaLine = metaParts.join(' · ');
 
   const handleSaveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -144,7 +144,7 @@ export default function ReadingItemCard({
 
   if (isEditing) {
     return (
-      <article className="flex h-full flex-col border-t border-[#C395A3] bg-white/75 p-5">
+      <article className="flex h-full flex-col border-y border-[#C395A3] bg-white/75 p-6">
         <form onSubmit={handleSaveEdit} className="flex flex-1 flex-col space-y-3 text-xs font-sans">
           <div className="flex items-center justify-between border-b border-[#EBDDE2] pb-2">
             <span className="font-medium uppercase tracking-[0.14em] text-[11px] text-[#804B5B]">
@@ -323,28 +323,165 @@ export default function ReadingItemCard({
     );
   }
 
-  return (
-    <>
-      <article className="group relative flex h-full flex-col border-t border-[#EBDDE2] pt-6 pb-4 transition-colors duration-300 hover:border-[#C395A3]">
-        <div className="relative flex flex-1 flex-col">
-          {/* Quiet top metadata & inline actions */}
-          <div className="mb-3 flex items-center justify-between gap-2 text-[11px] font-sans">
-            <div className="flex items-center gap-2 text-[#8C7078]">
-              {item.rating ? (
+  /* ==================== EDITORIAL ROW VARIANT (ARTICLES & ESSAYS) ==================== */
+  if (variant === 'editorial') {
+    const num = index !== undefined ? String(index + 1).padStart(2, '0') : null;
+    const bylineParts = [item.author, item.publication, item.year ? String(item.year) : null].filter(Boolean);
+
+    return (
+      <article className="group border-b border-[#EBDDE2]/85 py-8 sm:py-10 transition-colors duration-300 hover:border-[#C395A3]">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-[190px_minmax(0,1fr)_auto] md:gap-10 items-start">
+          {/* Left metadata column */}
+          <div className="flex items-baseline justify-between md:flex-col md:gap-2">
+            <div className="flex items-baseline gap-3">
+              {num && (
+                <span className="font-serif italic text-xl text-[#B37B8B] tabular-nums">
+                  {num}
+                </span>
+              )}
+              <span className="font-sans text-xs text-[#8C7078]">
+                {formatReadDate(item.readDate)}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2.5 md:flex-col md:items-start md:gap-1.5">
+              {item.rating && (
                 <div className="flex items-center gap-0.5 text-[#C4A46E]" title={`${item.rating}/5 stars`}>
                   {Array.from({ length: item.rating }).map((_, i) => (
                     <IconStarFilled key={i} size={11} />
                   ))}
                 </div>
-              ) : (
-                <span className="uppercase tracking-[0.14em]">{isBook ? 'Book' : 'Article'}</span>
               )}
               {item.genre && (
-                <>
-                  <span className="text-[#D7B9C3]">·</span>
-                  <span className="text-[#804B5B]">{item.genre}</span>
-                </>
+                <span className="font-sans text-[11px] text-[#987E87]">
+                  {item.genre}
+                </span>
               )}
+            </div>
+          </div>
+
+          {/* Center essay title, byline & reading note */}
+          <div className="min-w-0 max-w-3xl space-y-2.5">
+            {isConfirmingDelete && (
+              <div className="mb-3 flex items-center justify-between gap-2 border-y border-[#DFB9C2] py-2 text-xs font-sans">
+                <span className="text-[#4A2934]">Remove this essay?</span>
+                <div className="flex items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setIsConfirmingDelete(false)}
+                    disabled={isDeleting}
+                    className="text-[#8C7078] hover:text-[#2E1F24] cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDelete}
+                    disabled={isDeleting}
+                    className="font-medium text-[#804B5B] underline underline-offset-4 hover:text-[#2E1F24] cursor-pointer"
+                  >
+                    {isDeleting ? 'Removing…' : 'Remove'}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {error && <p className="text-xs text-[#804B5B] font-sans">{error}</p>}
+
+            <h3 className="font-serif font-medium text-[26px] sm:text-[30px] leading-[1.18] tracking-[-0.015em] text-[#2E1F24] group-hover:text-[#9C6273] transition-colors duration-300">
+              {item.url ? (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline decoration-[#D7B9C3] underline-offset-4"
+                >
+                  {item.title}
+                </a>
+              ) : (
+                item.title
+              )}
+            </h3>
+
+            {bylineParts.length > 0 && (
+              <p className="font-sans text-xs text-[#8C7078] tabular-nums">
+                {bylineParts.join(' · ')}
+              </p>
+            )}
+
+            {item.description && (
+              <p className="pt-1 font-sans text-[14px] leading-[1.7] text-[#5C444D]">
+                {item.description}
+              </p>
+            )}
+          </div>
+
+          {/* Right action column */}
+          <div className="flex items-center gap-5 md:flex-col md:items-end md:gap-3 pt-1 text-xs font-sans shrink-0">
+            {item.url && (
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-medium text-[#804B5B] hover:text-[#2E1F24] transition-colors"
+              >
+                <span>Read</span>
+                <IconArrowRight
+                  size={13}
+                  strokeWidth={1.7}
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                />
+              </a>
+            )}
+
+            {canEdit && !isConfirmingDelete && (
+              <div className="flex items-center gap-3 text-[11px] opacity-80 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+                <button
+                  type="button"
+                  onClick={() => setIsEditing(true)}
+                  aria-label={`Edit ${item.title}`}
+                  className="text-[#8C7078] hover:text-[#2E1F24] transition-colors cursor-pointer"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsConfirmingDelete(true)}
+                  aria-label={`Delete ${item.title}`}
+                  className="text-[#8C7078] hover:text-[#804B5B] transition-colors cursor-pointer"
+                >
+                  Delete
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </article>
+    );
+  }
+
+  /* ==================== GRID VARIANT (BOOKS WITH 3D COVERS) ==================== */
+  const subtitleParts = [
+    item.author ? `by ${item.author}` : null,
+    !isBook && item.publication ? item.publication : null,
+    metaLine || null,
+  ].filter(Boolean);
+
+  return (
+    <>
+      <article className="group relative flex h-full flex-col border-t border-[#EBDDE2] pt-6 pb-4 transition-colors duration-300 hover:border-[#C395A3]">
+        <div className="relative flex flex-1 flex-col">
+          <div className="mb-3.5 flex items-center justify-between gap-2 text-[11px] font-sans">
+            <div className="flex items-center gap-2 text-[#8C7078]">
+              {item.rating && (
+                <div className="flex items-center gap-0.5 text-[#C4A46E]" title={`${item.rating}/5 stars`}>
+                  {Array.from({ length: item.rating }).map((_, i) => (
+                    <IconStarFilled key={i} size={11} />
+                  ))}
+                </div>
+              )}
+              {item.rating && item.genre && <span className="text-[#D7B9C3]">·</span>}
+              {item.genre && <span className="text-[#804B5B]">{item.genre}</span>}
             </div>
 
             {canEdit && !isConfirmingDelete && (
@@ -414,10 +551,9 @@ export default function ReadingItemCard({
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:text-[#9C6273]"
+                    className="hover:underline decoration-[#D7B9C3] underline-offset-4"
                   >
-                    <span>{item.title}</span>
-                    <IconExternalLink size={13} className="text-[#B37B8B] shrink-0 opacity-75" />
+                    {item.title}
                   </a>
                 ) : isBook ? (
                   <button
@@ -432,18 +568,10 @@ export default function ReadingItemCard({
                 )}
               </h3>
 
-              {item.author && (
-                <p className="mt-1 font-sans text-xs text-[#6C525B]">by {item.author}</p>
-              )}
-
-              {item.publication && (
-                <p className="mt-0.5 font-sans text-xs text-[#8C7078]">
-                  in <span className="text-[#6C525B]">{item.publication}</span>
+              {subtitleParts.length > 0 && (
+                <p className="mt-1.5 font-sans text-xs text-[#8C7078] tabular-nums">
+                  {subtitleParts.join(' · ')}
                 </p>
-              )}
-
-              {yearAndPages && (
-                <p className="mt-1 text-xs font-sans text-[#987E87] tabular-nums">{yearAndPages}</p>
               )}
 
               {item.description && (
@@ -457,8 +585,8 @@ export default function ReadingItemCard({
           <div className="mt-auto pt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] font-sans text-[#987E87]">
             <span>{formatReadDate(item.readDate)}</span>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              {item.tags && item.tags.slice(0, 3).map((tag) => {
+            <div className="flex flex-wrap items-center gap-3">
+              {item.tags && item.tags.slice(0, 2).map((tag) => {
                 const isSelected = activeTag === tag;
                 return (
                   <button
@@ -468,7 +596,7 @@ export default function ReadingItemCard({
                     className={`transition-colors cursor-pointer ${
                       isSelected
                         ? 'font-medium text-[#804B5B] underline underline-offset-4'
-                        : 'text-[#987E87] hover:text-[#4A2934]'
+                        : 'text-[#A88D96] hover:text-[#4A2934]'
                     }`}
                   >
                     #{tag}
@@ -480,9 +608,10 @@ export default function ReadingItemCard({
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-[#804B5B] hover:text-[#2E1F24] underline underline-offset-4"
+                  className="inline-flex items-center gap-1 font-medium text-[#804B5B] hover:text-[#2E1F24]"
                 >
-                  Read ↗
+                  <span>Read</span>
+                  <IconArrowRight size={11} />
                 </a>
               )}
             </div>

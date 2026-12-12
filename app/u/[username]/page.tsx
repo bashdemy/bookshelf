@@ -80,11 +80,12 @@ export default async function PublicProfilePage({
       />
 
       <ReadingSection
-        title="Cataloged Articles"
+        title="Saved Essays"
         items={articles}
-        singularLabel="article"
-        pluralLabel="articles"
+        singularLabel="essay"
+        pluralLabel="essays"
         canEdit={isOwner}
+        layout="editorial"
       />
     </main>
   );
