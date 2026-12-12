@@ -1,6 +1,6 @@
 'use client';
 
-import { IconExternalLink, IconSparkles } from '@tabler/icons-react';
+import { IconHeart, IconSparkles } from '@tabler/icons-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -35,7 +35,13 @@ export default function Footer() {
                   bashdemy
                 </strong>
               </span>
-              <IconExternalLink size={12} className="opacity-50 group-hover:opacity-100 transition-opacity" />
+              <IconHeart
+                size={13}
+                strokeWidth={1.6}
+                fill="#FFFFFF"
+                className="text-[#C395A3] transition-transform duration-300 group-hover:scale-115"
+                aria-hidden="true"
+              />
             </a>
             <span className="text-[#D7B9C3]">·</span>
             <span className="text-[11px] text-[#987E87] tabular-nums">© {currentYear}</span>
