@@ -2,61 +2,66 @@
 
 :root {
   color-scheme: light;
-  
-  /* Palette: Strawberry Milk, Marshmallow White, Velvet Berry & Fairy Gold */
-  --background: #FFF5F7;
-  --background-secondary: #FDF2F6;
+
+  /* Muted Rose Poudré, Porcelain Silk & Champagne Gold Palette */
+  --background: #FAF6F7;
+  --background-secondary: #F4ECEE;
   --paper: #FFFFFF;
-  --paper-soft: #FFF9FA;
-  
-  /* Velvet Berry & Plum Typography */
-  --foreground: #4A0E23;
-  --foreground-secondary: #8B3A5A;
-  --foreground-muted: #AF6A84;
-  
-  /* Borders & Dividers */
-  --color-border: #FCE1E8;
-  --color-border-hover: #F9A8D4;
-  --color-divider: #FDE8EF;
-  
-  /* Pink Tokens */
-  --pink-50: #FFF5F7;
-  --pink-100: #FCE7F3;
-  --pink-200: #FBCFE8;
-  --pink-300: #F9A8D4;
-  --pink-400: #F472B6;
-  --pink-500: #EC4899;
-  --pink-600: #DB2777;
-  --pink-700: #BE185D;
-  --pink-800: #9D174D;
-  --pink-900: #701A35;
-  --pink-950: #4A0E23;
+  --paper-soft: #FCF9FA;
 
-  /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #F472B6 0%, #EC4899 50%, #DB2777 100%);
-  --gradient-primary-hover: linear-gradient(135deg, #F9A8D4 0%, #F472B6 50%, #EC4899 100%);
-  --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 245, 248, 0.85) 100%);
+  /* Refined Espresso-Plum & Dusty Mauve Typography */
+  --foreground: #2E1F24;
+  --foreground-secondary: #6C525B;
+  --foreground-muted: #987E87;
 
-  /* Primary Action Tokens */
-  --color-primary: #EC4899;
-  --color-primary-hover: #DB2777;
-  --color-primary-soft: #FCE7F3;
-  --color-primary-text: #BE185D;
+  /* Delicate Hairline Borders & Dividers */
+  --color-border: #EBDDE2;
+  --color-border-hover: #D6BCC5;
+  --color-divider: #F1E6EA;
 
-  --color-secondary: #F472B6;
-  --color-secondary-hover: #EC4899;
-  --color-secondary-soft: #FDF2F7;
-  --color-secondary-text: #9D174D;
+  /* Remapped Muted Dusty Rose Scale (replaces garish hot pink across Tailwind utilities) */
+  --pink-50: #FAF5F6;
+  --pink-100: #F4E9EC;
+  --pink-200: #E8D5DB;
+  --pink-300: #D7B9C3;
+  --pink-400: #C395A3;
+  --pink-500: #B37B8B;
+  --pink-600: #9C6273;
+  --pink-700: #804B5B;
+  --pink-800: #663A48;
+  --pink-900: #4A2934;
+  --pink-950: #2E1F24;
 
-  /* Shadows */
-  --shadow-sm: 0 2px 4px rgba(236, 72, 153, 0.04), 0 1px 2px rgba(236, 72, 153, 0.02);
-  --shadow-md: 0 4px 12px rgba(236, 72, 153, 0.08), 0 2px 4px rgba(236, 72, 153, 0.03);
-  --shadow-lg: 0 12px 28px -6px rgba(236, 72, 153, 0.15), 0 4px 10px rgba(236, 72, 153, 0.05);
-  --shadow-xl: 0 20px 40px -12px rgba(236, 72, 153, 0.22), 0 8px 16px rgba(236, 72, 153, 0.08);
+  /* Antique Champagne Gold Accents */
+  --gold-light: #F3E9D4;
+  --gold-main: #C4A46E;
+  --gold-deep: #9E7F4B;
 
-  --shadow-card: 0 4px 20px -2px rgba(236, 72, 153, 0.07), 0 1px 3px rgba(236, 72, 153, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --shadow-card-hover: 0 16px 36px -6px rgba(236, 72, 153, 0.18), 0 4px 12px rgba(236, 72, 153, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
-  --shadow-button-primary: 0 4px 14px rgba(236, 72, 153, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  /* Refined Gradients */
+  --gradient-primary: linear-gradient(135deg, #BA8392 0%, #A66B7B 55%, #935969 100%);
+  --gradient-primary-hover: linear-gradient(135deg, #C6909E 0%, #B17686 55%, #9D6272 100%);
+  --gradient-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 248, 249, 0.92) 100%);
+
+  /* Semantic Action Tokens */
+  --color-primary: #A66B7B;
+  --color-primary-hover: #8F5666;
+  --color-primary-soft: #F4E9EC;
+  --color-primary-text: #7A4655;
+
+  --color-secondary: #C395A3;
+  --color-secondary-hover: #B37B8B;
+  --color-secondary-soft: #F7EFF1;
+  --color-secondary-text: #663A48;
+
+  /* Soft Luxury Elevation Shadows */
+  --shadow-sm: 0 1px 3px rgba(62, 34, 44, 0.04), 0 1px 2px rgba(62, 34, 44, 0.02);
+  --shadow-md: 0 6px 20px -4px rgba(62, 34, 44, 0.06), 0 2px 6px rgba(62, 34, 44, 0.03);
+  --shadow-lg: 0 16px 36px -10px rgba(62, 34, 44, 0.1), 0 4px 12px rgba(62, 34, 44, 0.04);
+  --shadow-xl: 0 24px 48px -14px rgba(62, 34, 44, 0.14), 0 8px 20px rgba(62, 34, 44, 0.06);
+
+  --shadow-card: 0 4px 24px -6px rgba(62, 34, 44, 0.06), 0 1px 3px rgba(62, 34, 44, 0.03);
+  --shadow-card-hover: 0 18px 36px -10px rgba(90, 48, 62, 0.11), 0 4px 12px rgba(62, 34, 44, 0.05);
+  --shadow-button-primary: 0 4px 14px -2px rgba(147, 89, 105, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 
   /* Radii */
   --radius-xs: 6px;
@@ -72,11 +77,11 @@
   --color-paper: var(--paper);
   --color-foreground: var(--foreground);
   --color-foreground-secondary: var(--foreground-secondary);
-  
-  --font-sans: var(--font-outfit), "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--font-newsreader), "Newsreader", Charter, Georgia, serif;
-  --font-mono: var(--font-geist-mono);
-  
+
+  --font-sans: var(--font-dm-sans), "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-mono: var(--font-dm-sans), "DM Sans", sans-serif;
+
   --color-primary: var(--color-primary);
   --color-secondary: var(--color-secondary);
   --color-divider: var(--color-divider);
@@ -93,31 +98,83 @@
   --color-pink-900: var(--pink-900);
   --color-pink-950: var(--pink-950);
 
+  --color-rose-50: #FAF5F6;
+  --color-rose-100: #F4E8EC;
+  --color-rose-200: #E7D2D9;
+  --color-rose-300: #D5B6C0;
+  --color-rose-400: #BF909E;
+  --color-rose-500: #AA7182;
+  --color-rose-600: #935969;
+  --color-rose-700: #7B4756;
+
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
 }
 
-html,
-body {
-  overflow-x: hidden;
+html {
   max-width: 100vw;
   width: 100%;
+  overflow-x: clip;
+  background-color: var(--background);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
+  position: relative;
+  min-height: 100vh;
+  max-width: 100vw;
+  width: 100%;
+  overflow-x: clip;
   background-color: var(--background);
-  background-image:
-    radial-gradient(circle 800px at 10% -10%, rgba(252, 231, 243, 0.8), transparent),
-    radial-gradient(circle 700px at 90% 10%, rgba(254, 243, 199, 0.5), transparent),
-    radial-gradient(circle 900px at 50% 110%, rgba(243, 232, 255, 0.6), transparent),
-    radial-gradient(circle 600px at 85% 60%, rgba(252, 231, 243, 0.6), transparent);
-  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* GPU-composited ambient rose-silk wash (zero scroll repaint jank) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 55% at 12% 0%, rgba(235, 211, 219, 0.52), transparent 70%),
+    radial-gradient(ellipse 65% 50% at 92% 8%, rgba(243, 232, 214, 0.45), transparent 68%),
+    radial-gradient(ellipse 80% 55% at 50% 100%, rgba(232, 216, 226, 0.42), transparent 72%);
+  transform: translateZ(0);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--foreground);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background-color: rgba(181, 114, 130, 0.22);
+  color: var(--foreground);
 }
 
 /* Prevent iOS Safari auto-zoom on input focus */
@@ -138,7 +195,7 @@ body {
   padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
 }
 
-/* Smooth touch scrolling */
+/* Buttery horizontal touch scrolling */
 .smooth-scroll-x {
   -webkit-overflow-scrolling: touch;
   scroll-behavior: smooth;
@@ -154,34 +211,25 @@ body {
   scrollbar-width: none;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-serif);
-  color: var(--foreground);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-/* Frosted Marshmallow Card */
+/* Editorial Porcelain Card — lightweight GPU-friendly surface */
 .whimsical-card {
   position: relative;
-  background: var(--gradient-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(244, 114, 182, 0.28);
+  background: var(--gradient-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
-  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
-              box-shadow 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
-              border-color 220ms ease;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 240ms ease;
 }
 
 .whimsical-card:hover {
-  border-color: rgba(244, 114, 182, 0.55);
+  border-color: var(--color-border-hover);
   box-shadow: var(--shadow-card-hover);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
-/* Primary Whimsical Button */
+/* Primary Dusty Rose Button */
 .whimsical-btn-primary {
   display: inline-flex;
   align-items: center;
@@ -190,113 +238,217 @@ h1, h2, h3, h4 {
   background: var(--gradient-primary);
   color: #FFFFFF;
   font-family: var(--font-sans);
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   border-radius: var(--radius-full);
-  padding: 0.625rem 1.25rem;
+  padding: 0.625rem 1.35rem;
   box-shadow: var(--shadow-button-primary);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   cursor: pointer;
-  transition: all 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 220ms ease,
+              background 220ms ease;
 }
 
 .whimsical-btn-primary:hover {
   background: var(--gradient-primary-hover);
-  box-shadow: 0 6px 20px rgba(236, 72, 153, 0.45);
-  transform: translateY(-1.5px) scale(1.02);
+  box-shadow: 0 8px 22px -4px rgba(147, 89, 105, 0.44);
+  transform: translateY(-1px);
 }
 
 .whimsical-btn-primary:active {
   transform: translateY(0.5px) scale(0.99);
-  box-shadow: 0 2px 8px rgba(236, 72, 153, 0.3);
 }
 
-/* Secondary Whimsical Button */
+/* Secondary Porcelain & Rose Button */
 .whimsical-btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   background: #FFFFFF;
-  color: #BE185D;
+  color: var(--pink-700);
   font-family: var(--font-sans);
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   border-radius: var(--radius-full);
-  padding: 0.625rem 1.25rem;
-  border: 1px solid #FBCFE8;
-  box-shadow: 0 2px 8px rgba(236, 72, 153, 0.06);
+  padding: 0.625rem 1.35rem;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: all 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .whimsical-btn-secondary:hover {
-  background: #FFF5F8;
-  border-color: #F472B6;
-  color: #9D174D;
-  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.12);
+  background: var(--pink-50);
+  border-color: var(--color-border-hover);
+  color: var(--pink-900);
+  box-shadow: var(--shadow-md);
   transform: translateY(-1px);
 }
 
-/* Pastel Pill Badge */
+/* Editorial Eyebrow Pill */
 .pastel-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  padding: 0.25rem 0.75rem;
-  background: #FFF0F5;
-  color: #BE185D;
-  font-size: 0.75rem;
-  font-weight: 600;
+  padding: 0.3rem 0.85rem;
+  background: var(--pink-100);
+  color: var(--pink-700);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   border-radius: var(--radius-full);
-  border: 1px solid #FBCFE8;
-  box-shadow: 0 1px 3px rgba(236, 72, 153, 0.05);
-  transition: all 180ms ease;
+  border: 1px solid var(--color-border);
 }
 
-.pastel-pill:hover {
-  background: #FCE7F3;
-  border-color: #F472B6;
-  transform: translateY(-0.5px);
-}
-
-/* Shelf Backwall & Plank */
+/* Shelf Backwall & Satin Ivory Plank */
 .cubby-back {
-  background: linear-gradient(180deg, #FFF0F5 0%, #FDE8EF 100%);
+  background: linear-gradient(180deg, #F6EEF0 0%, #EFE3E7 100%);
   background-image:
-    radial-gradient(circle 200px at 50% 30%, rgba(255, 255, 255, 0.8), transparent),
-    repeating-linear-gradient(90deg, rgba(244, 114, 182, 0.04) 0 1px, transparent 1px 12px);
+    radial-gradient(ellipse 70% 55% at 50% 25%, rgba(255, 255, 255, 0.75), transparent),
+    repeating-linear-gradient(90deg, rgba(166, 107, 123, 0.035) 0 1px, transparent 1px 16px);
 }
 
 .shelf-plank {
-  height: 12px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FCE7F3 60%, #F9A8D4 100%);
+  height: 11px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F2E7EA 55%, #DFC8D0 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 4px 8px -2px rgba(236, 72, 153, 0.2);
-  border-bottom: 1px solid rgba(244, 114, 182, 0.3);
-  border-radius: 2px;
+    0 6px 14px -4px rgba(62, 34, 44, 0.16);
+  border-bottom: 1px solid rgba(166, 107, 123, 0.24);
+  border-radius: 0 0 6px 6px;
 }
 
-/* Book Spines with smooth bounce */
+/* Book Spines with smooth lift */
 .book-spine {
-  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 240ms ease;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), filter 280ms ease;
   will-change: transform;
 }
 
 .book-spine:hover {
-  transform: translateY(-10px) scale(1.02);
-  filter: drop-shadow(0 8px 12px rgba(236, 72, 153, 0.25));
+  transform: translateY(-10px) scale(1.015);
+  filter: drop-shadow(0 10px 14px rgba(62, 34, 44, 0.2));
 }
 
 .book-spine:focus-visible {
-  outline: 2px solid #EC4899;
+  outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
+/* ================================================================
+   3D ILLUMINATED PEDESTAL & ROTATING BOOK STAGE
+   ================================================================ */
+@keyframes pedestalBookSpin {
+  0% {
+    transform: rotateX(-7deg) rotateY(-22deg);
+  }
+  100% {
+    transform: rotateX(-7deg) rotateY(338deg);
+  }
+}
+
+@keyframes pedestalFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes spotlightBreath {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 0.96;
+  }
+}
+
+@keyframes moteDrift {
+  0% {
+    transform: translateY(16px) translateX(0px) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-42px) translateX(8px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes shadowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.36;
+  }
+  50% {
+    transform: scale(0.9);
+    opacity: 0.24;
+  }
+}
+
+.pedestal-scene {
+  perspective: 1150px;
+  perspective-origin: 50% 44%;
+}
+
+.pedestal-book-float {
+  transform-style: preserve-3d;
+  animation: pedestalFloat 5.2s ease-in-out infinite;
+}
+
+.pedestal-book-spinner {
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: pedestalBookSpin 15s linear infinite;
+}
+
+.pedestal-book-spinner.is-paused {
+  animation-play-state: paused;
+}
+
+.pedestal-spotlight-beam {
+  animation: spotlightBreath 5.2s ease-in-out infinite;
+}
+
+.pedestal-contact-shadow {
+  animation: shadowPulse 5.2s ease-in-out infinite;
+}
+
+.pedestal-mote {
+  animation: moteDrift 6s ease-in-out infinite;
+}
+
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-fadeIn {
-  animation: fadeIn 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: fadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pedestal-book-float,
+  .pedestal-book-spinner,
+  .pedestal-spotlight-beam,
+  .pedestal-contact-shadow,
+  .pedestal-mote {
+    animation: none !important;
+  }
 }

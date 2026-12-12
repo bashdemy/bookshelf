@@ -22,6 +22,9 @@ interface ReadingSectionProps {
 
 type SortOption = 'date-desc' | 'date-asc' | 'rating-desc' | 'title-asc' | 'pages-desc';
 
+const controlClass =
+  'w-full bg-[#FAF6F7] px-3.5 py-2 text-xs font-sans text-[#2E1F24] rounded-full border border-[#EBDDE2] focus:border-[#C395A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E8D5DB]/70 transition-all';
+
 export default function ReadingSection({
   title,
   items: initialItems,
@@ -66,15 +69,9 @@ export default function ReadingSection({
     const query = searchQuery.trim().toLowerCase();
 
     const filtered = items.filter((item) => {
-      if (selectedGenre && item.genre !== selectedGenre) {
-        return false;
-      }
-      if (selectedTag && (!item.tags || !item.tags.includes(selectedTag))) {
-        return false;
-      }
-      if (selectedRating && (item.rating || 0) < parseInt(selectedRating, 10)) {
-        return false;
-      }
+      if (selectedGenre && item.genre !== selectedGenre) return false;
+      if (selectedTag && (!item.tags || !item.tags.includes(selectedTag))) return false;
+      if (selectedRating && (item.rating || 0) < parseInt(selectedRating, 10)) return false;
       if (query) {
         const matchesTitle = item.title.toLowerCase().includes(query);
         const matchesAuthor = item.author?.toLowerCase().includes(query) || false;
@@ -129,15 +126,15 @@ export default function ReadingSection({
     <section className="mb-14">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-bold font-serif tracking-tight text-pink-950 flex items-center gap-2.5">
+          <h2 className="text-2xl sm:text-3xl font-medium font-serif tracking-[-0.015em] text-[#2E1F24] flex items-center gap-2.5">
             <span>{title}</span>
-            <span className="text-xs font-sans font-semibold px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700">
+            <span className="text-xs font-sans font-medium px-2.5 py-0.5 rounded-full bg-[#F4E9EC] text-[#804B5B] border border-[#EBDDE2] tabular-nums">
               {filteredAndSortedItems.length}
             </span>
           </h2>
-          <p className="text-xs font-sans text-pink-700/80 mt-1">
+          <p className="text-xs font-sans text-[#8C7078] mt-1 tabular-nums">
             {hasActiveFilters
-              ? `Filtered view: ${filteredAndSortedItems.length} of ${formatItemCount(items.length, singularLabel, pluralLabel)}`
+              ? `Showing ${filteredAndSortedItems.length} of ${formatItemCount(items.length, singularLabel, pluralLabel)}`
               : formatItemCount(items.length, singularLabel, pluralLabel)}
           </p>
         </div>
@@ -157,14 +154,14 @@ export default function ReadingSection({
         <div className="whimsical-card mb-8 p-4 sm:p-6">
           <div className="grid grid-cols-1 gap-2.5 sm:gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <div className="sm:col-span-2 relative flex items-center">
-              <IconSearch size={15} className="absolute left-3.5 text-pink-400 pointer-events-none" />
+              <IconSearch size={15} className="absolute left-3.5 text-[#B37B8B] pointer-events-none" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={`Search ${pluralLabel} by title, author, tag...`}
+                placeholder={`Search ${pluralLabel} by title, author, tag…`}
                 aria-label={`Search ${pluralLabel}`}
-                className="w-full bg-white/90 pl-9 pr-3.5 py-2 text-xs font-sans text-pink-950 placeholder:text-pink-300 rounded-full border border-pink-200 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200/60 shadow-xs transition-all"
+                className="w-full bg-[#FAF6F7] pl-9 pr-3.5 py-2 text-xs font-sans text-[#2E1F24] placeholder:text-[#A88D96] rounded-full border border-[#EBDDE2] focus:border-[#C395A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E8D5DB]/70 transition-all"
               />
             </div>
 
@@ -174,7 +171,7 @@ export default function ReadingSection({
                   value={selectedGenre}
                   onChange={(e) => setSelectedGenre(e.target.value)}
                   aria-label="Filter by genre"
-                  className="w-full bg-white/90 px-3.5 py-2 text-xs font-sans text-pink-950 rounded-full border border-pink-200 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200/60 shadow-xs transition-all"
+                  className={controlClass}
                 >
                   <option value="">All Genres ({items.length})</option>
                   {genres.map((genre) => {
@@ -195,7 +192,7 @@ export default function ReadingSection({
                   value={selectedTag}
                   onChange={(e) => setSelectedTag(e.target.value)}
                   aria-label="Filter by tag"
-                  className="w-full bg-white/90 px-3.5 py-2 text-xs font-sans text-pink-950 rounded-full border border-pink-200 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200/60 shadow-xs transition-all"
+                  className={controlClass}
                 >
                   <option value="">All Tags</option>
                   {tags.map((tag) => (
@@ -212,29 +209,31 @@ export default function ReadingSection({
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
                 aria-label="Sort items"
-                className="w-full bg-white/90 px-3.5 py-2 text-xs font-sans text-pink-950 rounded-full border border-pink-200 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200/60 shadow-xs transition-all"
+                className={controlClass}
               >
                 <option value="date-desc">Newest Read</option>
                 <option value="date-asc">Oldest Read</option>
-                <option value="rating-desc">Highest Rated ⭐</option>
+                <option value="rating-desc">Highest Rated</option>
                 <option value="title-asc">Title (A–Z)</option>
                 {hasBooks && <option value="pages-desc">Most Pages</option>}
               </select>
             </div>
           </div>
 
-          {/* Quick Category Filter Pills */}
           {genres.length > 0 && (
-            <div className="mt-4 flex flex-wrap items-center gap-1.5 pt-3.5 border-t border-pink-100">
-              <span className="text-[11px] font-sans font-semibold text-pink-700 mr-1">Categories:</span>
+            <div className="mt-4 flex flex-wrap items-center gap-1.5 pt-3.5 border-t border-[#F1E6EA]">
+              <span className="text-[11px] font-sans font-medium uppercase tracking-[0.14em] text-[#987E87] mr-1">
+                Categories
+              </span>
               <button
                 type="button"
                 onClick={() => setSelectedGenre('')}
-                className={`rounded-full px-3 py-1 text-xs font-sans transition-all ${
+                className={`rounded-full px-3 py-1 text-xs font-sans font-medium transition-all ${
                   !selectedGenre
-                    ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white font-semibold shadow-xs'
-                    : 'bg-white/90 text-pink-800 border border-pink-200/70 hover:bg-pink-100/60'
+                    ? 'text-white shadow-2xs'
+                    : 'bg-[#FAF6F7] text-[#6C525B] border border-[#EBDDE2] hover:border-[#D7B9C3] hover:text-[#2E1F24]'
                 }`}
+                style={!selectedGenre ? { background: 'var(--gradient-primary)' } : undefined}
               >
                 All ({items.length})
               </button>
@@ -246,13 +245,14 @@ export default function ReadingSection({
                     key={genre}
                     type="button"
                     onClick={() => setSelectedGenre(isSelected ? '' : genre)}
-                    className={`rounded-full px-3 py-1 text-xs font-sans transition-all ${
+                    className={`rounded-full px-3 py-1 text-xs font-sans font-medium transition-all ${
                       isSelected
-                        ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white font-semibold shadow-xs'
-                        : 'bg-white/90 text-pink-800 border border-pink-200/70 hover:bg-pink-100/60'
+                        ? 'text-white shadow-2xs'
+                        : 'bg-[#FAF6F7] text-[#6C525B] border border-[#EBDDE2] hover:border-[#D7B9C3] hover:text-[#2E1F24]'
                     }`}
+                    style={isSelected ? { background: 'var(--gradient-primary)' } : undefined}
                   >
-                    {genre} <span className="opacity-60 text-[10px]">({count})</span>
+                    {genre} ({count})
                   </button>
                 );
               })}
@@ -260,30 +260,16 @@ export default function ReadingSection({
           )}
 
           {hasActiveFilters && (
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t pt-2.5 text-xs" style={{ borderColor: 'var(--color-divider)' }}>
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span style={{ color: 'var(--color-foreground-secondary)' }}>Filtered by:</span>
-                {searchQuery && (
-                  <span
-                    className="inline-flex items-center rounded px-2 py-0.5 text-xs font-semibold"
-                    style={{ background: '#ECE7DE', color: '#454038' }}
-                  >
-                    &ldquo;{searchQuery}&rdquo;
-                  </span>
-                )}
+            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#F1E6EA] text-xs font-sans">
+              <div className="flex flex-wrap items-center gap-1.5 text-[#8C7078]">
+                <span>Active filters:</span>
                 {selectedGenre && (
-                  <span
-                    className="inline-flex items-center rounded px-2 py-0.5 text-xs font-semibold"
-                    style={{ background: 'var(--color-primary-soft)', color: 'var(--color-primary-text)' }}
-                  >
-                    Genre: {selectedGenre}
+                  <span className="rounded-full bg-[#F4E9EC] px-2.5 py-0.5 text-[11px] font-medium text-[#804B5B]">
+                    {selectedGenre}
                   </span>
                 )}
                 {selectedTag && (
-                  <span
-                    className="inline-flex items-center rounded px-2 py-0.5 text-xs font-semibold"
-                    style={{ background: 'var(--color-secondary-soft)', color: 'var(--color-secondary-text)' }}
-                  >
+                  <span className="rounded-full bg-[#F4E9EC] px-2.5 py-0.5 text-[11px] font-medium text-[#804B5B]">
                     #{selectedTag}
                   </span>
                 )}
@@ -291,8 +277,7 @@ export default function ReadingSection({
               <button
                 type="button"
                 onClick={clearFilters}
-                className="font-medium hover:underline"
-                style={{ color: 'var(--color-primary)' }}
+                className="font-medium text-[#804B5B] hover:text-[#2E1F24] underline underline-offset-4"
               >
                 Reset filters
               </button>
@@ -302,55 +287,34 @@ export default function ReadingSection({
       )}
 
       {items.length === 0 ? (
-        <div
-          className="flex flex-col items-center justify-center p-12 text-center"
-          style={{
-            borderRadius: 'var(--radius-lg)',
-            border: '1px dashed var(--color-divider)',
-            background: 'var(--paper)',
-          }}
-        >
-          <div className="mb-3 flex items-center justify-center h-14 w-14 rounded-2xl bg-pink-100 text-pink-600 border border-pink-200">
-            {singularLabel === 'book' ? <IconBooks size={28} /> : <IconArticle size={28} />}
+        <div className="flex flex-col items-center justify-center rounded-[20px] border border-dashed border-[#EBDDE2] bg-white/90 p-12 text-center">
+          <div className="mb-3 flex items-center justify-center h-12 w-12 rounded-2xl bg-[#F4E9EC] text-[#9C6273] border border-[#EBDDE2]">
+            {singularLabel === 'book' ? <IconBooks size={24} strokeWidth={1.6} /> : <IconArticle size={24} strokeWidth={1.6} />}
           </div>
-          <h3 className="mb-1 text-lg font-semibold font-serif text-pink-900">
+          <h3 className="mb-1 text-xl font-medium font-serif text-[#2E1F24]">
             No {pluralLabel} tracked yet
           </h3>
-          <p className="mb-5 max-w-sm text-xs font-serif text-pink-900/70">
+          <p className="mb-5 max-w-sm text-xs font-sans text-[#8C7078]">
             {canEdit
-              ? `Start building your shelf by logging the first ${singularLabel} you've read.`
+              ? `Start building your collection by logging the first ${singularLabel} you've read.`
               : `No ${pluralLabel} logged on this shelf yet.`}
           </p>
           {canEdit && (
-            <Link
-              href="/add"
-              className="inline-flex items-center gap-1.5 rounded-lg px-5 py-2.5 text-xs font-serif font-bold text-white transition-all bg-pink-600 hover:bg-pink-700 border border-pink-700 shadow-xs active:translate-y-[1px]"
-            >
+            <Link href="/add" className="whimsical-btn-primary text-xs py-2.5 px-5">
               <IconPlus size={14} />
               <span>Add Your First {singularLabel.charAt(0).toUpperCase() + singularLabel.slice(1)}</span>
             </Link>
           )}
         </div>
       ) : filteredAndSortedItems.length === 0 ? (
-        <div
-          className="flex flex-col items-center justify-center p-10 text-center"
-          style={{
-            borderRadius: 'var(--radius-lg)',
-            border: '1px solid var(--color-border)',
-            background: 'var(--paper)',
-          }}
-        >
-          <p className="mb-1 text-sm font-semibold font-serif text-pink-900">
+        <div className="flex flex-col items-center justify-center rounded-[20px] border border-[#EBDDE2] bg-white/90 p-10 text-center">
+          <p className="mb-1 text-lg font-medium font-serif text-[#2E1F24]">
             No matching {pluralLabel} found
           </p>
-          <p className="mb-4 text-xs font-serif text-pink-900/70">
-            Try tweaking your search keywords or clearing active filters.
+          <p className="mb-4 text-xs font-sans text-[#8C7078]">
+            Try adjusting your search keywords or clearing active filters.
           </p>
-          <button
-            type="button"
-            onClick={clearFilters}
-            className="rounded-md px-4 py-1.5 text-xs font-serif font-bold text-white transition-all bg-pink-600 hover:bg-pink-700 border border-pink-700 shadow-xs active:translate-y-[1px]"
-          >
+          <button type="button" onClick={clearFilters} className="whimsical-btn-secondary text-xs py-2 px-4">
             Clear Filters
           </button>
         </div>

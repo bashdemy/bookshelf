@@ -28,31 +28,32 @@ export default async function PublicProfilePage({
   ]);
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-6 sm:py-10 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-      <div className="whimsical-card mb-6 sm:mb-8 flex flex-col items-start justify-between gap-4 p-4 sm:p-6 sm:flex-row sm:items-center">
+    <main className="mx-auto max-w-7xl px-4 py-8 sm:py-12 sm:px-6 lg:px-8 space-y-10">
+      <div className="whimsical-card flex flex-col items-start justify-between gap-4 p-5 sm:p-7 sm:flex-row sm:items-center">
         <div className="flex items-center gap-4">
           {profileUser.avatar_url ? (
             <img
               src={profileUser.avatar_url}
               alt={profileUser.display_name}
-              className="h-14 w-14 rounded-full object-cover ring-2 ring-pink-300 shadow-xs"
+              className="h-14 w-14 rounded-full object-cover ring-2 ring-[#E8D5DB]"
             />
           ) : (
             <div
-              className="flex h-14 w-14 items-center justify-center rounded-full text-xl font-bold font-serif text-white bg-gradient-to-tr from-pink-500 to-rose-400 shadow-md"
+              className="flex h-14 w-14 items-center justify-center rounded-full text-2xl font-medium font-serif text-white shadow-sm"
+              style={{ background: 'var(--gradient-primary)' }}
             >
               {profileUser.display_name.charAt(0).toUpperCase()}
             </div>
           )}
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 text-xs font-semibold mb-1">
-              <span>✦ Reader Shelf ✦</span>
+            <div className="pastel-pill mb-1.5">
+              <span>Reader Salon</span>
             </div>
-            <h1 className="text-2xl font-bold font-serif tracking-tight text-pink-950">
+            <h1 className="text-2xl sm:text-3xl font-medium font-serif tracking-tight text-[#2E1F24]">
               {profileUser.display_name}&apos;s Bookshelf
             </h1>
             {profileUser.username && (
-              <p className="text-xs font-sans text-pink-700/80">
+              <p className="text-xs font-sans text-[#8C7078]">
                 @{profileUser.username}
               </p>
             )}
@@ -60,17 +61,18 @@ export default async function PublicProfilePage({
         </div>
 
         <div
-          className="rounded-full px-4 py-1 text-xs font-sans font-semibold uppercase tracking-wider text-white bg-gradient-to-r from-pink-500 to-rose-500 shadow-xs"
+          className="rounded-full px-4 py-1.5 text-[11px] font-sans font-medium uppercase tracking-[0.14em] text-white shadow-xs"
+          style={{ background: 'var(--gradient-primary)' }}
         >
           {isOwner ? 'Your Bookshelf' : 'Public Shelf'}
         </div>
       </div>
 
-      <div className="mb-12">
+      <div>
         <StatsSection books={books} articles={articles} />
       </div>
 
-      <div className="mb-12">
+      <div>
         <InteractiveBookshelf />
       </div>
 

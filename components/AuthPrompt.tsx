@@ -9,16 +9,18 @@ export default function AuthPrompt() {
       aria-label="Public viewer mode notice"
       className="fixed bottom-5 left-5 z-40 hidden sm:block animate-fadeIn"
     >
-      <div 
+      <div
         className="flex items-center gap-3 rounded-full py-1.5 pl-4 pr-1.5 bg-white/95 backdrop-blur-md"
-        style={{ 
-          border: '1px solid rgba(244, 114, 182, 0.35)',
-          boxShadow: '0 10px 25px -4px rgba(236, 72, 153, 0.18), 0 2px 6px rgba(236, 72, 153, 0.08)',
+        style={{
+          border: '1px solid var(--color-border)',
+          boxShadow: 'var(--shadow-lg)',
         }}
       >
-        <span className="flex items-center gap-1.5 text-xs font-sans text-pink-900/80">
-          <IconSparkles size={14} className="text-pink-500 animate-pulse" />
-          <span>Visiting <strong className="font-semibold text-pink-950">bashdemy</strong>&apos;s shelf</span>
+        <span className="flex items-center gap-1.5 text-xs font-sans text-[#6C525B]">
+          <IconSparkles size={13} className="text-[#C4A46E]" />
+          <span>
+            Visiting <strong className="font-medium text-[#2E1F24]">bashdemy</strong>&apos;s salon
+          </span>
         </span>
         <Link
           href="/login"

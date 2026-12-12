@@ -12,21 +12,21 @@ interface StatsCardProps {
 export default function StatsCard({ title, value, subtitle, icon }: StatsCardProps) {
   return (
     <div className="whimsical-card p-4 sm:p-6">
-      <div className="mb-2 sm:mb-3 flex items-center justify-between">
-        <p className="text-[11px] sm:text-xs font-sans font-bold uppercase tracking-wider text-pink-700/90 flex items-center gap-1.5 truncate">
-          <span>{title}</span>
+      <div className="mb-2.5 sm:mb-3 flex items-center justify-between gap-2">
+        <p className="text-[11px] font-sans font-medium uppercase tracking-[0.14em] text-[#8C7078] truncate">
+          {title}
         </p>
         {icon && (
-          <span className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-pink-100/80 text-pink-600 shadow-2xs">
+          <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-[#F4E9EC] text-[#9C6273] border border-[#EBDDE2]">
             {icon}
           </span>
         )}
       </div>
-      <p className="mb-0.5 sm:mb-1 text-2xl sm:text-4xl font-bold tracking-tight font-serif text-pink-950">
+      <p className="mb-1 text-3xl sm:text-4xl font-medium tracking-tight font-serif text-[#2E1F24] tabular-nums">
         {value}
       </p>
       {subtitle && (
-        <p className="text-[11px] sm:text-xs font-sans text-pink-600/80 mt-0.5 sm:mt-1 line-clamp-2">
+        <p className="text-[11px] sm:text-xs font-sans text-[#8C7078] mt-1 line-clamp-2">
           {subtitle}
         </p>
       )}

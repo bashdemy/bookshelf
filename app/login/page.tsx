@@ -4,7 +4,10 @@ import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { signIn } from 'next-auth/react';
 import Link from 'next/link';
-import { IconFlower } from '@tabler/icons-react';
+import { IconSparkles } from '@tabler/icons-react';
+
+const fieldClass =
+  'w-full bg-[#FAF6F7] px-3.5 py-2.5 text-xs font-sans rounded-xl border border-[#EBDDE2] text-[#2E1F24] placeholder:text-[#A88D96] focus:border-[#C395A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E8D5DB]/70 transition-all';
 
 function LoginForm() {
   const router = useRouter();
@@ -43,7 +46,7 @@ function LoginForm() {
           throw new Error(resetData.error || 'Failed to reset password');
         }
 
-        setSuccessMsg('Password updated! Signing you in...');
+        setSuccessMsg('Password updated. Signing you in…');
       } else if (mode === 'register') {
         const regRes = await fetch('/api/auth/register', {
           method: 'POST',
@@ -82,87 +85,63 @@ function LoginForm() {
   return (
     <div className="whimsical-card w-full max-w-sm p-6 sm:p-9">
       <div className="mb-6 text-center">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/80 text-pink-700 text-xs font-semibold mb-2 shadow-2xs">
-          <span>✦ Welcome Reader ✦</span>
+        <div className="pastel-pill mb-3">
+          <IconSparkles size={11} className="text-[#C4A46E]" />
+          <span>Reader Salon</span>
         </div>
-        <h1 className="text-2xl font-bold font-serif tracking-tight text-pink-950">
+        <h1 className="text-3xl font-medium font-serif tracking-tight text-[#2E1F24]">
           Reader Sign In
         </h1>
-        <p className="mt-1 text-xs font-sans text-pink-700/80">
+        <p className="mt-1.5 text-xs font-sans text-[#8C7078]">
           {mode === 'signin'
-            ? 'Sign in to log and catalog your own reads'
+            ? 'Sign in to log and curate your own reads'
             : mode === 'register'
-            ? 'Create your reader profile'
-            : 'Reset access key credentials'}
+            ? 'Create your personal reader profile'
+            : 'Reset your reader access credentials'}
         </p>
       </div>
 
-      <div className="mb-5 flex rounded-full p-1 bg-pink-100/70 border border-pink-200/80">
-        <button
-          type="button"
-          onClick={() => {
-            setMode('signin');
-            setError(null);
-            setSuccessMsg(null);
-          }}
-          className={`flex-1 rounded-full py-1.5 text-xs font-sans font-semibold transition-all ${
-            mode === 'signin'
-              ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-xs'
-              : 'text-pink-700 hover:text-pink-950'
-          }`}
-        >
-          Sign In
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setMode('register');
-            setError(null);
-            setSuccessMsg(null);
-          }}
-          className={`flex-1 rounded-full py-1.5 text-xs font-sans font-semibold transition-all ${
-            mode === 'register'
-              ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-xs'
-              : 'text-pink-700 hover:text-pink-950'
-          }`}
-        >
-          New User
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setMode('reset');
-            setError(null);
-            setSuccessMsg(null);
-          }}
-          className={`flex-1 rounded-full py-1.5 text-xs font-sans font-semibold transition-all ${
-            mode === 'reset'
-              ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-xs'
-              : 'text-pink-700 hover:text-pink-950'
-          }`}
-        >
-          Reset
-        </button>
+      <div className="mb-5 flex rounded-full p-1 bg-[#F4E9EC] border border-[#EBDDE2]">
+        {(
+          [
+            { id: 'signin', label: 'Sign In' },
+            { id: 'register', label: 'New Reader' },
+            { id: 'reset', label: 'Reset' },
+          ] as const
+        ).map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => {
+              setMode(id);
+              setError(null);
+              setSuccessMsg(null);
+            }}
+            className={`flex-1 rounded-full py-1.5 text-xs font-sans font-medium transition-all ${
+              mode === id ? 'text-white shadow-xs' : 'text-[#6C525B] hover:text-[#2E1F24]'
+            }`}
+            style={mode === id ? { background: 'var(--gradient-primary)' } : undefined}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
       {successMsg && (
-        <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50/90 p-2.5 text-xs font-sans text-emerald-800">
+        <div className="mb-4 rounded-xl border border-[#CBD9D0] bg-[#F2F7F4] p-2.5 text-xs font-sans text-[#466353]">
           {successMsg}
         </div>
       )}
 
       {error && (
-        <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50/90 p-2.5 text-xs font-sans text-rose-700">
+        <div className="mb-4 rounded-xl border border-[#DFB9C2] bg-[#FAF0F2] p-2.5 text-xs font-sans text-[#804B5B]">
           {error}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label
-            htmlFor="username"
-            className="mb-1.5 block text-xs font-sans font-semibold text-pink-950"
-          >
+          <label htmlFor="username" className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
             Username *
           </label>
           <input
@@ -174,16 +153,13 @@ function LoginForm() {
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             placeholder="e.g., maria"
-            className="w-full bg-white/95 px-3.5 py-2 text-xs font-sans rounded-xl border border-pink-200 text-pink-950 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200"
+            className={fieldClass}
           />
         </div>
 
         {mode === 'register' && (
           <div>
-            <label
-              htmlFor="displayName"
-              className="mb-1.5 block text-xs font-sans font-semibold text-pink-950"
-            >
+            <label htmlFor="displayName" className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
               Display Name (optional)
             </label>
             <input
@@ -192,16 +168,13 @@ function LoginForm() {
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder="e.g., Maria"
-              className="w-full bg-white/95 px-3.5 py-2 text-xs font-sans rounded-xl border border-pink-200 text-pink-950 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200"
+              className={fieldClass}
             />
           </div>
         )}
 
         <div>
-          <label
-            htmlFor="password"
-            className="mb-1.5 block text-xs font-sans font-semibold text-pink-950"
-          >
+          <label htmlFor="password" className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
             Password *
           </label>
           <input
@@ -211,7 +184,7 @@ function LoginForm() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder={mode === 'register' ? 'At least 6 characters' : 'Enter your password'}
-            className="w-full bg-white/95 px-3.5 py-2 text-xs font-sans rounded-xl border border-pink-200 text-pink-950 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200"
+            className={fieldClass}
           />
         </div>
 
@@ -222,10 +195,10 @@ function LoginForm() {
         >
           {isSubmitting
             ? mode === 'signin'
-              ? 'Authenticating...'
+              ? 'Authenticating…'
               : mode === 'register'
-              ? 'Creating account...'
-              : 'Updating key...'
+              ? 'Creating profile…'
+              : 'Updating password…'
             : mode === 'signin'
               ? 'Sign In'
               : mode === 'register'
@@ -235,8 +208,8 @@ function LoginForm() {
       </form>
 
       <div className="mt-5 text-center text-xs">
-        <Link href="/" className="font-sans text-pink-700 hover:text-pink-950 transition-colors">
-          ← Return to reading nook
+        <Link href="/" className="font-sans text-[#8C7078] hover:text-[#2E1F24] transition-colors">
+          ← Return to bookshelf
         </Link>
       </div>
     </div>
@@ -246,7 +219,7 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <main className="mx-auto flex min-h-[75vh] max-w-7xl items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
-      <Suspense fallback={<div className="text-xs">Loading...</div>}>
+      <Suspense fallback={<div className="text-xs font-sans text-[#987E87]">Loading…</div>}>
         <LoginForm />
       </Suspense>
     </main>

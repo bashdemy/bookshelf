@@ -11,17 +11,17 @@ export default async function StatsPage() {
   const articles = await getArticlesByUser(userId);
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-6 sm:py-10 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
-      <div className="border-b border-pink-100 pb-4 sm:pb-6">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/80 text-pink-700 text-xs font-semibold mb-2 shadow-2xs">
-          <IconSparkles size={13} className="text-pink-500" />
+    <main className="mx-auto max-w-7xl px-4 py-8 sm:py-12 sm:px-6 lg:px-8 space-y-8">
+      <div className="border-b border-[#EBDDE2] pb-6">
+        <div className="pastel-pill mb-3">
+          <IconSparkles size={12} className="text-[#C4A46E]" />
           <span>Reading Statistics</span>
         </div>
-        <h1 className="text-2xl sm:text-4xl font-bold font-serif tracking-tight text-pink-950">
+        <h1 className="text-3xl sm:text-4xl font-medium font-serif tracking-[-0.015em] text-[#2E1F24]">
           Reading Habits & Velocity
         </h1>
-        <p className="mt-1 text-xs font-sans text-pink-700/80 max-w-2xl">
-          A breakdown of pace, page counts, favorite topics, and ratings across every volume on the shelf.
+        <p className="mt-1.5 text-sm font-sans text-[#6C525B] max-w-2xl">
+          A portrait of reading pace, page counts, favorite genres, and ratings across the library.
         </p>
       </div>
       <StatsSection books={books} articles={articles} />

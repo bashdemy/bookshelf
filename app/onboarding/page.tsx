@@ -3,6 +3,10 @@
 import { useState, useEffect, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
+import { IconSparkles } from '@tabler/icons-react';
+
+const fieldClass =
+  'w-full bg-[#FAF6F7] px-3.5 py-2.5 text-xs font-sans rounded-xl border border-[#EBDDE2] text-[#2E1F24] placeholder:text-[#A88D96] focus:border-[#C395A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E8D5DB]/70 transition-all';
 
 export default function OnboardingPage() {
   const { data: session, update } = useSession();
@@ -61,34 +65,31 @@ export default function OnboardingPage() {
     }
   };
 
-  const isValidUsername = (u: string) => {
-    return /^[a-z0-9_-]{3,20}$/.test(u);
-  };
+  const isValidUsername = (u: string) => /^[a-z0-9_-]{3,20}$/.test(u);
 
   return (
     <main className="mx-auto flex max-w-lg flex-col items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
-      <div className="whimsical-card w-full p-8 sm:p-9">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-semibold mb-2 shadow-2xs">
-          <span>✦ Profile Setup ✦</span>
+      <div className="whimsical-card w-full p-6 sm:p-9">
+        <div className="pastel-pill mb-3">
+          <IconSparkles size={11} className="text-[#C4A46E]" />
+          <span>Profile Setup</span>
         </div>
-        <h1 className="mb-1 text-2xl font-bold font-serif tracking-tight text-pink-950">
+        <h1 className="mb-1 text-3xl font-medium font-serif tracking-tight text-[#2E1F24]">
           Reader Profile Setup
         </h1>
-        <p className="mb-6 text-xs font-sans text-pink-700/80">
+        <p className="mb-6 text-xs font-sans text-[#8C7078]">
           Choose your reader handle and public bookshelf display name
         </p>
 
         {error && (
-          <div
-            className="mb-4 rounded-xl border border-rose-200 bg-rose-50/90 p-2.5 text-xs font-sans text-rose-700"
-          >
+          <div className="mb-4 rounded-xl border border-[#DFB9C2] bg-[#FAF0F2] p-2.5 text-xs font-sans text-[#804B5B]">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="username" className="mb-1.5 block text-xs font-sans font-semibold text-pink-950">
+            <label htmlFor="username" className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
               Reader Handle *
             </label>
             <input
@@ -98,16 +99,16 @@ export default function OnboardingPage() {
               onChange={(e) => setUsername(e.target.value.toLowerCase())}
               required
               pattern="[a-z0-9_-]{3,20}"
-              className="w-full bg-white/95 px-3.5 py-2 text-xs font-sans rounded-xl border border-pink-200 text-pink-950 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200"
+              className={fieldClass}
               placeholder="e.g., maria"
             />
-            <p className="mt-1 text-[11px] font-sans text-pink-500">
+            <p className="mt-1 text-[11px] font-sans text-[#987E87]">
               3–20 characters: lowercase letters, numbers, hyphens, underscores
             </p>
           </div>
 
           <div>
-            <label htmlFor="displayName" className="mb-1.5 block text-xs font-sans font-semibold text-pink-950">
+            <label htmlFor="displayName" className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
               Display Name *
             </label>
             <input
@@ -116,10 +117,10 @@ export default function OnboardingPage() {
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               required
-              className="w-full bg-white/95 px-3.5 py-2 text-xs font-sans rounded-xl border border-pink-200 text-pink-950 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200"
+              className={fieldClass}
               placeholder="e.g., Maria K."
             />
-            <p className="mt-1 text-[11px] font-sans text-pink-500">
+            <p className="mt-1 text-[11px] font-sans text-[#987E87]">
               How your name will appear on your bookshelf
             </p>
           </div>
@@ -129,7 +130,7 @@ export default function OnboardingPage() {
             disabled={isSubmitting || !isValidUsername(username) || !displayName.trim()}
             className="whimsical-btn-primary w-full text-xs py-2.5 disabled:opacity-50"
           >
-            {isSubmitting ? 'Saving...' : 'Complete Profile'}
+            {isSubmitting ? 'Saving…' : 'Complete Profile'}
           </button>
         </form>
       </div>

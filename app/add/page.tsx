@@ -7,7 +7,6 @@ import {
   IconArticle,
   IconArrowRight,
   IconSparkles,
-  IconPencil,
   IconStarFilled,
   IconStar,
 } from '@tabler/icons-react';
@@ -43,6 +42,9 @@ interface Suggestion {
   url?: string;
 }
 
+const fieldClass =
+  'w-full bg-[#FAF6F7] px-3.5 py-2.5 text-xs font-sans rounded-xl border border-[#EBDDE2] text-[#2E1F24] placeholder:text-[#A88D96] focus:border-[#C395A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E8D5DB]/70 transition-all';
+
 export default function AddPage() {
   const router = useRouter();
   const [description, setDescription] = useState('');
@@ -65,9 +67,7 @@ export default function AddPage() {
     try {
       const response = await fetch('/api/ai', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ description }),
       });
 
@@ -77,20 +77,16 @@ export default function AddPage() {
       }
 
       const data = await response.json();
-      
-      if (data.error) {
-        throw new Error(data.error);
-      }
-      
+      if (data.error) throw new Error(data.error);
+
       if (data.suggestions && data.suggestions.length > 0) {
         setSuggestions(data.suggestions);
       } else {
         setError(data.error || 'No suggestions found. Please try a more detailed description or use manual entry.');
       }
     } catch (err) {
-      console.error('AI processing error:', err);
       const errorMessage = err instanceof Error ? err.message : 'Failed to process description';
-      setError(errorMessage + '. You can use "Manual Entry" instead.');
+      setError(errorMessage + '. You can use Manual Entry instead.');
     } finally {
       setIsProcessing(false);
     }
@@ -164,9 +160,7 @@ export default function AddPage() {
 
       const response = await fetch('/api/reading-items', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ item }),
       });
 
@@ -191,39 +185,40 @@ export default function AddPage() {
   };
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-6 sm:py-10 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
-      <div className="border-b border-pink-100 pb-4 sm:pb-6">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/80 text-pink-700 text-xs font-semibold mb-2 shadow-2xs">
-          <IconSparkles size={13} className="text-pink-500" />
+    <main className="mx-auto max-w-3xl px-4 py-8 sm:py-12 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+      <div className="border-b border-[#EBDDE2] pb-5">
+        <div className="pastel-pill mb-3">
+          <IconSparkles size={12} className="text-[#C4A46E]" />
           <span>Catalog & Accession</span>
         </div>
-        <h1 className="text-2xl sm:text-4xl font-bold font-serif tracking-tight text-pink-950">
+        <h1 className="text-3xl sm:text-4xl font-medium font-serif tracking-[-0.015em] text-[#2E1F24]">
           Log a New Book or Article
         </h1>
-        <p className="mt-1 text-xs font-sans text-pink-700/80 max-w-2xl">
-          Enter details manually or paste an article URL to automatically extract the details.
+        <p className="mt-1.5 text-sm font-sans text-[#6C525B] max-w-2xl">
+          Enter details manually or paste an article link to extract metadata automatically.
         </p>
       </div>
 
       {error && (
-        <div
-          className="rounded-2xl border border-rose-200 bg-rose-50/90 p-3.5 text-xs font-sans text-rose-700 shadow-xs"
-        >
+        <div className="rounded-2xl border border-[#DFB9C2] bg-[#FAF0F2] p-3.5 text-xs font-sans text-[#804B5B]">
           {error}
         </div>
       )}
 
       {!formData && suggestions.length === 0 ? (
-        <div className="whimsical-card p-4 sm:p-8">
-          <label htmlFor="description" className="mb-2.5 block text-xs font-sans font-bold uppercase tracking-wider text-pink-900">
+        <div className="whimsical-card p-5 sm:p-8">
+          <label
+            htmlFor="description"
+            className="mb-2.5 block text-[11px] font-sans font-medium uppercase tracking-[0.14em] text-[#804B5B]"
+          >
             Describe the read or paste an article link
           </label>
           <textarea
             id="description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="e.g., Designing Data-Intensive Applications by Martin Kleppmann OR paste an article URL..."
-            className="min-h-[120px] w-full bg-white/95 p-3.5 text-xs font-sans leading-relaxed rounded-2xl border border-pink-200 text-pink-950 placeholder:text-pink-300 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200 shadow-xs"
+            placeholder="e.g., Designing Data-Intensive Applications by Martin Kleppmann or paste an article URL…"
+            className={`${fieldClass} min-h-[124px] leading-relaxed`}
             disabled={isProcessing}
           />
           <div className="mt-5 flex flex-col sm:flex-row gap-2.5 sm:gap-3">
@@ -241,14 +236,14 @@ export default function AddPage() {
               className="whimsical-btn-primary flex-1 text-xs py-2.5 disabled:opacity-50"
             >
               <IconSparkles size={14} />
-              <span>{isProcessing ? 'Looking up...' : 'Auto-Fill Details'}</span>
+              <span>{isProcessing ? 'Looking up…' : 'Auto-Fill Details'}</span>
             </button>
           </div>
         </div>
       ) : suggestions.length > 0 ? (
         <div className="space-y-4">
-          <div className="whimsical-card p-6 sm:p-8">
-            <h2 className="mb-3 text-xs font-sans font-bold uppercase tracking-wider text-pink-900">
+          <div className="whimsical-card p-5 sm:p-8">
+            <h2 className="mb-3 text-[11px] font-sans font-medium uppercase tracking-[0.14em] text-[#804B5B]">
               Extracted Suggestion
             </h2>
             <div className="space-y-2.5">
@@ -257,26 +252,26 @@ export default function AddPage() {
                   key={index}
                   type="button"
                   onClick={() => handleSelectSuggestion(suggestion)}
-                  className="w-full text-left p-4 rounded-2xl border border-pink-100 bg-white/90 hover:bg-pink-50 hover:border-pink-200 transition-all group shadow-xs"
+                  className="w-full text-left p-4 rounded-2xl border border-[#EBDDE2] bg-[#FAF6F7] hover:bg-white hover:border-[#C395A3] transition-all group"
                 >
-                  <div className="flex items-start justify-between">
+                  <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="mb-1 flex items-center gap-2">
-                        <span className="text-pink-500">
+                        <span className="text-[#9C6273]">
                           {suggestion.type === 'book' ? <IconBook size={16} /> : <IconArticle size={16} />}
                         </span>
-                        <span className="text-sm font-serif font-bold text-pink-950 group-hover:text-pink-600 transition-colors">
+                        <span className="text-lg font-serif font-medium text-[#2E1F24] group-hover:text-[#9C6273] transition-colors">
                           {suggestion.title}
                         </span>
                       </div>
                       {suggestion.author && (
-                        <p className="text-xs font-sans text-pink-700">by {suggestion.author}</p>
+                        <p className="text-xs font-sans text-[#6C525B]">by {suggestion.author}</p>
                       )}
                       {suggestion.publication && (
-                        <p className="text-xs font-sans text-pink-600/80">in {suggestion.publication}</p>
+                        <p className="text-xs font-sans text-[#8C7078]">in {suggestion.publication}</p>
                       )}
                     </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-sans font-bold text-pink-600 group-hover:translate-x-1 transition-transform">
+                    <span className="inline-flex items-center gap-1 text-xs font-sans font-medium text-[#804B5B] group-hover:translate-x-0.5 transition-transform">
                       <span>Select</span>
                       <IconArrowRight size={13} />
                     </span>
@@ -291,31 +286,31 @@ export default function AddPage() {
               setSuggestions([]);
               setDescription('');
             }}
-            className="w-full rounded-full bg-white/80 py-2.5 text-xs font-sans font-semibold text-pink-700 hover:text-pink-950 border border-pink-200 transition-colors"
+            className="whimsical-btn-secondary w-full py-2.5 text-xs"
           >
             Try Another Description
           </button>
         </div>
       ) : formData ? (
         <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="whimsical-card space-y-4 p-6 sm:p-8">
+          <div className="whimsical-card space-y-4 p-5 sm:p-8">
             <div>
-              <label htmlFor="type" className="mb-1.5 block text-xs font-sans font-semibold text-pink-950">
+              <label htmlFor="type" className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
                 Item Type
               </label>
               <select
                 id="type"
                 value={formData.type}
                 onChange={(e) => handleInputChange('type', e.target.value as ReadingItemType)}
-                className="w-full bg-white/95 px-3.5 py-2 text-xs font-sans rounded-xl border border-pink-200 text-pink-950 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200"
+                className={fieldClass}
               >
-                <option value="book">📖 Book</option>
-                <option value="article">✨ Article / Essay</option>
+                <option value="book">Book</option>
+                <option value="article">Article / Essay</option>
               </select>
             </div>
 
             <div>
-              <label htmlFor="title" className="mb-1.5 block text-xs font-sans font-semibold text-pink-950">
+              <label htmlFor="title" className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
                 Title *
               </label>
               <input
@@ -324,13 +319,13 @@ export default function AddPage() {
                 value={formData.title}
                 onChange={(e) => handleInputChange('title', e.target.value)}
                 required
-                className="w-full bg-white/95 px-3.5 py-2 text-xs font-sans rounded-xl border border-pink-200 text-pink-950 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200"
+                className={fieldClass}
               />
             </div>
 
             <div className={formData.type === 'article' ? 'grid grid-cols-1 gap-3 sm:grid-cols-2' : ''}>
               <div>
-                <label htmlFor="author" className="mb-1.5 block text-xs font-sans font-semibold text-pink-950">
+                <label htmlFor="author" className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
                   Author
                 </label>
                 <input
@@ -338,13 +333,13 @@ export default function AddPage() {
                   type="text"
                   value={formData.author}
                   onChange={(e) => handleInputChange('author', e.target.value)}
-                  className="w-full bg-white/95 px-3.5 py-2 text-xs font-sans rounded-xl border border-pink-200 text-pink-950 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200"
+                  className={fieldClass}
                 />
               </div>
 
               {formData.type === 'article' && (
                 <div>
-                  <label htmlFor="publication" className="mb-1.5 block text-xs font-sans font-semibold text-pink-950">
+                  <label htmlFor="publication" className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
                     Publication / Source
                   </label>
                   <input
@@ -352,14 +347,14 @@ export default function AddPage() {
                     type="text"
                     value={formData.publication}
                     onChange={(e) => handleInputChange('publication', e.target.value)}
-                    className="w-full bg-white/95 px-3.5 py-2 text-xs font-sans rounded-xl border border-pink-200 text-pink-950 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200"
+                    className={fieldClass}
                   />
                 </div>
               )}
             </div>
 
             <div>
-              <label htmlFor="url" className="mb-1.5 block text-xs font-sans font-semibold text-pink-950">
+              <label htmlFor="url" className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
                 Link / URL (optional)
               </label>
               <input
@@ -368,13 +363,13 @@ export default function AddPage() {
                 value={formData.url}
                 onChange={(e) => handleInputChange('url', e.target.value)}
                 placeholder="https://..."
-                className="w-full bg-white/95 px-3.5 py-2 text-xs font-sans rounded-xl border border-pink-200 text-pink-950 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200"
+                className={fieldClass}
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="year" className="mb-1.5 block text-xs font-sans font-semibold text-pink-950">
+                <label htmlFor="year" className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
                   Year
                 </label>
                 <input
@@ -382,13 +377,13 @@ export default function AddPage() {
                   type="number"
                   value={formData.year}
                   onChange={(e) => handleInputChange('year', e.target.value)}
-                  className="w-full bg-white/95 px-3.5 py-2 text-xs font-sans rounded-xl border border-pink-200 text-pink-950 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200"
+                  className={fieldClass}
                 />
               </div>
 
               {formData.type === 'book' && (
                 <div>
-                  <label htmlFor="pages" className="mb-1.5 block text-xs font-sans font-semibold text-pink-950">
+                  <label htmlFor="pages" className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
                     Page Count
                   </label>
                   <input
@@ -396,14 +391,14 @@ export default function AddPage() {
                     type="number"
                     value={formData.pages}
                     onChange={(e) => handleInputChange('pages', e.target.value)}
-                    className="w-full bg-white/95 px-3.5 py-2 text-xs font-sans rounded-xl border border-pink-200 text-pink-950 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200"
+                    className={fieldClass}
                   />
                 </div>
               )}
             </div>
 
             <div>
-              <label htmlFor="genre" className="mb-1.5 block text-xs font-sans font-semibold text-pink-950">
+              <label htmlFor="genre" className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
                 Genre / Category
               </label>
               <input
@@ -411,12 +406,12 @@ export default function AddPage() {
                 type="text"
                 value={formData.genre}
                 onChange={(e) => handleInputChange('genre', e.target.value)}
-                className="w-full bg-white/95 px-3.5 py-2 text-xs font-sans rounded-xl border border-pink-200 text-pink-950 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200"
+                className={fieldClass}
               />
             </div>
 
             <div>
-              <label htmlFor="readDate" className="mb-1.5 block text-xs font-sans font-semibold text-pink-950">
+              <label htmlFor="readDate" className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
                 Read Date *
               </label>
               <input
@@ -425,12 +420,12 @@ export default function AddPage() {
                 value={formData.readDate}
                 onChange={(e) => handleInputChange('readDate', e.target.value)}
                 required
-                className="w-full bg-white/95 px-3.5 py-2 text-xs font-sans rounded-xl border border-pink-200 text-pink-950 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200"
+                className={fieldClass}
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-sans font-semibold text-pink-950">
+              <label className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
                 Rating
               </label>
               <div className="flex items-center gap-1.5">
@@ -446,15 +441,15 @@ export default function AddPage() {
                       aria-label={`Rate ${value} out of 5 stars`}
                     >
                       {isFilled ? (
-                        <IconStarFilled size={22} className="text-amber-400 fill-amber-400" />
+                        <IconStarFilled size={22} className="text-[#C4A46E]" />
                       ) : (
-                        <IconStar size={22} className="text-pink-200 hover:text-amber-300" />
+                        <IconStar size={22} className="text-[#E5D7DC] hover:text-[#D5B883]" />
                       )}
                     </button>
                   );
                 })}
                 {formData.rating && (
-                  <span className="ml-2 text-xs font-sans font-bold text-pink-700">
+                  <span className="ml-2 text-xs font-sans font-medium text-[#804B5B] tabular-nums">
                     ({formData.rating}/5)
                   </span>
                 )}
@@ -462,7 +457,7 @@ export default function AddPage() {
             </div>
 
             <div>
-              <label htmlFor="tags" className="mb-1.5 block text-xs font-sans font-semibold text-pink-950">
+              <label htmlFor="tags" className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
                 Tags (comma-separated)
               </label>
               <input
@@ -470,20 +465,20 @@ export default function AddPage() {
                 type="text"
                 value={formData.tags}
                 onChange={(e) => handleInputChange('tags', e.target.value)}
-                placeholder="e.g., programming, cozy, psychology"
-                className="w-full bg-white/95 px-3.5 py-2 text-xs font-sans rounded-xl border border-pink-200 text-pink-950 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200"
+                placeholder="e.g., philosophy, essays, classics"
+                className={fieldClass}
               />
             </div>
 
             <div>
-              <label htmlFor="description" className="mb-1.5 block text-xs font-sans font-semibold text-pink-950">
+              <label htmlFor="description" className="mb-1.5 block text-xs font-sans font-medium text-[#4A2934]">
                 Notes & Reflections
               </label>
               <textarea
                 id="description"
                 value={formData.description}
                 onChange={(e) => handleInputChange('description', e.target.value)}
-                className="min-h-[100px] w-full bg-white/95 p-3.5 text-xs font-sans leading-relaxed rounded-xl border border-pink-200 text-pink-950 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200"
+                className={`${fieldClass} min-h-[100px] leading-relaxed`}
               />
             </div>
           </div>
@@ -506,7 +501,7 @@ export default function AddPage() {
               className="whimsical-btn-primary flex-1 text-xs py-3 disabled:opacity-50"
             >
               <IconSparkles size={14} />
-              <span>{isSubmitting ? 'Saving...' : 'Add to Collection'}</span>
+              <span>{isSubmitting ? 'Saving…' : 'Add to Collection'}</span>
             </button>
           </div>
         </form>

@@ -10,34 +10,33 @@ function hashString(s: string): number {
 }
 
 /* ================================================================
-   WHIMSICAL PASTEL COLLECTOR PALETTE
+   MUTED FRENCH COLLECTOR LINEN PALETTE
+   Curated dusty rose, antique mauve, cashmere taupe, and botanical hues
    ================================================================ */
-export const PASTEL_PALETTE = [
-  '#F472B6', // Rose Macaron
-  '#FB7185', // Strawberry Cream
-  '#C084FC', // Lavender Dream
-  '#7DD3FC', // Robin's Egg Sky
-  '#6EE7B7', // Pistachio Mint
-  '#FDBA74', // Peach Blossom
-  '#FDE047', // Buttercup Lemon
-  '#D8B4FE', // Sweet Lilac
-  '#FDA4AF', // Spun Sugar
-  '#A78BFA', // Periwinkle
-  '#E879F9', // Orchid Pink
-  '#2DD4BF', // Mint Glaze
+export const COLLECTOR_PALETTE = [
+  '#C28E9A', // Rose Poudré
+  '#B07C8A', // Antique Mauve
+  '#CFA2A6', // Ballet Silk
+  '#9E6B79', // Pressed Rosebud
+  '#C8A69E', // Cameo Blush
+  '#9D8395', // French Lilac Dust
+  '#B396A6', // Heather Mist
+  '#8C9B97', // Celadon Sage
+  '#8996A6', // Parisian Slate
+  '#BEA48B', // Champagne Linen
+  '#8D5F6E', // Velvet Mulberry
+  '#B58A82', // Terracotta Rose
 ];
 
-export const GOLD_GRADIENT =
-  'linear-gradient(135deg, #FEF3C7 0%, #F59E0B 45%, #D97706 75%, #FDE68A 100%)';
-export const GOLD_RULE =
-  'linear-gradient(90deg, transparent, #F59E0B 20%, #FDE68A 50%, #F59E0B 80%, transparent)';
+export const GOLD_FOIL_RULE =
+  'linear-gradient(90deg, transparent, #D7BD8C 22%, #F3E5C3 50%, #D7BD8C 78%, transparent)';
+
+export const GOLD_FOIL_SOLID =
+  'linear-gradient(135deg, #F5E9CE 0%, #D5B883 48%, #B29058 82%, #EFE0BE 100%)';
 
 export function getBookSpineColor(book: { spineColor?: string; title: string; id?: string }): string {
-  if (book.spineColor && !book.spineColor.startsWith('#2') && !book.spineColor.startsWith('#3')) {
-    return book.spineColor;
-  }
   const hash = hashString((book.id || '') + book.title);
-  return PASTEL_PALETTE[hash % PASTEL_PALETTE.length];
+  return COLLECTOR_PALETTE[hash % COLLECTOR_PALETTE.length];
 }
 
 interface BookSpineProps {
@@ -50,9 +49,8 @@ export default function BookSpine({ book, selected = false, onClick }: BookSpine
   const seed = hashString(book.id);
   const base = getBookSpineColor(book);
 
-  // Proportions: playful height & thickness
-  const width = Math.round(Math.max(30, Math.min(56, 26 + book.pages / 22)));
-  const height = 168 + (seed % 6) * 8;
+  const width = Math.round(Math.max(30, Math.min(52, 26 + book.pages / 24)));
+  const height = 170 + (seed % 6) * 8;
   const author = book.author.split(' ').pop() ?? '';
 
   return (
@@ -65,54 +63,49 @@ export default function BookSpine({ book, selected = false, onClick }: BookSpine
       style={{
         width,
         height,
-        transform: selected ? 'translateY(-14px) scale(1.03)' : undefined,
+        transform: selected ? 'translateY(-14px) scale(1.02)' : undefined,
       }}
     >
       <span
-        className="absolute inset-0 overflow-hidden rounded-[4px_4px_2px_2px]"
+        className="absolute inset-0 overflow-hidden rounded-[3px_3px_2px_2px]"
         style={{
           backgroundColor: base,
           backgroundImage: [
-            // Spine rounded highlight & shadow
-            'linear-gradient(90deg, rgba(0,0,0,0.25) 0%, rgba(255,255,255,0.4) 18%, rgba(255,255,255,0.1) 40%, rgba(0,0,0,0.05) 75%, rgba(0,0,0,0.3) 100%)',
-            // Pearlescent gloss
-            'radial-gradient(ellipse at 50% 15%, rgba(255,255,255,0.4), transparent 60%)',
-            // Dainty cloth weave
-            'repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 3px)',
+            'linear-gradient(90deg, rgba(34,18,24,0.28) 0%, rgba(255,250,245,0.26) 18%, rgba(255,250,245,0.06) 44%, rgba(34,18,24,0.08) 78%, rgba(34,18,24,0.34) 100%)',
+            'radial-gradient(ellipse at 50% 14%, rgba(255,248,238,0.24), transparent 58%)',
+            'repeating-linear-gradient(0deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 3px)',
           ].join(','),
           boxShadow: selected
-            ? '0 0 0 2px #F472B6, 0 16px 28px -6px rgba(236, 72, 153, 0.45)'
-            : 'inset 0 -2px 0 rgba(0,0,0,0.15), 2px 0 4px rgba(236, 72, 153, 0.15)',
+            ? '0 0 0 1.5px #E6D2AA, 0 16px 26px -6px rgba(62, 34, 44, 0.38)'
+            : 'inset 0 -2px 0 rgba(34,18,24,0.18), 2px 0 4px rgba(62, 34, 44, 0.12)',
         }}
       >
-        {/* Top & bottom dainty gold foil bands */}
-        <span className="absolute left-1 right-1 top-2.5 h-[1.5px]" style={{ background: GOLD_RULE }} />
-        <span className="absolute left-1 right-1 top-4 h-px opacity-75" style={{ background: GOLD_RULE }} />
-        <span className="absolute left-1 right-1 bottom-4 h-px opacity-75" style={{ background: GOLD_RULE }} />
-        <span className="absolute left-1 right-1 bottom-2.5 h-[1.5px]" style={{ background: GOLD_RULE }} />
+        {/* Antique gold foil bands */}
+        <span className="absolute left-1 right-1 top-2.5 h-[1.5px]" style={{ background: GOLD_FOIL_RULE }} />
+        <span className="absolute left-1 right-1 top-4 h-px opacity-75" style={{ background: GOLD_FOIL_RULE }} />
+        <span className="absolute left-1 right-1 bottom-4 h-px opacity-75" style={{ background: GOLD_FOIL_RULE }} />
+        <span className="absolute left-1 right-1 bottom-2.5 h-[1.5px]" style={{ background: GOLD_FOIL_RULE }} />
 
-        {/* Little whimsical star at head */}
-        <span className="absolute left-0 right-0 top-5 text-center text-[8px] text-[#FEF3C7] opacity-90 select-none">
+        {/* Subtle publisher emblem */}
+        <span className="absolute left-0 right-0 top-[21px] text-center text-[7px] text-[#F4E6C8] opacity-90 select-none">
           ✦
         </span>
 
-        {/* Title panel */}
-        <span className="absolute left-[3px] right-[3px] top-[30px] bottom-[30px] flex items-center justify-center overflow-hidden">
+        {/* Vertical serif title */}
+        <span className="absolute left-[3px] right-[3px] top-[32px] bottom-[30px] flex items-center justify-center overflow-hidden">
           <span
-            className="spine-title font-serif uppercase tracking-widest whitespace-nowrap [writing-mode:vertical-rl] rotate-180 overflow-hidden text-ellipsis max-h-full font-bold text-[10px]"
+            className="font-serif uppercase tracking-[0.14em] whitespace-nowrap [writing-mode:vertical-rl] rotate-180 overflow-hidden text-ellipsis max-h-full font-semibold text-[10.5px]"
             style={{
-              textShadow: '0 1px 2px rgba(0,0,0,0.3)',
-              color: '#FFFFFF',
+              textShadow: '0 1px 2px rgba(34,18,24,0.34)',
+              color: '#FDF8F2',
             }}
           >
             {book.title}
           </span>
         </span>
 
-        {/* Author tooled at foot */}
-        <span
-          className="absolute left-0 right-0 bottom-[14px] text-center font-serif italic truncate px-0.5 text-[8.5px] text-[#FFFFFF]/90"
-        >
+        {/* Author surname */}
+        <span className="absolute left-0 right-0 bottom-[13px] text-center font-serif italic truncate px-0.5 text-[8.5px] text-[#FDF8F2]/90">
           {author.slice(0, 8)}
         </span>
       </span>
@@ -133,72 +126,69 @@ export function BookCover({
 
   const dims =
     size === 'sm'
-      ? { width: 84, height: 120, titleSize: 9.5, authorSize: 8, pad: 'p-2', inset: 'inset-[6px]' }
+      ? { width: 82, height: 118, titleSize: 10.5, authorSize: 8.5, pad: 'p-2.5', inset: 'inset-[6px]' }
       : size === 'lg'
-      ? { width: 160, height: 230, titleSize: 14, authorSize: 11, pad: 'p-5', inset: 'inset-[12px]' }
-      : { width: 128, height: 184, titleSize: 12, authorSize: 9.5, pad: 'p-4', inset: 'inset-[9px]' };
+      ? { width: 158, height: 228, titleSize: 15.5, authorSize: 11.5, pad: 'p-5', inset: 'inset-[11px]' }
+      : { width: 124, height: 180, titleSize: 13, authorSize: 10, pad: 'p-4', inset: 'inset-[8px]' };
 
   return (
     <div
-      className={`relative shrink-0 overflow-hidden select-none transition-all duration-300 group-hover:scale-[1.03] group-hover:-translate-y-1 ${className}`}
+      className={`relative shrink-0 overflow-hidden select-none transition-transform duration-300 group-hover:scale-[1.02] group-hover:-translate-y-0.5 ${className}`}
       style={{
         width: dims.width,
         height: dims.height,
-        borderRadius: '3px 8px 8px 3px',
+        borderRadius: '2px 7px 7px 2px',
         backgroundColor: base,
         backgroundImage: [
-          // Spine hinge crease
-          'linear-gradient(90deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 4%, rgba(255,255,255,0.35) 7%, transparent 14%)',
-          // Pearlescent diagonal gleam
-          'linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 50%, rgba(0,0,0,0.15) 100%)',
-          // Delicate cloth weave
-          'repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px)',
+          'linear-gradient(90deg, rgba(34,18,24,0.34) 0%, rgba(34,18,24,0.12) 4%, rgba(255,250,245,0.28) 7%, transparent 14%)',
+          'linear-gradient(135deg, rgba(255,250,245,0.22) 0%, transparent 52%, rgba(34,18,24,0.16) 100%)',
+          'repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px)',
         ].join(','),
         boxShadow:
           size === 'sm'
-            ? '0 6px 16px -2px rgba(236, 72, 153, 0.25), 0 2px 6px rgba(0,0,0,0.06)'
-            : '0 12px 28px -4px rgba(236, 72, 153, 0.3), 0 4px 12px rgba(0,0,0,0.08)',
+            ? '0 8px 18px -4px rgba(62, 34, 44, 0.22), 0 2px 5px rgba(34, 18, 24, 0.08)'
+            : '0 16px 32px -6px rgba(62, 34, 44, 0.26), 0 4px 12px rgba(34, 18, 24, 0.1)',
       }}
     >
-      {/* Delicate inner gold foil frame */}
+      {/* Delicate gold foil frame */}
       <div
         className={`absolute ${dims.inset} rounded-[2px] border pointer-events-none`}
         style={{
-          borderColor: 'rgba(254, 243, 199, 0.75)',
-          boxShadow: 'inset 0 0 0 1px rgba(245, 158, 11, 0.25)',
+          borderColor: 'rgba(243, 229, 195, 0.68)',
+          boxShadow: 'inset 0 0 0 1px rgba(196, 164, 110, 0.22)',
         }}
       />
 
-      {/* Sweet satin bookmark ribbon peeking at bottom */}
+      {/* Muted satin ribbon bookmark */}
       <div
-        className="absolute bottom-0 right-4 w-3.5 h-4 bg-gradient-to-b from-[#F472B6] to-[#DB2777] rounded-b-xs shadow-xs"
-        style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%)' }}
+        className="absolute bottom-0 right-3.5 w-3 h-3.5 shadow-2xs"
+        style={{
+          background: 'linear-gradient(180deg, #CFA0AD 0%, #9E6272 100%)',
+          clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%)',
+        }}
       />
 
       <div className={`relative h-full flex flex-col items-center justify-between text-center ${dims.pad} z-10`}>
-        {/* Whimsical sparkle icon */}
-        <span className="text-[#FEF3C7] text-xs leading-none drop-shadow-xs">✦</span>
+        <span className="text-[#F4E6C8] text-[10px] leading-none opacity-90">✦</span>
 
-        {/* Title */}
         <span
-          className="font-serif font-bold leading-tight line-clamp-4 px-1 text-white"
+          className="font-serif font-semibold leading-[1.15] line-clamp-4 px-1 text-[#FDF8F2]"
           style={{
             fontSize: dims.titleSize,
-            textShadow: '0 1px 3px rgba(0,0,0,0.35)',
+            textShadow: '0 1px 2px rgba(34,18,24,0.34)',
           }}
         >
           {book.title}
         </span>
 
-        {/* Author */}
         <div className="flex flex-col items-center w-full">
-          <span className="h-px w-6 mb-1 opacity-70" style={{ background: GOLD_RULE }} />
+          <span className="h-px w-6 mb-1 opacity-75" style={{ background: GOLD_FOIL_RULE }} />
           {book.author && (
             <span
-              className="font-serif italic truncate max-w-[90%] text-white/95 leading-tight"
+              className="font-serif italic truncate max-w-[92%] text-[#FDF8F2]/90 leading-tight"
               style={{
                 fontSize: dims.authorSize,
-                textShadow: '0 1px 2px rgba(0,0,0,0.3)',
+                textShadow: '0 1px 2px rgba(34,18,24,0.28)',
               }}
             >
               {book.author}

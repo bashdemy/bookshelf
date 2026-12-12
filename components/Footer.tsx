@@ -1,43 +1,46 @@
 'use client';
 
-import { IconHeartFilled, IconExternalLink, IconSparkles } from '@tabler/icons-react';
+import { IconExternalLink, IconSparkles } from '@tabler/icons-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer
-      className="mt-20 border-t py-12 relative overflow-hidden"
+      className="mt-20 border-t py-10 relative"
       style={{
-        borderColor: 'rgba(244, 114, 182, 0.2)',
-        background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(253, 242, 247, 0.8) 100%)',
+        borderColor: 'var(--color-border)',
+        background: 'linear-gradient(180deg, rgba(250, 246, 247, 0.2) 0%, rgba(244, 233, 236, 0.55) 100%)',
       }}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-between gap-4 text-xs sm:flex-row text-pink-900/70">
-          <div className="flex items-center gap-2 font-sans">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-pink-100 text-pink-500 shadow-2xs">
-              <IconSparkles size={12} />
+        <div className="flex flex-col items-center justify-between gap-4 text-xs sm:flex-row text-[#6C525B]">
+          <div className="flex items-center gap-2.5 font-sans">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F4E9EC] text-[#9C6273] border border-[#EBDDE2]">
+              <IconSparkles size={12} strokeWidth={1.8} />
             </span>
-            <span className="font-semibold text-pink-950 font-serif text-sm">Bookshelf</span>
-            <span className="text-pink-300">•</span>
-            <span className="text-pink-700/80">A cozy, whimsical reading nook</span>
+            <span className="font-serif text-base font-medium text-[#2E1F24]">Bookshelf</span>
+            <span className="text-[#D7B9C3]">·</span>
+            <span className="text-[#8C7078]">A curated personal reading salon</span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3.5 font-sans">
             <a
               href="https://bashdemy.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-sans text-xs transition-colors hover:text-pink-600 group"
-              style={{ color: 'var(--foreground)' }}
+              className="inline-flex items-center gap-1.5 text-xs text-[#6C525B] transition-colors hover:text-[#2E1F24] group"
             >
-              <span>lovingly crafted by <strong className="font-semibold text-pink-700 underline decoration-pink-300 decoration-2 underline-offset-4">bashdemy</strong></span>
-              <IconHeartFilled size={13} className="text-rose-400 fill-rose-400 group-hover:scale-125 transition-transform" />
-              <IconExternalLink size={12} className="opacity-40 group-hover:opacity-100 transition-opacity" />
+              <span>
+                Crafted by{' '}
+                <strong className="font-medium text-[#804B5B] underline decoration-[#D7B9C3] underline-offset-4 group-hover:decoration-[#9C6273]">
+                  bashdemy
+                </strong>
+              </span>
+              <IconExternalLink size={12} className="opacity-50 group-hover:opacity-100 transition-opacity" />
             </a>
-            <span className="text-pink-300">•</span>
-            <span className="font-sans text-[11px] text-pink-400 font-medium">© {currentYear}</span>
+            <span className="text-[#D7B9C3]">·</span>
+            <span className="text-[11px] text-[#987E87] tabular-nums">© {currentYear}</span>
           </div>
         </div>
       </div>
