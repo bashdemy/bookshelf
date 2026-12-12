@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { isURL, fetchPage } from '@/utils/url';
+import { auth } from '@/auth';
+import { isURL, isSafePublicUrl, fetchPage } from '@/utils/url';
 import { extractMetaTags, extractContentPreview, findTLDRSourceLink } from '@/utils/html';
 import { heuristicExtract } from '@/lib/ai/heuristics';
 import { llmExtract } from '@/lib/ai/llm';
@@ -7,16 +8,7 @@ import { getAIBinding } from '@/lib/ai/binding';
 
 export const dynamic = 'force-dynamic';
 
-function getAIBindingFromRequest(request: NextRequest) {
-  const cfEnvHeader = request.headers.get('x-cloudflare-env');
-  if (cfEnvHeader) {
-    try {
-      const env = JSON.parse(cfEnvHeader);
-      if (env.AI) return env.AI;
-    } catch {}
-  }
-  return null;
-}
+const MAX_DESCRIPTION_LENGTH = 2000;
 
 function formatSuggestion(result: {
   kind?: string;
@@ -46,10 +38,29 @@ function formatSuggestion(result: {
 
 export async function POST(request: NextRequest) {
   try {
-    const { description } = await request.json();
+    const session = await auth();
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
 
-    if (!description || typeof description !== 'string') {
+    let body: { description?: unknown };
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
+    }
+
+    const rawDescription = body?.description;
+    if (!rawDescription || typeof rawDescription !== 'string') {
       return NextResponse.json({ error: 'Description is required' }, { status: 400 });
+    }
+
+    const description = rawDescription.trim();
+    if (!description || description.length > MAX_DESCRIPTION_LENGTH) {
+      return NextResponse.json(
+        { error: `Description must be between 1 and ${MAX_DESCRIPTION_LENGTH} characters` },
+        { status: 400 }
+      );
     }
 
     let url: string | null = null;
@@ -57,8 +68,11 @@ export async function POST(request: NextRequest) {
     let contentPreview = '';
     let heuristicCandidate: ReturnType<typeof heuristicExtract> | null = null;
 
-    if (isURL(description.trim())) {
-      url = description.trim();
+    if (isURL(description)) {
+      if (!isSafePublicUrl(description)) {
+        return NextResponse.json({ error: 'Please provide a valid public HTTP/HTTPS URL' }, { status: 400 });
+      }
+      url = description;
 
       const isTLDR = url.toLowerCase().includes('tldr.news') || url.toLowerCase().includes('tldr');
 
@@ -67,10 +81,18 @@ export async function POST(request: NextRequest) {
         const sourceLink = await findTLDRSourceLink(html);
 
         if (sourceLink) {
-          url = sourceLink.startsWith('http') ? sourceLink : new URL(sourceLink, url).toString();
-          const { html: sourceHtml } = await fetchPage(url);
-          meta = extractMetaTags(sourceHtml);
-          contentPreview = extractContentPreview(sourceHtml);
+          const resolvedSource = sourceLink.startsWith('http')
+            ? sourceLink
+            : new URL(sourceLink, url).toString();
+          if (isSafePublicUrl(resolvedSource)) {
+            url = resolvedSource;
+            const { html: sourceHtml } = await fetchPage(url);
+            meta = extractMetaTags(sourceHtml);
+            contentPreview = extractContentPreview(sourceHtml);
+          } else {
+            meta = extractMetaTags(html);
+            contentPreview = extractContentPreview(html);
+          }
         } else {
           meta = extractMetaTags(html);
           contentPreview = extractContentPreview(html);
@@ -92,7 +114,7 @@ export async function POST(request: NextRequest) {
       contentPreview = description;
     }
 
-    let ai = getAIBindingFromRequest(request) || (await getAIBinding());
+    const ai = await getAIBinding();
 
     if (!ai || typeof ai.run !== 'function') {
       if (heuristicCandidate && heuristicCandidate.title) {
@@ -126,9 +148,6 @@ export async function POST(request: NextRequest) {
     }
   } catch (error) {
     console.error('AI extraction error:', error);
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Internal server error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Failed to extract details' }, { status: 500 });
   }
 }
