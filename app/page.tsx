@@ -4,7 +4,6 @@ import {
   IconChartBar,
   IconUser,
   IconArrowRight,
-  IconSparkles,
   IconHeart,
 } from '@tabler/icons-react';
 import { getReadingItemStats, getReadingItemsByUser } from '@/lib/reading-items';
@@ -21,7 +20,6 @@ export default async function Home() {
     getReadingItemStats(userId),
     getReadingItemsByUser(userId),
   ]);
-  const totalPages = stats.totalPages;
   const recentItems = allItems.slice(0, 6);
 
   const navCards = [
@@ -30,14 +28,14 @@ export default async function Home() {
       Icon: IconBooks,
       eyebrow: 'Chapter I',
       title: 'The Book Stacks',
-      body: `Browse and search all ${stats.bookCount} volumes`,
+      body: `Browse and search all ${stats.bookCount} books`,
     },
     {
       href: '/stats',
       Icon: IconChartBar,
       eyebrow: 'Chapter II',
       title: 'Reading Habits',
-      body: 'Pace, leaf counts, and favorite genres',
+      body: 'Pace, page counts, and favorite genres',
     },
     {
       href: user?.username ? `/u/${user.username}` : '/login',
@@ -50,23 +48,16 @@ export default async function Home() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:py-12 sm:px-6 lg:px-8 space-y-12 sm:space-y-20">
-      {/* Refined Editorial Hero */}
       <section className="mx-auto max-w-3xl pt-4 sm:pt-8 pb-2 text-center">
-        <div className="pastel-pill mb-4 animate-fadeIn">
-          <IconSparkles size={12} className="text-[#C4A46E]" />
-          <span>Personal Literary Archive</span>
-        </div>
-
         <h1 className="font-serif italic font-normal text-5xl sm:text-6xl md:text-7xl leading-[1.06] tracking-[-0.015em] text-[#2E1F24] px-2">
           bashdemy&apos;s Bookshelf
         </h1>
 
-        {/* Refined Stat Pills */}
         <div className="mx-auto mt-7 sm:mt-9 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 font-sans">
           {[
-            { value: stats.bookCount, label: 'volumes' },
-            { value: totalPages.toLocaleString(), label: 'pages read' },
-            { value: '8 cubbies', label: 'on the shelf' },
+            { value: stats.bookCount, label: 'books' },
+            { value: stats.totalPages.toLocaleString(), label: 'pages read' },
+            { value: stats.articleCount, label: 'articles' },
           ].map((s) => (
             <div
               key={s.label}
@@ -83,12 +74,10 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Interactive Living Bookshelf + 3D Rotating Pedestal */}
       <section className="w-full">
         <InteractiveBookshelf />
       </section>
 
-      {/* Chapter Cards */}
       <section className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-3">
         {navCards.map(({ href, Icon, eyebrow, title, body }) => (
           <Link
@@ -113,13 +102,12 @@ export default async function Home() {
         ))}
       </section>
 
-      {/* Recent Reads Section */}
       {recentItems.length > 0 && (
         <section className="space-y-8">
           <div className="text-center">
             <div className="pastel-pill mb-2.5">
               <IconHeart size={11} className="text-[#B37B8B]" />
-              <span>Recently Cataloged</span>
+              <span>Recently Added</span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#2E1F24]">
               Fresh Off the Shelf

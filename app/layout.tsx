@@ -15,8 +15,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Bookshelf — Personal Literary Archive",
-  description: "A curated personal bookshelf to track books and articles you've read, explore your physical collection, and view reading habits.",
+  title: "Bookshelf — bashdemy",
+  description: "Track books and articles read, browse the physical shelf, and view reading stats.",
   icons: {
     icon: [
       { url: '/flower.svg', type: 'image/svg+xml' },

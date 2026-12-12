@@ -11,37 +11,14 @@ export async function getCurrentUserId(): Promise<string> {
   return user?.id || 'bashdemy';
 }
 
-export async function getUserProfile(userId: string) {
-  try {
-    const result = await sql`
-      SELECT id, username, display_name, email, avatar_url, is_root
-      FROM users
-      WHERE id = ${userId}
-      LIMIT 1
-    ` as Array<{
-      id: string;
-      username: string | null;
-      display_name: string;
-      email: string | null;
-      avatar_url: string | null;
-      is_root: boolean;
-    }>;
-
-    return result[0] || null;
-  } catch (error) {
-    console.error('Error fetching user profile:', error);
-    return null;
-  }
-}
-
 export async function getUserByUsername(username: string) {
   try {
-    const result = await sql`
+    const result = (await sql`
       SELECT id, username, display_name, avatar_url, is_root
       FROM users
       WHERE LOWER(username) = LOWER(${username})
       LIMIT 1
-    ` as Array<{
+    `) as Array<{
       id: string;
       username: string | null;
       display_name: string;
@@ -58,19 +35,17 @@ export async function getUserByUsername(username: string) {
 
 export async function checkUserOnboarding(userId: string): Promise<boolean> {
   try {
-    const result = await sql`
+    const result = (await sql`
       SELECT username, display_name
       FROM users
       WHERE id = ${userId}
       LIMIT 1
-    ` as Array<{
+    `) as Array<{
       username: string | null;
       display_name: string;
     }>;
 
-    if (!result[0]) return false;
-    
-    return !!(result[0].username && result[0].display_name);
+    return Boolean(result[0]?.username && result[0]?.display_name);
   } catch (error) {
     console.error('Error checking onboarding:', error);
     return false;
@@ -84,7 +59,7 @@ export async function updateUserProfile(
   try {
     await sql`
       UPDATE users
-      SET 
+      SET
         username = COALESCE(${updates.username || null}, username),
         display_name = COALESCE(${updates.displayName || null}, display_name),
         updated_at = NOW()
@@ -96,4 +71,3 @@ export async function updateUserProfile(
     return false;
   }
 }
-

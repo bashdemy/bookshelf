@@ -9,32 +9,25 @@ function hashString(s: string): number {
   return Math.abs(h);
 }
 
-/* ================================================================
-   MUTED FRENCH COLLECTOR LINEN PALETTE
-   Curated dusty rose, antique mauve, cashmere taupe, and botanical hues
-   ================================================================ */
 export const COLLECTOR_PALETTE = [
-  '#C28E9A', // Rose Poudré
-  '#B07C8A', // Antique Mauve
-  '#CFA2A6', // Ballet Silk
-  '#9E6B79', // Pressed Rosebud
-  '#C8A69E', // Cameo Blush
-  '#9D8395', // French Lilac Dust
-  '#B396A6', // Heather Mist
-  '#8C9B97', // Celadon Sage
-  '#8996A6', // Parisian Slate
-  '#BEA48B', // Champagne Linen
-  '#8D5F6E', // Velvet Mulberry
-  '#B58A82', // Terracotta Rose
+  '#C28E9A',
+  '#B07C8A',
+  '#CFA2A6',
+  '#9E6B79',
+  '#C8A69E',
+  '#9D8395',
+  '#B396A6',
+  '#8C9B97',
+  '#8996A6',
+  '#BEA48B',
+  '#8D5F6E',
+  '#B58A82',
 ];
 
 export const GOLD_FOIL_RULE =
   'linear-gradient(90deg, transparent, #D7BD8C 22%, #F3E5C3 50%, #D7BD8C 78%, transparent)';
 
-export const GOLD_FOIL_SOLID =
-  'linear-gradient(135deg, #F5E9CE 0%, #D5B883 48%, #B29058 82%, #EFE0BE 100%)';
-
-export function getBookSpineColor(book: { spineColor?: string; title: string; id?: string }): string {
+export function getBookSpineColor(book: { title: string; id?: string }): string {
   const hash = hashString((book.id || '') + book.title);
   return COLLECTOR_PALETTE[hash % COLLECTOR_PALETTE.length];
 }
@@ -80,18 +73,15 @@ export default function BookSpine({ book, selected = false, onClick }: BookSpine
             : 'inset 0 -2px 0 rgba(34,18,24,0.18), 2px 0 4px rgba(62, 34, 44, 0.12)',
         }}
       >
-        {/* Antique gold foil bands */}
         <span className="absolute left-1 right-1 top-2.5 h-[1.5px]" style={{ background: GOLD_FOIL_RULE }} />
         <span className="absolute left-1 right-1 top-4 h-px opacity-75" style={{ background: GOLD_FOIL_RULE }} />
         <span className="absolute left-1 right-1 bottom-4 h-px opacity-75" style={{ background: GOLD_FOIL_RULE }} />
         <span className="absolute left-1 right-1 bottom-2.5 h-[1.5px]" style={{ background: GOLD_FOIL_RULE }} />
 
-        {/* Subtle publisher emblem */}
         <span className="absolute left-0 right-0 top-[21px] text-center text-[7px] text-[#F4E6C8] opacity-90 select-none">
           ✦
         </span>
 
-        {/* Vertical serif title */}
         <span className="absolute left-[3px] right-[3px] top-[32px] bottom-[30px] flex items-center justify-center overflow-hidden">
           <span
             className="font-serif uppercase tracking-[0.14em] whitespace-nowrap [writing-mode:vertical-rl] rotate-180 overflow-hidden text-ellipsis max-h-full font-semibold text-[10.5px]"
@@ -104,7 +94,6 @@ export default function BookSpine({ book, selected = false, onClick }: BookSpine
           </span>
         </span>
 
-        {/* Author surname */}
         <span className="absolute left-0 right-0 bottom-[13px] text-center font-serif italic truncate px-0.5 text-[8.5px] text-[#FDF8F2]/90">
           {author.slice(0, 8)}
         </span>
@@ -150,7 +139,6 @@ export function BookCover({
             : '0 16px 32px -6px rgba(62, 34, 44, 0.26), 0 4px 12px rgba(34, 18, 24, 0.1)',
       }}
     >
-      {/* Delicate gold foil frame */}
       <div
         className={`absolute ${dims.inset} rounded-[2px] border pointer-events-none`}
         style={{
@@ -159,7 +147,6 @@ export function BookCover({
         }}
       />
 
-      {/* Muted satin ribbon bookmark */}
       <div
         className="absolute bottom-0 right-3.5 w-3 h-3.5 shadow-2xs"
         style={{

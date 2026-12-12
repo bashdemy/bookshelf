@@ -305,7 +305,7 @@ h1, h2, h3, h4 {
 }
 
 /* Shelf Backwall & Satin Ivory Plank */
-.cubby-back {
+.shelf-back {
   background: linear-gradient(180deg, #F6EEF0 0%, #EFE3E7 100%);
   background-image:
     radial-gradient(ellipse 70% 55% at 50% 25%, rgba(255, 255, 255, 0.75), transparent),

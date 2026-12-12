@@ -19,6 +19,27 @@ interface RawReadingItemRow {
   tags: string[];
 }
 
+export function normalizeReadingItemInput(
+  input: Record<string, unknown>
+): Omit<ReadingItem, 'id'> {
+  return {
+    type: input.type === 'article' ? 'article' : 'book',
+    title: String(input.title || '').trim(),
+    author: input.author ? String(input.author).trim() : undefined,
+    publication: input.publication ? String(input.publication).trim() : undefined,
+    year: input.year ? Number(input.year) : undefined,
+    pages: input.pages ? Number(input.pages) : undefined,
+    readDate: String(input.readDate || ''),
+    rating: input.rating ? Number(input.rating) : undefined,
+    genre: input.genre ? String(input.genre).trim() : undefined,
+    tags: Array.isArray(input.tags)
+      ? input.tags.map((t) => String(t).trim()).filter(Boolean)
+      : undefined,
+    description: input.description ? String(input.description).trim() : undefined,
+    url: input.url ? String(input.url).trim() : undefined,
+  };
+}
+
 function mapRowToReadingItem(item: RawReadingItemRow): ReadingItem {
   const rawDate = item.readdate || item.read_date || item.readDate;
   if (!rawDate) {
@@ -47,10 +68,24 @@ function mapRowToReadingItem(item: RawReadingItemRow): ReadingItem {
   };
 }
 
+async function insertReadingItemTags(readingItemId: string, tags?: string[]) {
+  if (!tags || tags.length === 0) return;
+  for (const tag of tags) {
+    const cleanTag = tag.trim();
+    if (cleanTag) {
+      await sql`
+        INSERT INTO reading_item_tags (reading_item_id, tag)
+        VALUES (${readingItemId}, ${cleanTag})
+        ON CONFLICT (reading_item_id, tag) DO NOTHING
+      `;
+    }
+  }
+}
+
 export async function getReadingItemsByUser(userId: string): Promise<ReadingItem[]> {
   try {
     const items = (await sql`
-      SELECT 
+      SELECT
         ri.id,
         ri.type,
         ri.title,
@@ -81,41 +116,6 @@ export async function getReadingItemsByUser(userId: string): Promise<ReadingItem
   }
 }
 
-export async function getReadingItemById(id: string, userId: string): Promise<ReadingItem | null> {
-  try {
-    const items = (await sql`
-      SELECT 
-        ri.id,
-        ri.type,
-        ri.title,
-        ri.author,
-        ri.publication,
-        ri.year,
-        ri.pages,
-        ri.read_date as readDate,
-        ri.rating,
-        ri.genre,
-        ri.description,
-        ri.url,
-        COALESCE(
-          ARRAY_AGG(rit.tag ORDER BY rit.tag) FILTER (WHERE rit.tag IS NOT NULL),
-          ARRAY[]::TEXT[]
-        ) as tags
-      FROM reading_items ri
-      LEFT JOIN reading_item_tags rit ON ri.id = rit.reading_item_id
-      WHERE ri.id = ${id} AND ri.user_id = ${userId}
-      GROUP BY ri.id
-      LIMIT 1
-    `) as RawReadingItemRow[];
-
-    if (!items[0]) return null;
-    return mapRowToReadingItem(items[0]);
-  } catch (error) {
-    console.error('Error fetching reading item by id:', error);
-    return null;
-  }
-}
-
 export async function getBooksByUser(userId: string): Promise<ReadingItem[]> {
   const items = await getReadingItemsByUser(userId);
   return items.filter((item) => item.type === 'book');
@@ -129,7 +129,7 @@ export async function getArticlesByUser(userId: string): Promise<ReadingItem[]> 
 export async function getReadingItemStats(userId: string) {
   try {
     const stats = (await sql`
-      SELECT 
+      SELECT
         COUNT(*) FILTER (WHERE type = 'book') as book_count,
         COUNT(*) FILTER (WHERE type = 'article') as article_count,
         COALESCE(SUM(pages) FILTER (WHERE type = 'book'), 0) as total_pages
@@ -156,50 +156,36 @@ export async function getReadingItemStats(userId: string) {
   }
 }
 
-export async function createReadingItem(userId: string, item: Omit<ReadingItem, 'id'>): Promise<ReadingItem> {
-  try {
-    const id = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
+export async function createReadingItem(
+  userId: string,
+  item: Omit<ReadingItem, 'id'>
+): Promise<ReadingItem> {
+  const id = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
 
-    await sql`
-      INSERT INTO reading_items (
-        id, user_id, type, title, author, publication, year, pages,
-        read_date, rating, genre, description, url
-      )
-      VALUES (
-        ${id},
-        ${userId},
-        ${item.type},
-        ${item.title},
-        ${item.author || null},
-        ${item.publication || null},
-        ${item.year || null},
-        ${item.pages || null},
-        ${item.readDate},
-        ${item.rating || null},
-        ${item.genre || null},
-        ${item.description || null},
-        ${item.url || null}
-      )
-    `;
+  await sql`
+    INSERT INTO reading_items (
+      id, user_id, type, title, author, publication, year, pages,
+      read_date, rating, genre, description, url
+    )
+    VALUES (
+      ${id},
+      ${userId},
+      ${item.type},
+      ${item.title},
+      ${item.author || null},
+      ${item.publication || null},
+      ${item.year || null},
+      ${item.pages || null},
+      ${item.readDate},
+      ${item.rating || null},
+      ${item.genre || null},
+      ${item.description || null},
+      ${item.url || null}
+    )
+  `;
 
-    if (item.tags && item.tags.length > 0) {
-      for (const tag of item.tags) {
-        const cleanTag = tag.trim();
-        if (cleanTag) {
-          await sql`
-            INSERT INTO reading_item_tags (reading_item_id, tag)
-            VALUES (${id}, ${cleanTag})
-            ON CONFLICT (reading_item_id, tag) DO NOTHING
-          `;
-        }
-      }
-    }
-
-    return { id, ...item };
-  } catch (error) {
-    console.error('Error creating reading item:', error);
-    throw error;
-  }
+  await insertReadingItemTags(id, item.tags);
+  return { id, ...item };
 }
 
 export async function updateReadingItem(
@@ -207,66 +193,42 @@ export async function updateReadingItem(
   id: string,
   item: Omit<ReadingItem, 'id'>
 ): Promise<ReadingItem | null> {
-  try {
-    const updated = (await sql`
-      UPDATE reading_items
-      SET
-        type = ${item.type},
-        title = ${item.title},
-        author = ${item.author || null},
-        publication = ${item.publication || null},
-        year = ${item.year || null},
-        pages = ${item.pages || null},
-        read_date = ${item.readDate},
-        rating = ${item.rating || null},
-        genre = ${item.genre || null},
-        description = ${item.description || null},
-        url = ${item.url || null},
-        updated_at = NOW()
-      WHERE id = ${id} AND user_id = ${userId}
-      RETURNING id
-    `) as Array<{ id: string }>;
+  const updated = (await sql`
+    UPDATE reading_items
+    SET
+      type = ${item.type},
+      title = ${item.title},
+      author = ${item.author || null},
+      publication = ${item.publication || null},
+      year = ${item.year || null},
+      pages = ${item.pages || null},
+      read_date = ${item.readDate},
+      rating = ${item.rating || null},
+      genre = ${item.genre || null},
+      description = ${item.description || null},
+      url = ${item.url || null},
+      updated_at = NOW()
+    WHERE id = ${id} AND user_id = ${userId}
+    RETURNING id
+  `) as Array<{ id: string }>;
 
-    if (!updated[0]) {
-      return null;
-    }
+  if (!updated[0]) return null;
 
-    await sql`
-      DELETE FROM reading_item_tags
-      WHERE reading_item_id = ${id}
-    `;
+  await sql`
+    DELETE FROM reading_item_tags
+    WHERE reading_item_id = ${id}
+  `;
 
-    if (item.tags && item.tags.length > 0) {
-      for (const tag of item.tags) {
-        const cleanTag = tag.trim();
-        if (cleanTag) {
-          await sql`
-            INSERT INTO reading_item_tags (reading_item_id, tag)
-            VALUES (${id}, ${cleanTag})
-            ON CONFLICT (reading_item_id, tag) DO NOTHING
-          `;
-        }
-      }
-    }
-
-    return { id, ...item };
-  } catch (error) {
-    console.error('Error updating reading item:', error);
-    throw error;
-  }
+  await insertReadingItemTags(id, item.tags);
+  return { id, ...item };
 }
 
 export async function deleteReadingItem(userId: string, id: string): Promise<boolean> {
-  try {
-    const deleted = (await sql`
-      DELETE FROM reading_items
-      WHERE id = ${id} AND user_id = ${userId}
-      RETURNING id
-    `) as Array<{ id: string }>;
+  const deleted = (await sql`
+    DELETE FROM reading_items
+    WHERE id = ${id} AND user_id = ${userId}
+    RETURNING id
+  `) as Array<{ id: string }>;
 
-    return deleted.length > 0;
-  } catch (error) {
-    console.error('Error deleting reading item:', error);
-    throw error;
-  }
+  return deleted.length > 0;
 }

@@ -19,7 +19,7 @@ export default function AuthPrompt() {
         <span className="flex items-center gap-1.5 text-xs font-sans text-[#6C525B]">
           <IconSparkles size={13} className="text-[#C4A46E]" />
           <span>
-            Visiting <strong className="font-medium text-[#2E1F24]">bashdemy</strong>&apos;s salon
+            Visiting <strong className="font-medium text-[#2E1F24]">bashdemy</strong>&apos;s bookshelf
           </span>
         </span>
         <Link

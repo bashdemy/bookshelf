@@ -32,6 +32,7 @@ export default async function PublicProfilePage({
       <div className="whimsical-card flex flex-col items-start justify-between gap-4 p-5 sm:p-7 sm:flex-row sm:items-center">
         <div className="flex items-center gap-4">
           {profileUser.avatar_url ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
             <img
               src={profileUser.avatar_url}
               alt={profileUser.display_name}
@@ -47,7 +48,7 @@ export default async function PublicProfilePage({
           )}
           <div>
             <div className="pastel-pill mb-1.5">
-              <span>Reader Salon</span>
+              <span>Reader Profile</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-medium font-serif tracking-tight text-[#2E1F24]">
               {profileUser.display_name}&apos;s Bookshelf

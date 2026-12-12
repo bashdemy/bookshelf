@@ -14,9 +14,9 @@ import {
 } from '@tabler/icons-react';
 import {
   PHYSICAL_SHELF_BOOKS,
-  SHELF_CUBBIES,
+  SHELF_SECTIONS,
   PhysicalBook,
-  ShelfCubbyInfo,
+  ShelfSectionInfo,
 } from '@/lib/shelf-data';
 import BookSpine, { getBookSpineColor } from '@/components/BookSpine';
 import BookPedestalStage, { BookPedestalModal } from '@/components/BookPedestalStage';
@@ -24,10 +24,10 @@ import BookPedestalStage, { BookPedestalModal } from '@/components/BookPedestalS
 interface InteractiveBookshelfProps {
   onSelectBook?: (book: PhysicalBook) => void;
   className?: string;
-  initialCubby?: string;
+  initialSection?: string;
 }
 
-interface CubbyHotspot {
+interface ShelfHotspot {
   id: 'r1c1' | 'r1c2' | 'r1c3' | 'r1c4' | 'r2c1' | 'r2c2' | 'r2c3' | 'r2c4';
   x: number;
   y: number;
@@ -37,7 +37,7 @@ interface CubbyHotspot {
   roman: string;
 }
 
-const CUBBY_HOTSPOTS: Record<string, CubbyHotspot> = {
+const SHELF_HOTSPOTS: Record<string, ShelfHotspot> = {
   r2c1: { id: 'r2c1', x: 13.7, y: 3.1, width: 33.0, height: 24.7, zoomOrigin: '30% 15%', roman: 'I' },
   r1c1: { id: 'r1c1', x: 47.8, y: 3.1, width: 33.0, height: 24.7, zoomOrigin: '65% 15%', roman: 'II' },
   r2c2: { id: 'r2c2', x: 13.7, y: 29.2, width: 33.0, height: 24.4, zoomOrigin: '30% 41%', roman: 'III' },
@@ -51,10 +51,10 @@ const CUBBY_HOTSPOTS: Record<string, CubbyHotspot> = {
 export default function InteractiveBookshelf({
   onSelectBook,
   className = '',
-  initialCubby = 'all',
+  initialSection = 'all',
 }: InteractiveBookshelfProps) {
-  const [activeCubby, setActiveCubby] = useState<string>(initialCubby);
-  const [zoomedCubby, setZoomedCubby] = useState<string | null>(null);
+  const [activeSection, setActiveSection] = useState<string>(initialSection);
+  const [zoomedSection, setZoomedSection] = useState<string | null>(null);
   const [selectedGenre, setSelectedGenre] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBook, setSelectedBook] = useState<PhysicalBook | null>(null);
@@ -62,27 +62,27 @@ export default function InteractiveBookshelf({
   const [mobileView, setMobileView] = useState<'shelves' | 'photo'>('shelves');
   const pedestalAnchorRef = useRef<HTMLDivElement | null>(null);
 
-  const cubbiesList: ShelfCubbyInfo[] = useMemo(
+  const sectionsList: ShelfSectionInfo[] = useMemo(
     () => [
-      SHELF_CUBBIES.r2c1,
-      SHELF_CUBBIES.r1c1,
-      SHELF_CUBBIES.r2c2,
-      SHELF_CUBBIES.r1c2,
-      SHELF_CUBBIES.r2c3,
-      SHELF_CUBBIES.r1c3,
-      SHELF_CUBBIES.r2c4,
-      SHELF_CUBBIES.r1c4,
+      SHELF_SECTIONS.r2c1,
+      SHELF_SECTIONS.r1c1,
+      SHELF_SECTIONS.r2c2,
+      SHELF_SECTIONS.r1c2,
+      SHELF_SECTIONS.r2c3,
+      SHELF_SECTIONS.r1c3,
+      SHELF_SECTIONS.r2c4,
+      SHELF_SECTIONS.r1c4,
     ],
     []
   );
 
-  const booksByCubby = useMemo(() => {
+  const booksBySection = useMemo(() => {
     const map: Record<string, PhysicalBook[]> = {};
-    for (const c of cubbiesList) {
-      map[c.id] = PHYSICAL_SHELF_BOOKS.filter((b) => b.cubby === c.id);
+    for (const s of sectionsList) {
+      map[s.id] = PHYSICAL_SHELF_BOOKS.filter((b) => b.section === s.id);
     }
     return map;
-  }, [cubbiesList]);
+  }, [sectionsList]);
 
   const availableGenres = useMemo(() => {
     const set = new Set<string>();
@@ -99,31 +99,31 @@ export default function InteractiveBookshelf({
       (b) => b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)
     );
     if (matched) {
-      setActiveCubby(matched.cubby);
+      setActiveSection(matched.section);
       setSelectedBook(matched);
     }
   }, [searchQuery]);
 
-  const currentCubby = zoomedCubby || (activeCubby !== 'all' ? activeCubby : null);
+  const currentSection = zoomedSection || (activeSection !== 'all' ? activeSection : null);
 
   const activeBooks = useMemo(() => {
     let list = PHYSICAL_SHELF_BOOKS;
-    if (currentCubby && currentCubby !== 'all') {
-      list = booksByCubby[currentCubby] || [];
+    if (currentSection && currentSection !== 'all') {
+      list = booksBySection[currentSection] || [];
     }
     if (selectedGenre !== 'all') {
       list = list.filter((b) => b.genre === selectedGenre);
     }
     return list;
-  }, [currentCubby, booksByCubby, selectedGenre]);
+  }, [currentSection, booksBySection, selectedGenre]);
 
   const shelfRows = useMemo(
     () =>
-      cubbiesList
-        .filter((c) => !currentCubby || c.id === currentCubby)
-        .map((c) => ({ cubby: c, books: activeBooks.filter((b) => b.cubby === c.id) }))
+      sectionsList
+        .filter((s) => !currentSection || s.id === currentSection)
+        .map((s) => ({ section: s, books: activeBooks.filter((b) => b.section === s.id) }))
         .filter((r) => r.books.length > 0),
-    [cubbiesList, currentCubby, activeBooks]
+    [sectionsList, currentSection, activeBooks]
   );
 
   const handleBookClick = (book: PhysicalBook) => {
@@ -152,39 +152,34 @@ export default function InteractiveBookshelf({
     }
   };
 
-  const handleCubbyClick = (cubbyKey: string) => {
-    if (zoomedCubby === cubbyKey) {
-      setZoomedCubby(null);
-      setActiveCubby('all');
+  const handleSectionClick = (sectionKey: string) => {
+    if (zoomedSection === sectionKey) {
+      setZoomedSection(null);
+      setActiveSection('all');
     } else {
-      setZoomedCubby(cubbyKey);
-      setActiveCubby(cubbyKey);
+      setZoomedSection(sectionKey);
+      setActiveSection(sectionKey);
     }
   };
 
   const showAll = () => {
-    setZoomedCubby(null);
-    setActiveCubby('all');
+    setZoomedSection(null);
+    setActiveSection('all');
   };
 
   return (
     <div
       className={`relative rounded-[28px] overflow-hidden bg-white/95 border border-[#EBDDE2] shadow-[0_18px_48px_-16px_rgba(62,34,44,0.09)] ${className}`}
     >
-      {/* Header & Search */}
       <div className="relative flex flex-col gap-4 px-5 pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-6 md:flex-row md:items-end md:justify-between border-b border-[#F1E6EA]">
         <div>
-          <div className="pastel-pill mb-2.5">
-            <IconSparkles size={12} className="text-[#C4A46E]" />
-            <span>Physical Archive · {PHYSICAL_SHELF_BOOKS.length} Volumes</span>
-          </div>
-          <h2 className="font-serif text-3xl sm:text-4xl font-medium tracking-[-0.015em] text-[#2E1F24]">
-            The Living Shelf
+          <h2 className="font-serif italic text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-[#2E1F24]">
+            you guys look at all the books i got
           </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          {zoomedCubby && (
+          {zoomedSection && (
             <button
               type="button"
               onClick={showAll}
@@ -217,7 +212,6 @@ export default function InteractiveBookshelf({
         </div>
       </div>
 
-      {/* Mobile View Switcher */}
       <div className="flex lg:hidden items-center justify-center p-2.5 bg-[#FAF6F7] border-b border-[#F1E6EA]">
         <div className="flex rounded-full bg-white p-1 border border-[#EBDDE2] shadow-2xs">
           <button
@@ -249,29 +243,28 @@ export default function InteractiveBookshelf({
         </div>
       </div>
 
-      {/* Cubby Quick-Picker */}
       <div className="flex items-center gap-1.5 overflow-x-auto smooth-scroll-x no-scrollbar px-5 sm:px-8 py-3.5 text-xs bg-[#FAF6F7]/80 border-b border-[#F1E6EA]">
         <button
           type="button"
           onClick={showAll}
           className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-sans font-medium whitespace-nowrap transition-all ${
-            activeCubby === 'all' && !zoomedCubby
+            activeSection === 'all' && !zoomedSection
               ? 'text-white shadow-xs'
               : 'bg-white text-[#6C525B] border border-[#EBDDE2] hover:border-[#D7B9C3] hover:text-[#2E1F24]'
           }`}
-          style={activeCubby === 'all' && !zoomedCubby ? { background: 'var(--gradient-primary)' } : undefined}
+          style={activeSection === 'all' && !zoomedSection ? { background: 'var(--gradient-primary)' } : undefined}
         >
           <IconBooks size={13} />
-          <span className="tabular-nums">All Cubbies ({PHYSICAL_SHELF_BOOKS.length})</span>
+          <span className="tabular-nums">All Shelves ({PHYSICAL_SHELF_BOOKS.length})</span>
         </button>
-        {cubbiesList.map((c) => {
-          const isSelected = activeCubby === c.id || zoomedCubby === c.id;
-          const roman = CUBBY_HOTSPOTS[c.id]?.roman || 'I';
+        {sectionsList.map((s) => {
+          const isSelected = activeSection === s.id || zoomedSection === s.id;
+          const roman = SHELF_HOTSPOTS[s.id]?.roman || 'I';
           return (
             <button
-              key={c.id}
+              key={s.id}
               type="button"
-              onClick={() => handleCubbyClick(c.id)}
+              onClick={() => handleSectionClick(s.id)}
               className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 font-sans whitespace-nowrap transition-all ${
                 isSelected
                   ? 'text-white font-medium shadow-xs'
@@ -282,22 +275,20 @@ export default function InteractiveBookshelf({
               <span className={`text-[10px] font-semibold tracking-wider ${isSelected ? 'text-[#F3E9D4]' : 'text-[#B37B8B]'}`}>
                 {roman}
               </span>
-              <span>{c.title.split(' ')[0].replace(',', '')}</span>
+              <span>{s.title.split(' ')[0].replace(',', '')}</span>
               <span
                 className={`text-[10px] px-1.5 py-0.2 rounded-full tabular-nums ${
                   isSelected ? 'bg-white/20 text-white' : 'bg-[#F4E9EC] text-[#804B5B]'
                 }`}
               >
-                {booksByCubby[c.id]?.length || 0}
+                {booksBySection[s.id]?.length || 0}
               </span>
             </button>
           );
         })}
       </div>
 
-      {/* Visual Showcase: Photo & Shelf */}
       <div className="grid gap-6 sm:gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,375px)_minmax(0,1fr)]">
-        {/* Framed Physical Bookcase Photo */}
         <div className={`lg:sticky lg:top-24 self-start ${mobileView === 'photo' ? 'block' : 'hidden lg:block'}`}>
           <div
             className="relative p-2.5 rounded-[24px] shadow-[0_18px_40px_-14px_rgba(62,34,44,0.16)] border border-[#EBDDE2]"
@@ -309,8 +300,8 @@ export default function InteractiveBookshelf({
               <div
                 className="absolute inset-0 transition-transform duration-700 ease-out will-change-transform"
                 style={{
-                  transformOrigin: zoomedCubby ? CUBBY_HOTSPOTS[zoomedCubby]?.zoomOrigin : '50% 50%',
-                  transform: zoomedCubby ? 'scale(2.35)' : 'scale(1)',
+                  transformOrigin: zoomedSection ? SHELF_HOTSPOTS[zoomedSection]?.zoomOrigin : '50% 50%',
+                  transform: zoomedSection ? 'scale(2.35)' : 'scale(1)',
                 }}
               >
                 <Image
@@ -324,12 +315,12 @@ export default function InteractiveBookshelf({
 
                 <div className="pointer-events-none absolute inset-0 bg-[#B37B8B]/[0.04] mix-blend-multiply" />
 
-                {Object.entries(CUBBY_HOTSPOTS).map(([key, spot]) => {
-                  const isActive = zoomedCubby === key || activeCubby === key;
+                {Object.entries(SHELF_HOTSPOTS).map(([key, spot]) => {
+                  const isActive = zoomedSection === key || activeSection === key;
                   return (
                     <div
                       key={key}
-                      onClick={() => handleCubbyClick(key)}
+                      onClick={() => handleSectionClick(key)}
                       className={`group absolute cursor-pointer rounded-lg transition-all duration-200 ${
                         isActive
                           ? 'bg-[#B37B8B]/20 ring-2 ring-[#C395A3] ring-offset-1 ring-offset-white/80'
@@ -346,8 +337,8 @@ export default function InteractiveBookshelf({
                         {spot.roman}
                       </span>
                       <span className="pointer-events-none absolute bottom-1.5 right-1.5 flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-sans font-medium text-[#4A2934] opacity-0 group-hover:opacity-100 shadow-xs transition-opacity border border-[#EBDDE2]">
-                        {zoomedCubby === key ? <IconZoomOut size={10} /> : <IconZoomIn size={10} />}
-                        {zoomedCubby === key ? 'Zoom out' : 'Peek in'}
+                        {zoomedSection === key ? <IconZoomOut size={10} /> : <IconZoomIn size={10} />}
+                        {zoomedSection === key ? 'Zoom out' : 'Peek in'}
                       </span>
                     </div>
                   );
@@ -362,39 +353,36 @@ export default function InteractiveBookshelf({
               onClick={() => setMobileView('shelves')}
               className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-[#804B5B] hover:text-[#2E1F24]"
             >
-              <span>View tactile book spines</span>
+              <span>View book spines</span>
               <IconBooks size={13} />
             </button>
           </div>
         </div>
 
-        {/* Right Column: Pedestal Showcase + Tactile Shelves */}
         <div className={`min-w-0 space-y-6 ${mobileView === 'shelves' ? 'block' : 'hidden lg:block'}`}>
-          {/* Desktop Illuminated Rotating Pedestal */}
           <div ref={pedestalAnchorRef} className="hidden lg:block">
             {selectedBook && (
               <BookPedestalStage
                 key={selectedBook.id}
                 book={{
                   ...selectedBook,
-                  cubbyRoman: CUBBY_HOTSPOTS[selectedBook.cubby]?.roman,
+                  shelfRoman: SHELF_HOTSPOTS[selectedBook.section]?.roman,
                 }}
                 onClose={() => setSelectedBook(null)}
               />
             )}
           </div>
 
-          {/* Shelf View Controls */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#F1E6EA] pb-3.5">
             <div>
               <h4 className="flex items-center gap-2 font-serif text-xl font-medium text-[#2E1F24]">
                 <IconSparkles size={15} className="text-[#C4A46E]" />
-                <span>{currentCubby ? SHELF_CUBBIES[currentCubby]?.title : 'All Shelves'}</span>
+                <span>{currentSection ? SHELF_SECTIONS[currentSection]?.title : 'All Shelves'}</span>
               </h4>
               <p className="mt-0.5 text-xs font-sans text-[#8C7078]">
-                {currentCubby
-                  ? SHELF_CUBBIES[currentCubby]?.description
-                  : 'Select any volume to place it on the illuminated rotating pedestal'}
+                {currentSection
+                  ? SHELF_SECTIONS[currentSection]?.description
+                  : 'Select any book to inspect it on the illuminated pedestal'}
               </p>
             </div>
             <div className="flex shrink-0 self-start sm:self-auto items-center rounded-full border border-[#EBDDE2] bg-[#FAF6F7] p-0.5 text-xs">
@@ -422,7 +410,6 @@ export default function InteractiveBookshelf({
             </div>
           </div>
 
-          {/* Genre Filter Chips */}
           <div className="flex flex-wrap items-center gap-1.5 text-xs font-sans">
             <span className="mr-1 font-medium text-[#987E87] text-[11px] uppercase tracking-[0.14em]">
               Filter
@@ -445,33 +432,32 @@ export default function InteractiveBookshelf({
 
           {shelfRows.length === 0 && (
             <div className="py-12 text-center font-sans text-xs text-[#8C7078]">
-              No volumes found matching this filter.
+              No books found matching this filter.
             </div>
           )}
 
           {drawerMode === 'shelf' ? (
             <div className="space-y-8">
-              {shelfRows.map(({ cubby, books }) => (
-                <div key={cubby.id} className="group">
+              {shelfRows.map(({ section, books }) => (
+                <div key={section.id} className="group">
                   <div className="mb-2 flex items-center justify-between gap-3">
                     <button
                       type="button"
-                      onClick={() => handleCubbyClick(cubby.id)}
+                      onClick={() => handleSectionClick(section.id)}
                       className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-sans font-medium text-[#4A2934] bg-[#F4E9EC]/90 hover:bg-[#EBDDE2] border border-[#EBDDE2] transition-colors"
                     >
                       <span className="text-[#9C6273] font-semibold tracking-wider text-[10px]">
-                        {CUBBY_HOTSPOTS[cubby.id]?.roman}
+                        {SHELF_HOTSPOTS[section.id]?.roman}
                       </span>
                       <span className="text-[#C395A3]">·</span>
-                      <span>{cubby.title}</span>
+                      <span>{section.title}</span>
                     </button>
                     <span className="font-sans text-xs text-[#987E87] tabular-nums">
-                      {books.length} {books.length === 1 ? 'volume' : 'volumes'}
+                      {books.length} {books.length === 1 ? 'book' : 'books'}
                     </span>
                   </div>
 
-                  {/* Satin Cubby Shelf */}
-                  <div className="cubby-back overflow-x-auto smooth-scroll-x no-scrollbar rounded-t-2xl px-4 sm:px-5 pt-8 shadow-inner border-t border-x border-[#EBDDE2]">
+                  <div className="shelf-back overflow-x-auto smooth-scroll-x no-scrollbar rounded-t-2xl px-4 sm:px-5 pt-8 shadow-inner border-t border-x border-[#EBDDE2]">
                     <div className="flex min-w-max items-end gap-1 pb-1">
                       {books.map((book) => (
                         <BookSpine
@@ -504,7 +490,7 @@ export default function InteractiveBookshelf({
                   >
                     <div className="flex items-center justify-between text-[10px] font-sans font-medium uppercase tracking-[0.14em] text-[#987E87]">
                       <span className="tabular-nums">
-                        {CUBBY_HOTSPOTS[book.cubby]?.roman} · #{idx + 1}
+                        {SHELF_HOTSPOTS[book.section]?.roman} · #{idx + 1}
                       </span>
                       <span
                         className="h-2.5 w-2.5 rounded-full ring-1 ring-black/5"
@@ -533,13 +519,12 @@ export default function InteractiveBookshelf({
         </div>
       </div>
 
-      {/* Mobile Illuminated Rotating Pedestal Modal */}
       {selectedBook && (
         <div className="lg:hidden">
           <BookPedestalModal
             book={{
               ...selectedBook,
-              cubbyRoman: CUBBY_HOTSPOTS[selectedBook.cubby]?.roman,
+              shelfRoman: SHELF_HOTSPOTS[selectedBook.section]?.roman,
             }}
             onClose={() => setSelectedBook(null)}
           />

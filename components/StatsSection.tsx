@@ -42,7 +42,6 @@ export default function StatsSection({ books, articles }: StatsSectionProps) {
 
   return (
     <div className="space-y-6 sm:space-y-8">
-      {/* Top 4 Metric Cards */}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatsCard
           title="Books Read"
@@ -72,7 +71,6 @@ export default function StatsSection({ books, articles }: StatsSectionProps) {
 
       {allItems.length > 0 && (
         <>
-          {/* Highlights Row */}
           <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
             {highlights.longestBook && (
               <div className="whimsical-card p-5 sm:p-6">
@@ -111,7 +109,6 @@ export default function StatsSection({ books, articles }: StatsSectionProps) {
             )}
           </div>
 
-          {/* Reading Activity Timeline */}
           {monthlyActivity.length > 0 && (
             <div className="whimsical-card p-5 sm:p-7">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-2.5 border-b border-[#F1E6EA] pb-4">
@@ -171,7 +168,6 @@ export default function StatsSection({ books, articles }: StatsSectionProps) {
             </div>
           )}
 
-          {/* Genre Breakdown & Rating Distribution */}
           <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2">
             <div className="whimsical-card p-5 sm:p-7">
               <h3 className="text-lg font-medium font-serif text-[#2E1F24] flex items-center gap-2">
@@ -238,7 +234,6 @@ export default function StatsSection({ books, articles }: StatsSectionProps) {
             </div>
           </div>
 
-          {/* Top Tags */}
           {tagBreakdown.length > 0 && (
             <div className="whimsical-card p-5 sm:p-7">
               <h3 className="text-lg font-medium font-serif text-[#2E1F24] flex items-center gap-2">

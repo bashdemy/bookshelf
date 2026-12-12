@@ -336,7 +336,6 @@ export default function ReadingItemCard({
     <>
       <article className="whimsical-card group relative flex h-full flex-col p-5 sm:p-6">
         <div className="relative flex flex-1 flex-col">
-          {/* Header bar */}
           <div className="mb-3.5 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-sans font-medium text-[#804B5B] bg-[#F4E9EC] border border-[#EBDDE2]">
@@ -408,7 +407,6 @@ export default function ReadingItemCard({
 
           {error && <p className="mb-2 text-xs text-[#804B5B] font-sans">{error}</p>}
 
-          {/* Content layout */}
           <div className="flex gap-3.5 sm:gap-4">
             {isBook && (
               <button
@@ -476,8 +474,7 @@ export default function ReadingItemCard({
             </div>
           </div>
 
-          {/* Card footer */}
-          <div className="mt-auto pt-4 mt-4 border-t border-[#F1E6EA]">
+          <div className="mt-auto pt-4 border-t border-[#F1E6EA]">
             <div className="flex items-center justify-between text-xs font-sans text-[#987E87]">
               <span>
                 Finished{' '}

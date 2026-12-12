@@ -71,9 +71,7 @@ export function extractPublicationFromUrl(url: string): string {
 
 function extractYearFromUrl(url: string): number | undefined {
   try {
-    const urlObj = new URL(url);
-    const pathname = urlObj.pathname;
-    
+    const { pathname } = new URL(url);
     const yearMatch = pathname.match(/\/(20\d{2})\//);
     if (yearMatch) {
       const year = parseInt(yearMatch[1], 10);
@@ -81,16 +79,8 @@ function extractYearFromUrl(url: string): number | undefined {
         return year;
       }
     }
-    
-    const dateMatch = pathname.match(/\/(20\d{2})\/(\d{2})\/(\d{2})\//);
-    if (dateMatch) {
-      const year = parseInt(dateMatch[1], 10);
-      if (year >= 1900 && year <= new Date().getFullYear() + 1) {
-        return year;
-      }
-    }
   } catch {}
-  
+
   return undefined;
 }
 

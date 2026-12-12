@@ -14,40 +14,22 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get('callbackUrl') || '/';
 
-  const [mode, setMode] = useState<'signin' | 'register' | 'reset'>('signin');
+  const [mode, setMode] = useState<'signin' | 'register'>('signin');
   const [username, setUsername] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [password, setPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setSuccessMsg(null);
     setIsSubmitting(true);
 
     const cleanUsername = username.trim().toLowerCase();
 
     try {
-      if (mode === 'reset') {
-        const resetRes = await fetch('/api/auth/reset-password', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            username: cleanUsername,
-            newPassword: password,
-          }),
-        });
-
-        const resetData = await resetRes.json();
-        if (!resetRes.ok) {
-          throw new Error(resetData.error || 'Failed to reset password');
-        }
-
-        setSuccessMsg('Password updated. Signing you in…');
-      } else if (mode === 'register') {
+      if (mode === 'register') {
         const regRes = await fetch('/api/auth/register', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -87,7 +69,7 @@ function LoginForm() {
       <div className="mb-6 text-center">
         <div className="pastel-pill mb-3">
           <IconSparkles size={11} className="text-[#C4A46E]" />
-          <span>Reader Salon</span>
+          <span>Bookshelf</span>
         </div>
         <h1 className="text-3xl font-medium font-serif tracking-tight text-[#2E1F24]">
           Reader Sign In
@@ -95,9 +77,7 @@ function LoginForm() {
         <p className="mt-1.5 text-xs font-sans text-[#8C7078]">
           {mode === 'signin'
             ? 'Sign in to log and curate your own reads'
-            : mode === 'register'
-            ? 'Create your personal reader profile'
-            : 'Reset your reader access credentials'}
+            : 'Create your personal reader profile'}
         </p>
       </div>
 
@@ -106,7 +86,6 @@ function LoginForm() {
           [
             { id: 'signin', label: 'Sign In' },
             { id: 'register', label: 'New Reader' },
-            { id: 'reset', label: 'Reset' },
           ] as const
         ).map(({ id, label }) => (
           <button
@@ -115,7 +94,6 @@ function LoginForm() {
             onClick={() => {
               setMode(id);
               setError(null);
-              setSuccessMsg(null);
             }}
             className={`flex-1 rounded-full py-1.5 text-xs font-sans font-medium transition-all ${
               mode === id ? 'text-white shadow-xs' : 'text-[#6C525B] hover:text-[#2E1F24]'
@@ -126,12 +104,6 @@ function LoginForm() {
           </button>
         ))}
       </div>
-
-      {successMsg && (
-        <div className="mb-4 rounded-xl border border-[#CBD9D0] bg-[#F2F7F4] p-2.5 text-xs font-sans text-[#466353]">
-          {successMsg}
-        </div>
-      )}
 
       {error && (
         <div className="mb-4 rounded-xl border border-[#DFB9C2] bg-[#FAF0F2] p-2.5 text-xs font-sans text-[#804B5B]">
@@ -196,14 +168,10 @@ function LoginForm() {
           {isSubmitting
             ? mode === 'signin'
               ? 'Authenticating…'
-              : mode === 'register'
-              ? 'Creating profile…'
-              : 'Updating password…'
+              : 'Creating profile…'
             : mode === 'signin'
               ? 'Sign In'
-              : mode === 'register'
-              ? 'Create Reader Profile'
-              : 'Reset & Sign In'}
+              : 'Create Reader Profile'}
         </button>
       </form>
 

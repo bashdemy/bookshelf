@@ -23,7 +23,7 @@ export interface PedestalBook {
   rating?: number;
   description?: string;
   spineColor?: string;
-  cubbyRoman?: string;
+  shelfRoman?: string;
 }
 
 interface BookPedestalStageProps {
@@ -105,7 +105,6 @@ export default function BookPedestalStage({
   return (
     <div className="overflow-hidden rounded-[26px] border border-[#E5D3D9] bg-white shadow-[0_24px_60px_-18px_rgba(62,34,44,0.18)] animate-fadeIn">
       <div className={`grid ${compact ? 'grid-cols-1' : 'grid-cols-1 xl:grid-cols-[minmax(0,330px)_minmax(0,1fr)]'}`}>
-        {/* ==================== ILLUMINATED PEDESTAL VITRINE ==================== */}
         <div
           className={`relative flex flex-col items-center justify-between overflow-hidden select-none ${
             compact ? 'min-h-[340px] pt-6 pb-4 px-4' : 'min-h-[390px] pt-8 pb-5 px-6'
@@ -115,7 +114,6 @@ export default function BookPedestalStage({
               'radial-gradient(ellipse 85% 65% at 50% 24%, #7A5462 0%, #593B46 52%, #3D262F 100%)',
           }}
         >
-          {/* Recessed overhead champagne sconce */}
           <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 flex flex-col items-center">
             <div
               className="h-2 w-24 rounded-b-full"
@@ -225,7 +223,7 @@ export default function BookPedestalStage({
 
                   <div className="relative z-10 flex h-full flex-col items-center justify-between px-4 py-6 text-center">
                     <span className="text-[9px] font-sans uppercase tracking-[0.22em] text-[#F4E5C2]/85">
-                      {book.cubbyRoman ? `No. ${book.cubbyRoman}` : 'Edition'}
+                      {book.shelfRoman ? `Shelf ${book.shelfRoman}` : 'Edition'}
                     </span>
 
                     <div className="flex flex-col items-center gap-2">
@@ -374,15 +372,12 @@ export default function BookPedestalStage({
             </div>
           </div>
 
-          {/* ==================== SCULPTED ALABASTER & GOLD PEDESTAL ==================== */}
           <div className="relative z-10 flex w-full flex-col items-center -mt-2">
-            {/* Soft elliptical shadow cast by floating book */}
             <div
               className="pedestal-contact-shadow pointer-events-none -mb-3.5 z-20 h-4 w-32 rounded-full blur-[5px]"
               style={{ background: 'rgba(34, 18, 24, 0.52)' }}
             />
 
-            {/* Pedestal illuminated marble top surface */}
             <div
               className="relative z-10 h-7 w-48 rounded-[50%]"
               style={{
@@ -394,7 +389,6 @@ export default function BookPedestalStage({
               }}
             />
 
-            {/* Antique brushed gold collar */}
             <div
               className="-mt-3.5 h-3.5 w-48 rounded-b-[50%]"
               style={{
@@ -404,7 +398,6 @@ export default function BookPedestalStage({
               }}
             />
 
-            {/* Fluted blush-alabaster column shaft */}
             <div
               className="-mt-1 h-12 w-40 rounded-b-xl overflow-hidden"
               style={{
@@ -417,7 +410,6 @@ export default function BookPedestalStage({
             />
           </div>
 
-          {/* Interactive turntable controls */}
           <div className="relative z-20 mt-3 flex items-center gap-2">
             <button
               type="button"
@@ -447,7 +439,6 @@ export default function BookPedestalStage({
           </div>
         </div>
 
-        {/* ==================== EDITORIAL CURATION DETAILS ==================== */}
         <div className={`relative flex flex-col justify-between bg-white ${compact ? 'p-5' : 'p-6 sm:p-8'}`}>
           <button
             type="button"
@@ -460,8 +451,8 @@ export default function BookPedestalStage({
 
           <div>
             <div className="mb-2.5 flex flex-wrap items-center gap-2 pr-10">
-              {book.cubbyRoman && (
-                <span className="pastel-pill">Cubby {book.cubbyRoman}</span>
+              {book.shelfRoman && (
+                <span className="pastel-pill">Shelf {book.shelfRoman}</span>
               )}
               {book.genre && (
                 <span className="rounded-full border border-[#EFE2E6] bg-[#FCF9FA] px-2.5 py-0.5 text-[11px] font-sans font-medium text-[#804B5B]">

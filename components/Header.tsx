@@ -61,6 +61,7 @@ export default function Header() {
                     className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors hover:bg-[#F4E9EC] border border-[#EBDDE2] bg-white/95 group"
                   >
                     {session.user?.image ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
                       <img
                         src={session.user.image}
                         alt={session.user.name || 'User'}

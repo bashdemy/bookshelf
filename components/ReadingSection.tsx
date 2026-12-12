@@ -43,13 +43,20 @@ export default function ReadingSection({
     setItems(initialItems);
   }, [initialItems]);
 
-  const genres = useMemo(() => {
-    const set = new Set<string>();
+  const genreCounts = useMemo(() => {
+    const map = new Map<string, number>();
     for (const item of items) {
-      if (item.genre) set.add(item.genre);
+      if (item.genre) {
+        map.set(item.genre, (map.get(item.genre) || 0) + 1);
+      }
     }
-    return Array.from(set).sort((a, b) => a.localeCompare(b));
+    return map;
   }, [items]);
+
+  const genres = useMemo(
+    () => Array.from(genreCounts.keys()).sort((a, b) => a.localeCompare(b)),
+    [genreCounts]
+  );
 
   const tags = useMemo(() => {
     const set = new Set<string>();
@@ -174,14 +181,11 @@ export default function ReadingSection({
                   className={controlClass}
                 >
                   <option value="">All Genres ({items.length})</option>
-                  {genres.map((genre) => {
-                    const count = items.filter((i) => i.genre === genre).length;
-                    return (
-                      <option key={genre} value={genre}>
-                        {genre} ({count})
-                      </option>
-                    );
-                  })}
+                  {genres.map((genre) => (
+                    <option key={genre} value={genre}>
+                      {genre} ({genreCounts.get(genre) || 0})
+                    </option>
+                  ))}
                 </select>
               </div>
             )}
@@ -238,7 +242,6 @@ export default function ReadingSection({
                 All ({items.length})
               </button>
               {genres.map((genre) => {
-                const count = items.filter((i) => i.genre === genre).length;
                 const isSelected = selectedGenre === genre;
                 return (
                   <button
@@ -252,7 +255,7 @@ export default function ReadingSection({
                     }`}
                     style={isSelected ? { background: 'var(--gradient-primary)' } : undefined}
                   >
-                    {genre} ({count})
+                    {genre} ({genreCounts.get(genre) || 0})
                   </button>
                 );
               })}
